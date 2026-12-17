@@ -36,6 +36,16 @@ internal sealed partial class Player
                 sameCodec ? expected?.Transcoded : null);
         }
     }
+    internal void RefreshMidiSoundFont()
+    {
+        _mediaNext?.Cancel();
+        _preparedInputs.Clear();
+        _engine.ClearQueuedNext();
+        if ((_loaded || _resolvingMedia) && Midi.Renderer.IsMidi(CurrentPath ?? string.Empty))
+            LoadCurrent(SourceElapsed, IsPaused);
+        else PrepareNext();
+    }
+
     internal void SetMediaResolver(IMediaResolver resolver, Action<Action> post) { _mediaResolver = resolver; _postMedia = post; }
 
     internal int InsertMedia(IReadOnlyList<(string Address, MediaTags Tags)> items, bool play, double? position = null)

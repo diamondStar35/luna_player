@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Luna Player\n"
 "Report-Msgid-Bugs-To: https://github.com/diamondStar35/luna_player/issues\n"
-"POT-Creation-Date: 2026-11-23 08:37+0200\n"
+"POT-Creation-Date: 2026-12-17 20:52+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3191,8 +3191,16 @@ msgstr ""
 msgid "No sleep timer"
 msgstr ""
 
+#. Translators: Error preparing a MIDI file. {details} describes the invalid MIDI or soundfont.
+#: Application/MusicServers.cs:67
+msgid ""
+"The MIDI file could not be opened.\n"
+"\n"
+"{details}"
+msgstr ""
+
 #. Translators: Error opening music from a saved server. {details} is the server or connection failure.
-#: Application/MusicServers.cs:57
+#: Application/MusicServers.cs:71
 msgid ""
 "The music-server item could not be opened.\n"
 "\n"
@@ -4125,6 +4133,80 @@ msgstr ""
 msgid "Pitch step must be a number from 0.001 to 12."
 msgstr ""
 
+#. Translators: F1 help for the MIDI preferences page. SF2 is a soundfont file format.
+#: UI/Audio/MidiPreferences.cs:20
+msgid ""
+"Choose an SF2 soundfont for MIDI playback. Luna Player does not include a "
+"soundfont. Browse for your own file or download GeneralUser GS, then press "
+"OK to save."
+msgstr ""
+
+#. Translators: Label for the local SF2 soundfont path in MIDI preferences.
+#: UI/Audio/MidiPreferences.cs:28
+msgid "Soundfont file"
+msgstr ""
+
+#. Translators: Opens a file picker for a MIDI soundfont.
+#. Translators: Button opening the file picker for a SOFA HRTF file.
+#. Translators: Button on the converter that opens a folder picker for the destination folder.
+#. Translators: Button beside the file box that opens a dialog to choose a playlist file.
+#. Translators: Button that opens a window for choosing the folder recordings are saved into.
+#. Translators: Button that opens a folder picker for selection files.
+#. Translators: Browse. Used in music-server original-file download options.
+#. Translators: Button that opens a folder picker to choose where the download is saved.
+#. Translators: Button on the YouTube download settings page that opens a folder picker.
+#. Translators: Button that opens a file picker to choose a cookie file by hand.
+#: UI/Audio/MidiPreferences.cs:32 UI/Audio/SofaPreferences.cs:34
+#: UI/Conversion/MainDialog.cs:177 UI/Iptv/SourceEditDialog.cs:73
+#: UI/Preferences/Recording.cs:72 UI/Recording/MainDialog.cs:154
+#: UI/Selections/SaveDialog.cs:47 UI/Subsonic/Text/Downloads.cs:10
+#: UI/YouTube/DownloadDialog.cs:97 UI/YouTube/DownloadPreferences.cs:66
+#: UI/YouTube/GeneralPreferences.cs:90
+msgid "Browse..."
+msgstr ""
+
+#. Translators: Downloads the optional GeneralUser GS instrument soundfont. Keep GeneralUser GS unchanged.
+#: UI/Audio/MidiPreferences.cs:36
+msgid "Download GeneralUser GS soundfont"
+msgstr ""
+
+#. Translators: Title of the file picker for MIDI instrument soundfonts.
+#: UI/Audio/MidiPreferences.cs:47
+msgid "Choose a soundfont file"
+msgstr ""
+
+#. Translators: Soundfont file picker filter. Keep *.sf2 and the separators unchanged.
+#: UI/Audio/MidiPreferences.cs:49
+msgid "Soundfont files (*.sf2)|*.sf2"
+msgstr ""
+
+#. Translators: Title of the optional MIDI soundfont download progress dialog.
+#: UI/Audio/MidiPreferences.cs:58
+msgid "Downloading GeneralUser GS soundfont"
+msgstr ""
+
+#. Translators: Initial status while connecting to the soundfont download site.
+#. Translators: First message shown while the extra programs for yt-dlp are being fetched.
+#: UI/Audio/MidiPreferences.cs:60 YouTube/Components/Service.cs:102
+msgid "Contacting the download site..."
+msgstr ""
+
+#. Translators: Download failure. {details} is the system's explanation.
+#: UI/Audio/MidiPreferences.cs:80
+msgid ""
+"Could not download the soundfont.\n"
+"\n"
+"{details}"
+msgstr ""
+
+#. Translators: Invalid or unavailable MIDI instrument bank. {details} is the system's explanation.
+#: UI/Audio/MidiPreferences.cs:98
+msgid ""
+"Choose a valid SF2 soundfont file.\n"
+"\n"
+"{details}"
+msgstr ""
+
 #. Translators: Tick box that evens out audio loudness and holds back the loudest peaks.
 #: UI/Audio/PlaybackPreferences.cs:34
 msgid "Enable dynamic normalize and limiter"
@@ -4317,23 +4399,6 @@ msgstr ""
 #. Translators: Label for the path to the user's SOFA HRTF file. Keep SOFA unchanged.
 #: UI/Audio/SofaPreferences.cs:32
 msgid "SOFA file"
-msgstr ""
-
-#. Translators: Button opening the file picker for a SOFA HRTF file.
-#. Translators: Button on the converter that opens a folder picker for the destination folder.
-#. Translators: Button beside the file box that opens a dialog to choose a playlist file.
-#. Translators: Button that opens a window for choosing the folder recordings are saved into.
-#. Translators: Button that opens a folder picker for selection files.
-#. Translators: Browse. Used in music-server original-file download options.
-#. Translators: Button that opens a folder picker to choose where the download is saved.
-#. Translators: Button on the YouTube download settings page that opens a folder picker.
-#. Translators: Button that opens a file picker to choose a cookie file by hand.
-#: UI/Audio/SofaPreferences.cs:34 UI/Conversion/MainDialog.cs:177
-#: UI/Iptv/SourceEditDialog.cs:73 UI/Preferences/Recording.cs:72
-#: UI/Recording/MainDialog.cs:154 UI/Selections/SaveDialog.cs:47
-#: UI/Subsonic/Text/Downloads.cs:10 UI/YouTube/DownloadDialog.cs:97
-#: UI/YouTube/DownloadPreferences.cs:66 UI/YouTube/GeneralPreferences.cs:90
-msgid "Browse..."
 msgstr ""
 
 #. Translators: Output gain applied by the SOFA filter, in decibels.
@@ -6960,22 +7025,27 @@ msgstr ""
 msgid "Global Shortcuts"
 msgstr ""
 
+#. Translators: Name of the MIDI soundfont settings page.
+#: UI/Preferences/MainDialog.cs:84
+msgid "MIDI"
+msgstr ""
+
 #. Translators: Name of the Spotify credentials and audio-quality category in Preferences. Keep Spotify unchanged.
 #. Translators: Title of the Spotify home, search and library browser. Keep Spotify unchanged.
 #. Translators: Heading on the Spotify preferences page. Keep Spotify unchanged.
 #. Translators: Title of the dialog offering to configure Spotify credentials. Keep Spotify unchanged.
-#: UI/Preferences/MainDialog.cs:90 UI/Spotify/BrowserDialog.cs:59
+#: UI/Preferences/MainDialog.cs:93 UI/Spotify/BrowserDialog.cs:59
 #: UI/Spotify/CredentialsPreferences.cs:21 UI/Spotify/CredentialsPrompt.cs:12
 msgid "Spotify"
 msgstr ""
 
 #. Translators: Name of the Discord Rich Presence category in Preferences.
-#: UI/Preferences/MainDialog.cs:93
+#: UI/Preferences/MainDialog.cs:96
 msgid "Discord"
 msgstr ""
 
 #. Translators: Help text for the settings tree down the left of the Preferences window.
-#: UI/Preferences/MainDialog.cs:217
+#: UI/Preferences/MainDialog.cs:220
 msgid ""
 "Use the Arrow keys to move through settings pages. Press the Right Arrow key "
 "on a category to show its pages and the Left Arrow key to hide them. The "
@@ -6983,7 +7053,7 @@ msgid ""
 msgstr ""
 
 #. Translators: Spoken when the user asks for help on a control that has none.
-#: UI/Preferences/MainDialog.cs:224
+#: UI/Preferences/MainDialog.cs:227
 msgid "No detailed help is available for this control."
 msgstr ""
 
@@ -8040,6 +8110,14 @@ msgstr ""
 #. Translators: Confirmation before replacing an existing playlist after adjusting its filename extension.
 #: UI/Services/Dialogs/Playlists.cs:93
 msgid "Replace the existing playlist file?"
+msgstr ""
+
+#. Translators: Warning before opening MIDI without an available soundfont. OK opens MIDI preferences.
+#: UI/Services/Dialogs/Preferences.cs:20
+msgid ""
+"Warning: Luna Player is unable to play MIDI files without specifying a "
+"soundfont file first. Would you like to open the preferences panel to "
+"specify a soundfont now?"
 msgstr ""
 
 #. Translators: Default base name for a selected part when the source has no usable file name.
@@ -10451,11 +10529,6 @@ msgstr ""
 #. Translators: Title of the window shown while the extra programs for yt-dlp are being fetched.
 #: YouTube/Components/Service.cs:100
 msgid "Downloading YouTube components"
-msgstr ""
-
-#. Translators: First message shown while the extra programs for yt-dlp are being fetched.
-#: YouTube/Components/Service.cs:102
-msgid "Contacting the download site..."
 msgstr ""
 
 #. Translators: Progress heading while an extra program is being fetched. {name} is the

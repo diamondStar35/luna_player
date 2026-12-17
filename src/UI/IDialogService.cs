@@ -73,6 +73,7 @@ internal interface IDialogService
     /// <summary>Shows a success confirmation owned by the main window.</summary>
     void ShowMainSuccess(string message);
     void ShowWarning(string message);
+    void ShowMidiWarning() { }
     void ShowError(string message, bool ownerOnly = false);
     /// <summary>Shows an error box owned by the main window, even if another modeless window is active.</summary>
     void ShowMainError(string message);

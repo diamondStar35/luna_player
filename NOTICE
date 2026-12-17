@@ -224,3 +224,15 @@ PrismSharp                                                          (compiled in
 
 PrismSharp is the managed binding for Prism. Its sources are compiled into the
 LunaPlayer executable.
+
+-------------------------------------------------------------------------------
+MeltySynth                                                      (compiled in)
+-------------------------------------------------------------------------------
+
+Copyright (c) 2021 Nobuaki Tanaka
+  Version:   2.4.1
+  Source:    https://github.com/sinshu/meltysynth
+  Licence:   MIT (third-party/licenses/MeltySynth-LICENSE.txt)
+
+MeltySynth renders user-selected SF2 soundfonts for MIDI playback. No soundfont
+is bundled. Optional GeneralUser GS downloads include the author's licence.

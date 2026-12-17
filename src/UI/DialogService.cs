@@ -116,6 +116,7 @@ internal sealed class DialogService : IDialogService, IDisposable
     }
     public string? PromptText(string message, string caption, string value = "")
     { using var dialog = new TextEntryDialog(DialogParent, message, caption, value); return dialog.ShowModal() == StandardId.Ok ? dialog.Value : null; }
+    public void ShowMidiWarning() => _preferences.ShowMidiWarning();
     public bool Confirm(string message, bool ownerOnly = false) => Messages.Show(message, MessageBoxStyle.YesNo | MessageBoxStyle.IconWarning, DialogParent, ownerOnly) == MessageBoxStyle.Yes;
     public void ShowInfo(string message) => Messages.Show(message, MessageBoxStyle.Ok | MessageBoxStyle.IconInformation, DialogParent);
     public void ShowMainInfo(string message) => Messages.Show(message, MessageBoxStyle.Ok | MessageBoxStyle.IconInformation, _frame);

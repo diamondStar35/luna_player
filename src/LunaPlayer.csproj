@@ -99,6 +99,8 @@
          transitively through these two. -->
     <PackageReference Include="NAudio.Wasapi" Version="3.1.0" />
     <PackageReference Include="NAudio.Extras" Version="3.1.0" />
+    <PackageReference Include="NAudio.Midi" Version="3.1.0" />
+    <PackageReference Include="MeltySynth" Version="2.4.1" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.0" />
     <ProjectReference Include="Speech\PrismSharp.csproj">
       <AdditionalProperties>Configuration=$(Configuration)</AdditionalProperties>

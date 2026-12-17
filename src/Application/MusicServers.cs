@@ -7,6 +7,7 @@ namespace LunaPlayer.Application;
 internal sealed partial class Features
 {
     private Connections? _musicConnections;
+    private LunaPlayer.Playback.Midi.Renderer? _midiRenderer;
     private LunaPlayer.Subsonic.Listening.Synchronization? _musicSynchronization;
     private MusicServers.Metadata? _musicMetadata;
 
@@ -15,7 +16,9 @@ internal sealed partial class Features
         var connections = new Connections(new Store(Path.Combine(Paths.RootDirectory, "subsonic-servers.json")));
         _musicConnections = connections;
         _view.Dialogs.ConfigureMusicServerItems(connections, _player, downloads, text => _speech.SpeakText(text));
-        _player.SetMediaResolver(connections, _dispatcher.Post);
+        var midi = _midiRenderer = new LunaPlayer.Playback.Midi.Renderer(() => _settings.Audio.MidiSoundFont,
+            Path.Combine(Paths.RootDirectory, "midi-cache"));
+        _player.SetMediaResolver(new LunaPlayer.Playback.Midi.Resolver(midi, connections), _dispatcher.Post);
         var synchronization = new LunaPlayer.Subsonic.Listening.Synchronization(connections, _player, _dispatcher);
         _musicSynchronization = synchronization;
         var metadata = new MusicServers.Metadata(connections, _player, _dispatcher);
@@ -53,6 +56,17 @@ internal sealed partial class Features
     }
     private void OnMusicResolutionFailed(Exception error)
     {
+        if (error is LunaPlayer.Playback.Midi.MissingSoundFontException)
+        {
+            _view.Dialogs.ShowMidiWarning();
+            return;
+        }
+        if (LunaPlayer.Playback.Midi.Renderer.IsMidi(_player.CurrentPath ?? string.Empty))
+        {
+            // Translators: Error preparing a MIDI file. {details} describes the invalid MIDI or soundfont.
+            _view.Dialogs.ShowMainError(TrFormat("The MIDI file could not be opened.\n\n{details}", error.Message));
+            return;
+        }
         // Translators: Error opening music from a saved server. {details} is the server or connection failure.
         _view.Dialogs.ShowMainError(TrFormat("The music-server item could not be opened.\n\n{details}",
             error is LunaPlayer.Subsonic.RequestException request ? request.ServerMessage ?? request.Kind.ToString() : error.Message));

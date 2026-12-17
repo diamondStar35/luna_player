@@ -30,7 +30,7 @@ internal sealed class MainDialog : IDisposable
     /// accept and must not do that on the thread drawing this window.</param>
     internal MainDialog(Window parent, Settings settings, PrefsOps operations, Action<string> speakHelp,
         LunaPlayer.Application.IApplicationDispatcher dispatcher, LunaPlayer.Recording.AudioCatalog catalog,
-        LunaPlayer.UI.Services.GlobalShortcuts? globalShortcuts = null, bool openSpotifyCredentials = false)
+        LunaPlayer.UI.Services.GlobalShortcuts? globalShortcuts = null, bool openSpotifyCredentials = false, bool openMidi = false)
     {
         _settings = settings;
         _operations = operations;
@@ -80,6 +80,9 @@ internal sealed class MainDialog : IDisposable
         AddPage(audioItem, audioGeneralLabel, () => new Audio.GeneralPreferences(_book, settings.Audio));
         AddPage(audioItem, audioPlaybackLabel, () => new Audio.PlaybackPreferences(_book, settings.Audio));
         AddPage(audioItem, sofaLabel, () => new Audio.SofaPreferences(_book, settings.Audio));
+        // Translators: Name of the MIDI soundfont settings page.
+        var midiLabel = Tr("MIDI");
+        var midiItem = AddPage(root, midiLabel, () => new Audio.MidiPreferences(_book, settings.Audio, dispatcher));
         AddPage(root, silenceLabel, () => new SilencePreferences(_book, settings.Silence));
         var youTubeItem = _tree.Add(root, youTubeLabel);
         AddPage(youTubeItem, youTubeGeneralLabel,
@@ -105,14 +108,14 @@ internal sealed class MainDialog : IDisposable
         _tree.Expand(audioItem, expand: false);
         _tree.Expand(youTubeItem, expand: false);
         SizeTreeToLabels([
-            generalLabel, backupLabel, audioLabel, audioGeneralLabel, audioPlaybackLabel, sofaLabel, silenceLabel, youTubeLabel,
+            generalLabel, backupLabel, audioLabel, audioGeneralLabel, audioPlaybackLabel, sofaLabel, midiLabel, silenceLabel, youTubeLabel,
             youTubeGeneralLabel, youTubeDownloadLabel, spotifyLabel, discordLabel, recordingLabel, shortcutsLabel, globalsLabel]);
 
         _tree.SelectionChanged += OnTreeChanged;
         _dialog.Bind(WxEvents.CharHook, OnCharHook);
 
         // Only the first page is built now; the rest build the first time their category is chosen.
-        var initialItem = openSpotifyCredentials ? spotifyItem : generalItem;
+        var initialItem = openMidi ? midiItem : openSpotifyCredentials ? spotifyItem : generalItem;
         ShowPage(initialItem);
         _tree.Selection = initialItem;
 

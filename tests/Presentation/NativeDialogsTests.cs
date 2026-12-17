@@ -10,6 +10,7 @@ public sealed class NativeDialogsTests
 {
     [TestMethod, TestCategory("Unit")]
     [DataRow(MessageBoxStyle.Ok | MessageBoxStyle.IconInformation, 0x40u)]
+    [DataRow(MessageBoxStyle.Ok | MessageBoxStyle.Cancel | MessageBoxStyle.IconWarning, 0x31u)]
     [DataRow(MessageBoxStyle.Ok | MessageBoxStyle.IconError, 0x10u)]
     [DataRow(MessageBoxStyle.YesNo | MessageBoxStyle.IconWarning, 0x34u)]
     [DataRow(MessageBoxStyle.YesNo | MessageBoxStyle.NoDefault | MessageBoxStyle.IconQuestion, 0x134u)]

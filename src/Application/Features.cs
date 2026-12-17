@@ -276,6 +276,7 @@ internal sealed partial class Features : IDisposable
         _musicConnections?.Dispose();
         _appUpdates?.Dispose();
         _player.Dispose();
+        _midiRenderer?.Dispose();
         // Disposing speech sends a global stop command after focus has already moved to another app.
         // Process termination releases the backend without cancelling that app's focus announcement.
     }

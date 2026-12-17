@@ -103,6 +103,22 @@ A recursive scan has a cancellable progress dialog and reports how many media fi
 
 When several files are sent to Luna together and **Open the file only** is selected, Luna loads all of those explicitly selected files rather than discarding all but one.
 
+### Playing MIDI files
+
+Luna opens `.mid` and `.midi` files. MIDI needs an SF2 soundfont containing the
+instruments; Luna does not include one. Open **Preferences > MIDI**, enter or
+browse for your soundfont path, and press **OK**. Keep the file at that location.
+
+If you do not have a soundfont, choose **Download GeneralUser GS soundfont** on
+that page. A progress dialog lets you cancel the download. When the download has
+been verified, its path fills in automatically; press **OK** to save it. A failed
+or canceled download keeps your existing selection.
+
+Opening MIDI without an available soundfont shows a warning. Choose **OK** to
+open MIDI preferences, or **Cancel** to dismiss it. Open the MIDI file again after
+saving a soundfont. Luna prepares MIDI in the background on first playback; the
+usual seeking, speed, volume, and playlist controls remain available.
+
 ### Opening a folder
 
 Choose **File > Open Folder...** or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd>.

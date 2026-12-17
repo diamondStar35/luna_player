@@ -11,6 +11,7 @@ internal static class Playback
         var previousAudio = settings.Audio.Copy();
         var previousSilence = settings.Silence.Copy();
         if (!changes.ApplyTo(settings)) return false;
+        if (changes.Contains("audio.midiSoundFont")) player.RefreshMidiSoundFont();
         if (changes.Contains("audio.saveFilePositions")) player.TrackPositions(settings.Audio.SaveFilePositions);
         if (changes.Contains("audio.audiobookMode")) player.SetAudiobookMode(settings.Audio.AudiobookMode);
         if (changes.Contains("audio.endBehavior")) player.SetEndBehavior(settings.Audio.EndBehavior);

@@ -42,6 +42,7 @@ internal sealed class AudioSettings
     public bool NormalizeAudio { get; set; } = true;
     public bool MonoAudio { get; set; }
     public bool SofaEnabled { get; set; }
+    public string MidiSoundFont { get; set; } = string.Empty;
     public string SofaFile { get; set; } = string.Empty;
     public double SofaGain { get; set; }
     public double SofaRotation { get; set; }
@@ -80,6 +81,7 @@ internal sealed class AudioSettings
         AudiobookMode = source.AudiobookMode;
         NormalizeAudio = source.NormalizeAudio;
         MonoAudio = source.MonoAudio;
+        MidiSoundFont = source.MidiSoundFont;
         ApplySofa(source);
         FadeIntervalMilliseconds = source.FadeIntervalMilliseconds;
         FadeSeeking = source.FadeSeeking;
