@@ -10,6 +10,7 @@ internal sealed class GeneralPreferences : LunaPlayer.UI.Preferences.Preferences
     private readonly YouTubeSettings _settings;
     private readonly Choice _videoQuality;
     private readonly Choice _audioQuality;
+    private readonly Choice _playerClient;
     private readonly SpinCtrl _resultCount;
     private readonly CheckBox _searchSuggestions;
     private readonly Choice _mixedLink;
@@ -63,6 +64,10 @@ internal sealed class GeneralPreferences : LunaPlayer.UI.Preferences.Preferences
             panel,
             Array.ConvertAll(AudioQualities, quality => QualityLabels.AudioLabel((int)quality)),
             Math.Max(0, Array.IndexOf(AudioQualities, settings.AudioQuality)));
+        // Translators: Label for the list of YouTube apps that yt-dlp can use for playback and downloads.
+        var clientLabel = new StaticText(panel, label: Tr("YouTube player client"));
+        _playerClient = Choice(panel, Array.ConvertAll(Enum.GetValues<YouTubeClient>(), ClientLabel),
+            (int)settings.PlayerClient);
         // Translators: Label of the box holding how many videos a search should look for.
         var resultCountLabel = new StaticText(panel, label: Tr("Number of search results"));
         _resultCount = new SpinCtrl(panel, settings.SearchResultCount, 5, 100);
@@ -84,20 +89,20 @@ internal sealed class GeneralPreferences : LunaPlayer.UI.Preferences.Preferences
         // Translators: Heading of the group of settings that give YouTube the browser cookies it may need.
         var cookiesBox = new StaticBoxSizer(new StaticBox(panel, Tr("Cookies")), Orientation.Vertical);
         // Translators: Label of the box showing the cookie file yt-dlp will use, if one was chosen.
-        var cookiesPathLabel = new StaticText(panel, label: Tr("Cookie file"));
-        _cookiesPath = new TextCtrl(panel, value: settings.CookiesPath);
+        var cookiesPathLabel = new StaticText(cookiesBox.Box, label: Tr("Cookie file"));
+        _cookiesPath = new TextCtrl(cookiesBox.Box, value: settings.CookiesPath);
         // Translators: Button that opens a file picker to choose a cookie file by hand.
-        var browse = new Button(panel, label: Tr("Browse..."));
+        var browse = new Button(cookiesBox.Box, label: Tr("Browse..."));
         browse.Click += (_, _) => BrowseForCookies();
         // Translators: Button that switches Luna to reading cookies straight from Firefox each time, with no file.
         // "Firefox" is a program name and is not translated.
-        var fromFirefox = new Button(panel, label: Tr("Import from Firefox"));
+        var fromFirefox = new Button(cookiesBox.Box, label: Tr("Import from Firefox"));
         fromFirefox.Click += (_, _) => UseFirefoxCookies();
         // Read-only rather than a plain label so a screen reader can read the current state on demand: there
         // is no way to announce a change, so the state has to be somewhere the user can move focus to.
         // Translators: Label of the read-only box that says which cookie source is in use.
-        var cookiesStatusLabel = new StaticText(panel, label: Tr("Cookie status"));
-        _cookiesStatus = new TextCtrl(panel, style: TextCtrlStyle.ReadOnly);
+        var cookiesStatusLabel = new StaticText(cookiesBox.Box, label: Tr("Cookie status"));
+        _cookiesStatus = new TextCtrl(cookiesBox.Box, style: TextCtrlStyle.ReadOnly);
         _cookiesFromFirefox = settings.CookiesFromFirefox;
         // Typing or pasting a path is choosing a file, so it cannot also be the Firefox mode.
         _cookiesPath.TextChanged += (_, _) =>
@@ -135,6 +140,7 @@ internal sealed class GeneralPreferences : LunaPlayer.UI.Preferences.Preferences
         var sizer = new BoxSizer(Orientation.Vertical);
         AddField(sizer, videoQualityLabel, _videoQuality);
         AddField(sizer, audioQualityLabel, _audioQuality);
+        AddField(sizer, clientLabel, _playerClient);
         AddField(sizer, resultCountLabel, _resultCount);
         sizer.Add(_searchSuggestions, flags: SizerFlags.BorderLeft | SizerFlags.BorderRight | SizerFlags.BorderBottom, border: 8);
         AddField(sizer, mixedLinkLabel, _mixedLink);
@@ -150,6 +156,9 @@ internal sealed class GeneralPreferences : LunaPlayer.UI.Preferences.Preferences
         Help(_audioQuality,
             // Translators: Help text for the list that chooses the sound quality a video's audio is played at.
             Tr("Sets the bitrate Luna asks for when you play a video's sound alone with Ctrl+Enter. Luna falls back to the closest the video offers."));
+        Help(_playerClient,
+            // Translators: F1 help for the YouTube player client list. Keep yt-dlp as the program name.
+            Tr("Default lets yt-dlp choose how to request streams for playback and downloads. Try another client if a video will not play. Luna uses the default if the selected client fails or cannot use your cookies."));
         Help(_resultCount,
             // Translators: Help text for the box holding how many videos a search should look for. The two numbers are
             // the smallest and largest it accepts.
@@ -186,6 +195,35 @@ internal sealed class GeneralPreferences : LunaPlayer.UI.Preferences.Preferences
             Tr("Reports whether YouTube requests currently use Firefox cookies, a cookie file, or no cookies at all."));
         UpdateCookieStatus();
     }
+
+    private static string ClientLabel(YouTubeClient client) => client switch
+    {
+        // Translators: YouTube client selected automatically by yt-dlp. Keep yt-dlp as the program name.
+        YouTubeClient.Default => Tr("Default (let yt-dlp choose)"),
+        // Translators: YouTube client for Android devices.
+        YouTubeClient.Android => Tr("Android"),
+        // Translators: YouTube client for desktop web browsers.
+        YouTubeClient.Web => Tr("Web"),
+        // Translators: YouTube client for mobile web browsers.
+        YouTubeClient.MobileWeb => Tr("Mobile web"),
+        // Translators: YouTube client for Apple iOS devices.
+        YouTubeClient.IOS => Tr("iOS"),
+        // Translators: YouTube client for smart televisions.
+        YouTubeClient.TV => Tr("Smart TV"),
+        // Translators: YouTube player embedded in another website.
+        YouTubeClient.WebEmbedded => Tr("Embedded web player"),
+        // Translators: YouTube client for Android virtual reality headsets.
+        YouTubeClient.AndroidVr => Tr("Android VR"),
+        // Translators: YouTube client for creators using YouTube Studio.
+        YouTubeClient.WebCreator => Tr("YouTube Studio"),
+        // Translators: YouTube web client for Apple's Safari browser.
+        YouTubeClient.WebSafari => Tr("Safari"),
+        // Translators: YouTube client for Samsung televisions.
+        YouTubeClient.SamsungTV => Tr("Samsung TV"),
+        // Translators: YouTube client for Apple visionOS devices.
+        YouTubeClient.VisionOS => Tr("visionOS"),
+        _ => throw new ArgumentOutOfRangeException(nameof(client)),
+    };
 
     /// <summary>Opens the file picker and, if a file is chosen, uses it and leaves the Firefox mode.</summary>
     private void BrowseForCookies()
@@ -239,6 +277,7 @@ internal sealed class GeneralPreferences : LunaPlayer.UI.Preferences.Preferences
     {
         _settings.VideoQuality = VideoQualities[Math.Clamp(_videoQuality.SelectedIndex, 0, VideoQualities.Length - 1)];
         _settings.AudioQuality = AudioQualities[Math.Clamp(_audioQuality.SelectedIndex, 0, AudioQualities.Length - 1)];
+        _settings.PlayerClient = (YouTubeClient)Math.Max(0, _playerClient.SelectedIndex);
         _settings.SearchResultCount = _resultCount.Value;
         _settings.SearchSuggestions = _searchSuggestions.Checked;
         _settings.MixedLink = (MixedLinkBehavior)Math.Max(0, _mixedLink.SelectedIndex);
@@ -253,6 +292,7 @@ internal sealed class GeneralPreferences : LunaPlayer.UI.Preferences.Preferences
     {
         _videoQuality.SelectedIndex = Math.Max(0, Array.IndexOf(VideoQualities, _settings.VideoQuality));
         _audioQuality.SelectedIndex = Math.Max(0, Array.IndexOf(AudioQualities, _settings.AudioQuality));
+        _playerClient.SelectedIndex = (int)_settings.PlayerClient;
         _resultCount.Value = _settings.SearchResultCount;
         _searchSuggestions.Checked = _settings.SearchSuggestions;
         _mixedLink.SelectedIndex = (int)_settings.MixedLink;

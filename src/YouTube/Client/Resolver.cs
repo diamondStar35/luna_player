@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using LunaPlayer.Configuration.Models;
 using LunaPlayer.Media;
 
 namespace LunaPlayer.YouTube.Client;
@@ -18,6 +19,8 @@ internal sealed class Resolver
 
     internal Resolver(Runner runner) => _runner = runner;
 
+    internal YouTubeClient PlayerClient => _runner.PlayerClient;
+
     /// <summary>Turns a video into something playable.</summary>
     internal ResolveOutcome Resolve(
         string watchUrl, YouTubeResult item, bool audioOnly, int quality, CancellationToken token)
@@ -29,31 +32,39 @@ internal sealed class Resolver
         var diagnostic = string.Empty;
         try
         {
-            var full = _runner.Run(["--no-playlist", "--dump-single-json", "-f", format, watchUrl], token);
-            if (Runner.RateLimited(full))
-                return ResolveOutcome.Failed(ResolveFailure.RateLimited, full.Diagnostic);
-            if (!full.Failed && Helpers.Parse(full.Lines) is JsonElement data)
+            // A client can stop offering URLs without warning. Retry a failed override with yt-dlp's
+            // current defaults while keeping the chosen quality and metadata.
+            var client = PlayerClient;
+            while (true)
             {
-                var described = Helpers.Describe(data, watchUrl, item);
-                if (Helpers.PickStream(data) is string address)
-                    return Ready(described, address);
-                item = described;
+                token.ThrowIfCancellationRequested();
+                var full = _runner.Run(["--no-playlist", "--dump-single-json", "-f", format, watchUrl], token, client: client);
+                if (Runner.RateLimited(full))
+                    return ResolveOutcome.Failed(ResolveFailure.RateLimited, full.Diagnostic);
+                if (!full.Failed && Helpers.Parse(full.Lines) is JsonElement { ValueKind: JsonValueKind.Object } data)
+                {
+                    item = Helpers.Describe(data, watchUrl, item);
+                    if (Helpers.PickStream(data, audioOnly) is { } streams)
+                        return Ready(item, streams);
+                }
+                if (full.Failed) diagnostic = full.Diagnostic;
+                if (client == YouTubeClient.Default) break;
+                client = YouTubeClient.Default;
             }
-            diagnostic = full.Diagnostic;
 
             var formatted = _runner.Run(["--no-playlist", "-g", "-f", format, watchUrl], token);
             if (Runner.RateLimited(formatted))
                 return ResolveOutcome.Failed(ResolveFailure.RateLimited, formatted.Diagnostic);
-            if (formatted.Lines.Count > 0)
-                return Ready(item, formatted.Lines[0]);
-            diagnostic = formatted.Diagnostic.Length > 0 ? formatted.Diagnostic : diagnostic;
+            if (Helpers.PickStream(formatted.Lines, audioOnly) is { } selected)
+                return Ready(item, selected);
+            if (diagnostic.Length == 0) diagnostic = formatted.Diagnostic;
 
             var bare = _runner.Run(["--no-playlist", "-g", watchUrl], token);
             if (Runner.RateLimited(bare))
                 return ResolveOutcome.Failed(ResolveFailure.RateLimited, bare.Diagnostic);
-            if (bare.Lines.Count > 0)
-                return Ready(item, bare.Lines[0]);
-            diagnostic = bare.Diagnostic.Length > 0 ? bare.Diagnostic : diagnostic;
+            if (Helpers.PickStream(bare.Lines, audioOnly) is { } fallback)
+                return Ready(item, fallback);
+            if (diagnostic.Length == 0) diagnostic = bare.Diagnostic;
         }
         catch (OperationCanceledException)
         {
@@ -66,14 +77,19 @@ internal sealed class Resolver
         return ResolveOutcome.Failed(ResolveFailure.NoStream, diagnostic);
     }
 
-    private static ResolveOutcome Ready(YouTubeResult item, string address)
-        => ResolveOutcome.Ok(new Resolved(
+    internal static ResolveOutcome Ready(YouTubeResult item, (string Url, string? AudioUrl) streams)
+    {
+        var (address, audio) = streams;
+        var expires = ExpiryOf(address);
+        if (audio is not null)
+        {
+            var audioExpires = ExpiryOf(audio);
+            if (audioExpires < expires) expires = audioExpires;
+        }
+        return ResolveOutcome.Ok(new Resolved(
             item.Url.Length > 0 ? item : item with { Url = address },
-            address,
-            // yt-dlp is asked for one address, not a pair. Its format strings prefer the streams that
-            // carry sound and picture together, so there is never a second one to go with it.
-            null,
-            ExpiryOf(address)));
+            address, audio, expires));
+    }
 
     /// <summary>How long a resolved address is good for.</summary>
     ///

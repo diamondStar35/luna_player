@@ -689,7 +689,7 @@ Open **Preferences > YouTube**.
 - **Video quality** selects a preferred picture height for playback started with <kbd>Enter</kbd>.
 - **Audio quality** selects a preferred bitrate for audio-only playback started with <kbd>Ctrl</kbd>+<kbd>Enter</kbd>.
 
-These are playback settings. Download quality and format have their own defaults on the same Preferences page.
+Luna can play separate picture and sound streams together when YouTube supplies higher resolutions that way. Download quality and format have their own defaults on the same Preferences page.
 
 ### Video options
 
@@ -732,6 +732,8 @@ Luna validates the address format when an entry is saved. It checks whether the 
 ### YouTube components and cookies
 
 Luna uses yt-dlp and a JavaScript runtime for YouTube playback, channel browsing, and downloads. Search, playlist listings, descriptions, and search suggestions use Luna's metadata client, but a result cannot be played until the components are installed. Use **Download YouTube components** in Preferences to install or refresh them.
+
+In **Preferences > YouTube > General**, leave **YouTube player client** set to **Default (let yt-dlp choose)** for normal use. You can choose another client to try a different set of streams. Luna retries with the default if that client fails and uses the default directly when your selected client cannot use cookies. Your saved choice stays the same.
 
 The component page offers three update channels:
 
@@ -1329,6 +1331,7 @@ See [Silence removal and audio processing](#8-silence-removal-and-audio-processi
 | --- | --- |
 | Video quality | Chooses the preferred picture height for video playback. |
 | Audio quality | Chooses the preferred bitrate for audio-only playback. |
+| YouTube player client | Lets yt-dlp choose automatically or selects a specific client for playback and downloads. |
 | Number of search results | Sets the initial target from 5 through 100; more results load at the end. |
 | Show search suggestions while typing | Fetches and displays possible completions for a YouTube query. |
 | Video+playlist link behavior | Asks each time, always plays the video, or always opens the playlist. |
@@ -1748,7 +1751,8 @@ Try these steps in order:
 2. Choose **Help > Updates > Update YouTube components**.
 3. If the components have not been installed, choose **Preferences > YouTube > Download YouTube components**.
 4. Try the Stable update channel first; use Nightly or Master only if Stable cannot handle a recent service change.
-5. For an age-restricted, members-only, or verification-protected video, configure a cookie file or Firefox cookies in YouTube Preferences.
+5. If you see a format error, check the warning in the error dialog and try **Default (let yt-dlp choose)** under **YouTube player client**.
+6. For an age-restricted, members-only, or verification-protected video, configure a cookie file or Firefox cookies in YouTube Preferences.
 
 ### A YouTube download finishes downloading but continues working
 

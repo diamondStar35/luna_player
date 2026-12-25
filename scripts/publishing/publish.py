@@ -15,7 +15,7 @@ def publish(channel, directory, repository, run=subprocess.run):
     directory = Path(directory)
     metadata = json.loads((directory / 'release-metadata.json').read_text(encoding='utf-8-sig'))
     tag = 'nightly' if channel == 'nightly' else 'v' + metadata['version']
-    names = [metadata['archive'], metadata['installer'], 'SHA256SUMS.txt']
+    names = [metadata['archive'], metadata['installer'], metadata['quickjs'], 'SHA256SUMS.txt']
     assets = [directory / 'release-assets' / name for name in names]
     for asset in assets:
         if not asset.is_file():
