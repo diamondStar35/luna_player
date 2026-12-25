@@ -21,7 +21,6 @@ internal static class Arguments
         var arguments = new List<string>
         {
             "--no-playlist",
-            "--no-warnings",
             "--newline",
             "--progress",
             "--force-overwrites",
@@ -47,7 +46,7 @@ internal static class Arguments
         }
         else
         {
-            arguments.AddRange(["-f", VideoSelector(request.VideoQuality)]);
+            arguments.AddRange(["-f", Client.Runner.VideoFormat((int)request.VideoQuality)]);
             arguments.AddRange(["--merge-output-format", ContainerName(request.Container)]);
         }
 
@@ -58,8 +57,6 @@ internal static class Arguments
         if (request.SponsorBlockRemove) arguments.AddRange(["--sponsorblock-remove", "default"]);
 
         arguments.AddRange(["--ffmpeg-location", Utils.NativeDirectory]);
-        if (Utils.DenoRuntime is string runtime)
-            arguments.AddRange(["--js-runtimes", runtime]);
         return arguments;
     }
 
@@ -68,15 +65,6 @@ internal static class Arguments
         => string.IsNullOrEmpty(fileName)
             ? "%(title)s.%(ext)s"
             : fileName.Replace("%", "%%") + ".%(ext)s";
-
-    /// <summary>The video format selector; a 0 cap means best, a negative cap means worst.</summary>
-    private static string VideoSelector(VideoQuality quality)
-        => (int)quality switch
-        {
-            0 => "bv*+ba/b",
-            < 0 => "wv*+wa/w",
-            var height => $"bv*[height<=?{height}]+ba/b[height<=?{height}]/bv*+ba/b",
-        };
 
     private static string AudioSelector(AudioQuality quality)
         => quality == AudioQuality.Worst ? "worstaudio/worst" : "bestaudio/best";

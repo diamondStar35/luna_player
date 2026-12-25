@@ -9,7 +9,6 @@ namespace LunaPlayer.YouTube.Download;
 internal sealed class Engine
 {
     private const int DownloadAttempts = 3;
-    private const int ErrorTailLines = 12;
 
     private readonly Settings _settings;
 
@@ -33,24 +32,18 @@ internal sealed class Engine
         for (var attempt = 0; attempt < DownloadAttempts; attempt++)
         {
             token.ThrowIfCancellationRequested();
-            outcome = RunOnce(request, report, token);
-            if (outcome.Success)
+            var client = attempt == 0 ? _settings.YouTube.PlayerClient : YouTubeClient.Default;
+            outcome = RunOnce(request, report, token, client);
+            if (outcome.Success || YtDlpDiagnostics.IsRateLimit(outcome.Error))
                 return outcome;
         }
         return outcome;
     }
 
-    private Outcome RunOnce(Request request, Action<Progress> report, CancellationToken token)
+    private Outcome RunOnce(Request request, Action<Progress> report, CancellationToken token, YouTubeClient client)
     {
         var arguments = Arguments.Build(request);
-        var hasCookies = _settings.YouTube.CookiesFromFirefox
-            || (!string.IsNullOrEmpty(_settings.YouTube.CookiesPath)
-                && File.Exists(_settings.YouTube.CookiesPath));
-        // The Android client currently avoids YouTube's SABR-only URLs, which can fail with HTTP 403.
-        // Authenticated downloads retain yt-dlp's default client because Android is not cookie-compatible.
-        if (!hasCookies)
-            arguments.AddRange(["--extractor-args", "youtube:player_client=android;js_variant=main"]);
-        Utils.AddCookies(arguments, _settings.YouTube);
+        Utils.AddExtractionOptions(arguments, _settings.YouTube, client);
         arguments.Add(request.Url);
 
         using var process = Utils.Start(Utils.YtDlpPath, arguments);
@@ -58,7 +51,7 @@ internal sealed class Engine
 
         var sync = new object();
         var finalPath = string.Empty;
-        var errorTail = new List<string>();
+        var diagnostics = new YtDlpDiagnostics();
 
         void Handle(string line)
         {
@@ -76,9 +69,7 @@ internal sealed class Engine
                     report(progress);
                     return;
                 }
-                errorTail.Add(line);
-                if (errorTail.Count > ErrorTailLines)
-                    errorTail.RemoveAt(0);
+                diagnostics.Add(line);
             }
         }
 
@@ -113,7 +104,7 @@ internal sealed class Engine
 
         return process.ExitCode == 0
             ? Outcome.Saved(finalPath)
-            : Outcome.Failed(Diagnostic(errorTail, process.ExitCode));
+            : Outcome.Failed(diagnostics.Failure(process.ExitCode));
     }
 
     private static bool TryParseProgress(string line, out Progress progress)
@@ -164,25 +155,6 @@ internal sealed class Engine
         {
             // The process already exited or cannot be killed on this platform, so there is nothing else to stop.
         }
-    }
-
-    /// <summary>The failure reason, preferring the last line that looks like a yt-dlp error.</summary>
-    private static string Diagnostic(IReadOnlyList<string> errorTail, int exitCode)
-    {
-        var complaint = string.Empty;
-        for (var index = errorTail.Count - 1; index >= 0; index--)
-        {
-            if (errorTail[index].StartsWith("ERROR", StringComparison.OrdinalIgnoreCase))
-            {
-                complaint = errorTail[index].Trim();
-                break;
-            }
-        }
-        if (complaint.Length == 0)
-            complaint = errorTail.LastOrDefault(line => line.Length > 0)?.Trim() ?? string.Empty;
-        if (complaint.Length == 0)
-            return $"yt-dlp exited with code {exitCode}.";
-        return complaint.Length <= 220 ? complaint : string.Concat(complaint.AsSpan(0, 220).TrimEnd(), "...");
     }
 }
 

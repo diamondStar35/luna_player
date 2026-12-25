@@ -91,17 +91,36 @@ internal static partial class Utils
         return Process.Start(info) ?? throw new InvalidOperationException($"Could not start {executable}.");
     }
 
-    /// <summary>Adds the chosen cookie source to a yt-dlp argument list, if any. Shared by the runner and the engine.</summary>
-    internal static void AddCookies(List<string> arguments, YouTubeSettings youTube)
+    /// <summary>Playback and downloads must use the same client, runtime and cookie source. Omitting
+    /// player_client lets yt-dlp choose clients appropriate for the current session.</summary>
+    internal static void AddExtractionOptions(List<string> arguments, YouTubeSettings settings, YouTubeClient client)
     {
-        if (youTube.CookiesFromFirefox)
-        {
+        if (DenoRuntime is string runtime)
+            arguments.AddRange(["--js-runtimes", runtime]);
+        var hasCookies = settings.CookiesFromFirefox || File.Exists(settings.CookiesPath);
+        if (settings.CookiesFromFirefox)
             arguments.AddRange(["--cookies-from-browser", "firefox"]);
-            return;
-        }
-        var path = youTube.CookiesPath;
-        if (!string.IsNullOrEmpty(path) && File.Exists(path))
-            arguments.AddRange(["--cookies", path]);
+        else if (hasCookies)
+            arguments.AddRange(["--cookies", settings.CookiesPath]);
+
+        // yt-dlp skips these clients in authenticated sessions, leaving no client to try.
+        var name = client switch
+        {
+            YouTubeClient.Android when !hasCookies => "android",
+            YouTubeClient.Web => "web",
+            YouTubeClient.MobileWeb => "mweb",
+            YouTubeClient.IOS when !hasCookies => "ios",
+            YouTubeClient.TV => "tv",
+            YouTubeClient.WebEmbedded => "web_embedded",
+            YouTubeClient.AndroidVr when !hasCookies => "android_vr",
+            YouTubeClient.WebCreator => "web_creator",
+            YouTubeClient.WebSafari => "web_safari",
+            YouTubeClient.SamsungTV => "tv_samsung",
+            YouTubeClient.VisionOS when !hasCookies => "visionos",
+            _ => null,
+        };
+        if (name is not null)
+            arguments.AddRange(["--extractor-args", $"youtube:player_client={name}"]);
     }
 
     // ---- watch URLs ----
@@ -176,12 +195,13 @@ internal static partial class Utils
             : TrFormat("{message}\nDetails: {details}", message, Short(detail));
     }
 
-    /// <summary>The first line of a diagnostic, cut short. A stack trace in a message box helps nobody.
-    /// </summary>
+    /// <summary>Keep a supporting yt-dlp warning, but leave stack traces out of the dialog.</summary>
     private static string Short(string detail)
     {
-        var line = detail.Split('\n')[0].Trim();
-        return line.Length <= 220 ? line : string.Concat(line.AsSpan(0, 220).TrimEnd(), "...");
+        var lines = detail.Split('\n', 3, StringSplitOptions.TrimEntries);
+        var first = lines[0].Length <= 220 ? lines[0] : string.Concat(lines[0].AsSpan(0, 220).TrimEnd(), "...");
+        return lines.Length > 1 && lines[1].StartsWith("WARNING:", StringComparison.OrdinalIgnoreCase)
+            ? $"{first}\n{lines[1]}" : first;
     }
 
     /// <summary>What a video that would not resolve is called, when nothing more precise is known.

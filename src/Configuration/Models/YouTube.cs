@@ -25,6 +25,11 @@ internal enum AudioQuality
 }
 internal enum MixedLinkBehavior { Ask, Video, Playlist }
 internal enum YtDlpChannel { Stable, Nightly, Master }
+internal enum YouTubeClient
+{
+    Default, Android, Web, MobileWeb, IOS, TV, WebEmbedded, AndroidVr, WebCreator, WebSafari,
+    SamsungTV, VisionOS,
+}
 
 internal sealed class YouTubeSettings
 {
@@ -35,6 +40,10 @@ internal sealed class YouTubeSettings
     /// <summary>The bitrate the sound is played and prefetched at, when Ctrl+Enter plays the audio.</summary>
     [JsonConverter(typeof(JsonStringEnumConverter<AudioQuality>))]
     public AudioQuality AudioQuality { get; set; } = AudioQuality.Kbps256;
+
+    /// <summary>Leave the choice of player clients to the installed yt-dlp unless the user overrides it.</summary>
+    [JsonConverter(typeof(JsonStringEnumConverter<YouTubeClient>))]
+    public YouTubeClient PlayerClient { get; set; } = YouTubeClient.Default;
 
     /// <summary>How many search results to ask for.</summary>
     /// <remarks>
@@ -89,6 +98,7 @@ internal sealed class YouTubeSettings
     {
         VideoQuality = source.VideoQuality;
         AudioQuality = source.AudioQuality;
+        PlayerClient = source.PlayerClient;
         SearchResultCount = source.SearchResultCount;
         SearchSuggestions = source.SearchSuggestions;
         MixedLink = source.MixedLink;
