@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Luna Player\n"
 "Report-Msgid-Bugs-To: https://github.com/diamondStar35/luna_player/issues\n"
-"POT-Creation-Date: 2026-11-23 08:37+0200\n"
+"POT-Creation-Date: 2026-12-25 14:09+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3614,7 +3614,7 @@ msgstr ""
 #. Translators: File-type name for the entry that shows every file in a picker.
 #. Translators: File type name for showing every file in the cookie-file picker on the general YouTube settings page.
 #: Media/MediaLibrary.cs:70 UI/Iptv/SourceEditDialog.cs:185
-#: UI/YouTube/GeneralPreferences.cs:196
+#: UI/YouTube/GeneralPreferences.cs:234
 msgid "All Files"
 msgstr ""
 
@@ -3995,7 +3995,7 @@ msgstr ""
 #. Translators: Spoken description of the general YouTube settings page, read when the page is open.
 #: UI/Audio/GeneralPreferences.cs:22 UI/Audio/PlaybackPreferences.cs:28
 #: UI/Preferences/General.cs:28 UI/Preferences/Recording.cs:44
-#: UI/YouTube/DownloadPreferences.cs:56 UI/YouTube/GeneralPreferences.cs:48
+#: UI/YouTube/DownloadPreferences.cs:56 UI/YouTube/GeneralPreferences.cs:49
 msgid ""
 "Move through this page with Tab or Shift+Tab. Press F1 while a control is "
 "focused to hear what it changes."
@@ -4332,7 +4332,7 @@ msgstr ""
 #: UI/Iptv/SourceEditDialog.cs:73 UI/Preferences/Recording.cs:72
 #: UI/Recording/MainDialog.cs:154 UI/Selections/SaveDialog.cs:47
 #: UI/Subsonic/Text/Downloads.cs:10 UI/YouTube/DownloadDialog.cs:97
-#: UI/YouTube/DownloadPreferences.cs:66 UI/YouTube/GeneralPreferences.cs:90
+#: UI/YouTube/DownloadPreferences.cs:66 UI/YouTube/GeneralPreferences.cs:95
 msgid "Browse..."
 msgstr ""
 
@@ -7002,7 +7002,7 @@ msgstr ""
 #. Translators: Label of the list that chooses the sound quality a video's audio is played at.
 #: UI/Preferences/Recording.cs:66 UI/Spotify/CredentialsPreferences.cs:26
 #: UI/YouTube/DownloadDialog.cs:89 UI/YouTube/DownloadPreferences.cs:107
-#: UI/YouTube/GeneralPreferences.cs:61
+#: UI/YouTube/GeneralPreferences.cs:62
 msgid "Audio quality"
 msgstr ""
 
@@ -9865,7 +9865,7 @@ msgstr ""
 #. Translators: Label of the list that chooses the picture quality for downloaded YouTube videos.
 #. Translators: Label of the list that chooses the picture quality a video is played at.
 #: UI/YouTube/DownloadDialog.cs:69 UI/YouTube/DownloadPreferences.cs:79
-#: UI/YouTube/GeneralPreferences.cs:55
+#: UI/YouTube/GeneralPreferences.cs:56
 msgid "Video quality"
 msgstr ""
 
@@ -10098,93 +10098,98 @@ msgstr ""
 msgid "Favorite videos"
 msgstr ""
 
+#. Translators: Label for the list of YouTube apps that yt-dlp can use for playback and downloads.
+#: UI/YouTube/GeneralPreferences.cs:68
+msgid "YouTube player client"
+msgstr ""
+
 #. Translators: Label of the box holding how many videos a search should look for.
-#: UI/YouTube/GeneralPreferences.cs:67
+#: UI/YouTube/GeneralPreferences.cs:72
 msgid "Number of search results"
 msgstr ""
 
 #. Translators: Tick box on the YouTube settings page: offer search suggestions as the user types.
-#: UI/YouTube/GeneralPreferences.cs:70
+#: UI/YouTube/GeneralPreferences.cs:75
 msgid "Show search suggestions while typing"
 msgstr ""
 
 #. Translators: Label of the list that chooses what to do with a link naming a video and a playlist at once.
-#: UI/YouTube/GeneralPreferences.cs:72
+#: UI/YouTube/GeneralPreferences.cs:77
 msgid "Video+playlist link behavior"
 msgstr ""
 
 #. Translators: One of the choices for a link naming both: ask which was meant, every time.
-#: UI/YouTube/GeneralPreferences.cs:75
+#: UI/YouTube/GeneralPreferences.cs:80
 msgid "Ask every time"
 msgstr ""
 
 #. Translators: One of the choices for a link naming both: always play the single video.
 #. Translators: Button that plays the one video a link names, rather than the playlist it also names.
-#: UI/YouTube/GeneralPreferences.cs:77 UI/YouTube/LinkKindDialog.cs:28
+#: UI/YouTube/GeneralPreferences.cs:82 UI/YouTube/LinkKindDialog.cs:28
 msgid "Play the video"
 msgstr ""
 
 #. Translators: One of the choices for a link naming both: always open the whole playlist.
 #. Translators: Button that lists every video in the playlist a link names, rather than the one video.
-#: UI/YouTube/GeneralPreferences.cs:79 UI/YouTube/LinkKindDialog.cs:31
+#: UI/YouTube/GeneralPreferences.cs:84 UI/YouTube/LinkKindDialog.cs:31
 msgid "Open the playlist"
 msgstr ""
 
 #. Translators: Heading of the group of settings that give YouTube the browser cookies it may need.
-#: UI/YouTube/GeneralPreferences.cs:85
+#: UI/YouTube/GeneralPreferences.cs:90
 msgid "Cookies"
 msgstr ""
 
 #. Translators: Label of the box showing the cookie file yt-dlp will use, if one was chosen.
-#: UI/YouTube/GeneralPreferences.cs:87
+#: UI/YouTube/GeneralPreferences.cs:92
 msgid "Cookie file"
 msgstr ""
 
 #. Translators: Button that switches Luna to reading cookies straight from Firefox each time, with no file.
 #. "Firefox" is a program name and is not translated.
-#: UI/YouTube/GeneralPreferences.cs:94
+#: UI/YouTube/GeneralPreferences.cs:99
 msgid "Import from Firefox"
 msgstr ""
 
 #. Translators: Label of the read-only box that says which cookie source is in use.
-#: UI/YouTube/GeneralPreferences.cs:99
+#: UI/YouTube/GeneralPreferences.cs:104
 msgid "Cookie status"
 msgstr ""
 
 #. Translators: Label of the list that chooses which line of yt-dlp releases to follow. "yt-dlp" is a
 #. program name and is not translated.
-#: UI/YouTube/GeneralPreferences.cs:120
+#: UI/YouTube/GeneralPreferences.cs:125
 msgid "yt-dlp update channel"
 msgstr ""
 
 #. Translators: One of the yt-dlp release lines: the tested one.
-#: UI/YouTube/GeneralPreferences.cs:123
+#: UI/YouTube/GeneralPreferences.cs:128
 msgid "Stable"
 msgstr ""
 
 #. Translators: One of the yt-dlp release lines: rebuilt every night.
-#: UI/YouTube/GeneralPreferences.cs:125
+#: UI/YouTube/GeneralPreferences.cs:130
 msgid "Nightly"
 msgstr ""
 
 #. Translators: One of the yt-dlp release lines: rebuilt from the latest source.
-#: UI/YouTube/GeneralPreferences.cs:127
+#: UI/YouTube/GeneralPreferences.cs:132
 msgid "Master"
 msgstr ""
 
 #. Translators: Tick box on the YouTube settings page: look for a newer yt-dlp each time the player starts.
 #. "yt-dlp" is a program name and is not translated.
-#: UI/YouTube/GeneralPreferences.cs:130
+#: UI/YouTube/GeneralPreferences.cs:135
 msgid "Check for yt-dlp updates on startup"
 msgstr ""
 
 #. Translators: Button on the YouTube settings page that fetches the extra programs YouTube downloads need.
-#: UI/YouTube/GeneralPreferences.cs:132
+#: UI/YouTube/GeneralPreferences.cs:137
 msgid "Download YouTube components"
 msgstr ""
 
 #. Translators: Help text for the list that chooses the picture quality a video is played at.
-#: UI/YouTube/GeneralPreferences.cs:149
+#: UI/YouTube/GeneralPreferences.cs:155
 msgid ""
 "Sets the picture height Luna asks for when you play a video with Enter. A "
 "lower height starts sooner and uses less network; Luna falls back to the "
@@ -10192,22 +10197,30 @@ msgid ""
 msgstr ""
 
 #. Translators: Help text for the list that chooses the sound quality a video's audio is played at.
-#: UI/YouTube/GeneralPreferences.cs:152
+#: UI/YouTube/GeneralPreferences.cs:158
 msgid ""
-"Sets the bitrate Luna asks for when you play a video's sound alone with "
-"Ctrl+Enter. Luna falls back to the closest the video offers."
+"Sets the bitrate Luna asks for when you play a video's sound alone with Ctrl"
+"+Enter. Luna falls back to the closest the video offers."
+msgstr ""
+
+#. Translators: F1 help for the YouTube player client list. Keep yt-dlp as the program name.
+#: UI/YouTube/GeneralPreferences.cs:161
+msgid ""
+"Default lets yt-dlp choose how to request streams for playback and "
+"downloads. Try another client if a video will not play. Luna uses the "
+"default if the selected client fails or cannot use your cookies."
 msgstr ""
 
 #. Translators: Help text for the box holding how many videos a search should look for. The two numbers are
 #. the smallest and largest it accepts.
-#: UI/YouTube/GeneralPreferences.cs:156
+#: UI/YouTube/GeneralPreferences.cs:165
 msgid ""
 "Sets the size of the first result page, from 5 through 100 videos. Larger "
 "pages take longer to fetch; reaching the end still loads more results."
 msgstr ""
 
 #. Translators: Help text for the tick box that offers search suggestions while typing.
-#: UI/YouTube/GeneralPreferences.cs:159
+#: UI/YouTube/GeneralPreferences.cs:168
 msgid ""
 "When checked, a list of completions is offered as you type, fetched from "
 "YouTube. When unchecked, no completions are fetched and typing makes no "
@@ -10215,14 +10228,14 @@ msgid ""
 msgstr ""
 
 #. Translators: Help text for the list that chooses what to do with a link naming a video and a playlist at once.
-#: UI/YouTube/GeneralPreferences.cs:162
+#: UI/YouTube/GeneralPreferences.cs:171
 msgid ""
 "For an address containing both a video and a playlist, Luna can ask each "
 "time, open only that video, or list the complete playlist."
 msgstr ""
 
 #. Translators: Help text for the list that chooses which line of yt-dlp releases to follow. "yt-dlp" is a program name and is not translated.
-#: UI/YouTube/GeneralPreferences.cs:165
+#: UI/YouTube/GeneralPreferences.cs:174
 msgid ""
 "Stable changes least often and is intended for normal use. Nightly is "
 "rebuilt each night. Master follows the newest source and may be unreliable."
@@ -10230,7 +10243,7 @@ msgstr ""
 
 #. Translators: Help text for the tick box that looks for a newer yt-dlp at startup. "yt-dlp" is a program
 #. name and is not translated.
-#: UI/YouTube/GeneralPreferences.cs:169
+#: UI/YouTube/GeneralPreferences.cs:178
 msgid ""
 "When checked, Luna looks for a newer yt-dlp when it starts and offers to "
 "download it. When unchecked, no update check runs at startup."
@@ -10238,14 +10251,14 @@ msgstr ""
 
 #. Translators: Help text for the button that fetches the extra programs YouTube downloads need. "yt-dlp" is
 #. a program name and is not translated.
-#: UI/YouTube/GeneralPreferences.cs:173
+#: UI/YouTube/GeneralPreferences.cs:182
 msgid ""
 "Fetches yt-dlp and the JavaScript runtime it needs. YouTube playback and "
 "downloads do not work until these are installed."
 msgstr ""
 
 #. Translators: Help text for the box holding the cookie file yt-dlp will use.
-#: UI/YouTube/GeneralPreferences.cs:176
+#: UI/YouTube/GeneralPreferences.cs:185
 msgid ""
 "The cookie file, in Netscape format, that YouTube requests are sent with. "
 "Use it for age-restricted or members-only videos. Choosing a file turns off "
@@ -10253,7 +10266,7 @@ msgid ""
 msgstr ""
 
 #. Translators: Help text for the button that picks a cookie file by hand.
-#: UI/YouTube/GeneralPreferences.cs:179
+#: UI/YouTube/GeneralPreferences.cs:188
 msgid ""
 "Opens a file picker to choose a cookie file saved from your browser. This "
 "turns off reading cookies from Firefox."
@@ -10261,7 +10274,7 @@ msgstr ""
 
 #. Translators: Help text for the button that switches to reading cookies from Firefox. "Firefox" is a
 #. program name and is not translated.
-#: UI/YouTube/GeneralPreferences.cs:183
+#: UI/YouTube/GeneralPreferences.cs:192
 msgid ""
 "Reads cookies straight from Firefox each time, always up to date, with no "
 "file to keep. This clears any cookie file you chose. Firefox must be "
@@ -10269,30 +10282,90 @@ msgid ""
 msgstr ""
 
 #. Translators: Help text for the read-only box that reports which cookie source is in use.
-#: UI/YouTube/GeneralPreferences.cs:186
+#: UI/YouTube/GeneralPreferences.cs:195
 msgid ""
 "Reports whether YouTube requests currently use Firefox cookies, a cookie "
 "file, or no cookies at all."
 msgstr ""
 
+#. Translators: YouTube client selected automatically by yt-dlp. Keep yt-dlp as the program name.
+#: UI/YouTube/GeneralPreferences.cs:202
+msgid "Default (let yt-dlp choose)"
+msgstr ""
+
+#. Translators: YouTube client for Android devices.
+#: UI/YouTube/GeneralPreferences.cs:204
+msgid "Android"
+msgstr ""
+
+#. Translators: YouTube client for desktop web browsers.
+#: UI/YouTube/GeneralPreferences.cs:206
+msgid "Web"
+msgstr ""
+
+#. Translators: YouTube client for mobile web browsers.
+#: UI/YouTube/GeneralPreferences.cs:208
+msgid "Mobile web"
+msgstr ""
+
+#. Translators: YouTube client for Apple iOS devices.
+#: UI/YouTube/GeneralPreferences.cs:210
+msgid "iOS"
+msgstr ""
+
+#. Translators: YouTube client for smart televisions.
+#: UI/YouTube/GeneralPreferences.cs:212
+msgid "Smart TV"
+msgstr ""
+
+#. Translators: YouTube player embedded in another website.
+#: UI/YouTube/GeneralPreferences.cs:214
+msgid "Embedded web player"
+msgstr ""
+
+#. Translators: YouTube client for Android virtual reality headsets.
+#: UI/YouTube/GeneralPreferences.cs:216
+msgid "Android VR"
+msgstr ""
+
+#. Translators: YouTube client for creators using YouTube Studio.
+#: UI/YouTube/GeneralPreferences.cs:218
+msgid "YouTube Studio"
+msgstr ""
+
+#. Translators: YouTube web client for Apple's Safari browser.
+#: UI/YouTube/GeneralPreferences.cs:220
+msgid "Safari"
+msgstr ""
+
+#. Translators: YouTube client for Samsung televisions.
+#: UI/YouTube/GeneralPreferences.cs:222
+msgid "Samsung TV"
+msgstr ""
+
+#. Translators: YouTube client for Apple visionOS devices.
+#: UI/YouTube/GeneralPreferences.cs:224
+msgid "visionOS"
+msgstr ""
+
 #. Translators: File type name in the cookie-file picker on the general YouTube settings page.
-#: UI/YouTube/GeneralPreferences.cs:194
+#: UI/YouTube/GeneralPreferences.cs:232
 msgid "Cookie files"
 msgstr ""
 
 #. Translators: Cookie status: Luna is reading cookies straight from Firefox. "Firefox" is a program
 #. name and is not translated.
-#: UI/YouTube/GeneralPreferences.cs:226
+#: UI/YouTube/GeneralPreferences.cs:264
 msgid "Using Firefox cookies"
 msgstr ""
 
 #. Translators: Cookie status naming the file in use. {path} is a file path.
-#: UI/YouTube/GeneralPreferences.cs:229
+#: UI/YouTube/GeneralPreferences.cs:267
 msgid "Using cookie file: {path}"
 msgstr ""
 
 #. Translators: Cookie status: no cookies are sent with YouTube requests.
-#: UI/YouTube/GeneralPreferences.cs:231
+#: UI/YouTube/GeneralPreferences.cs:269
 msgid "No cookies"
 msgstr ""
 
@@ -10677,24 +10750,24 @@ msgid "Fetching stream URL..."
 msgstr ""
 
 #. Translators: Shown when a video is private, deleted, or never existed.
-#: YouTube/Utils.cs:153
+#: YouTube/Utils.cs:172
 msgid "This video is not available."
 msgstr ""
 
 #. Translators: Shown when YouTube has the video but will not serve it - age restricted, blocked
 #. in this country, or paid for.
-#: YouTube/Utils.cs:156
+#: YouTube/Utils.cs:175
 msgid "YouTube will not play this video here."
 msgstr ""
 
 #. Translators: Shown when a video exists but offers nothing the player can play.
-#: YouTube/Utils.cs:158
+#: YouTube/Utils.cs:177
 msgid "Could not resolve a playable stream."
 msgstr ""
 
 #. Translators: Shown when the programs YouTube playback needs are not installed. "yt-dlp" is a
 #. program name and is not translated.
-#: YouTube/Utils.cs:161
+#: YouTube/Utils.cs:180
 msgid ""
 "YouTube components are missing. Download them from the YouTube settings to "
 "play or download videos."
@@ -10702,31 +10775,31 @@ msgstr ""
 
 #. Translators: Shown when YouTube is refusing requests from this computer for the time being.
 #. "HTTP 429" is the numbered error it answers with and is not translated.
-#: YouTube/Utils.cs:164
+#: YouTube/Utils.cs:183
 msgid ""
 "YouTube returned HTTP 429 (Too Many Requests). Your IP may be temporarily "
 "rate-limited."
 msgstr ""
 
 #. Translators: Shown when the request never reached YouTube or its answer never arrived.
-#: YouTube/Utils.cs:166
+#: YouTube/Utils.cs:185
 msgid "Could not reach YouTube. Check the network connection."
 msgstr ""
 
 #. Translators: Shown when something went wrong that the player cannot explain more precisely.
-#: YouTube/Utils.cs:170
+#: YouTube/Utils.cs:189
 msgid "Could not read this video."
 msgstr ""
 
 #. Translators: Adds the technical reason under a message about YouTube. {message} is that
 #. message and {details} is the reason, which is not translated.
-#: YouTube/Utils.cs:176
+#: YouTube/Utils.cs:195
 msgid ""
 "{message}\n"
 "Details: {details}"
 msgstr ""
 
 #. Translators: Shown when a video could not be turned into something playable and nothing said why.
-#: YouTube/Utils.cs:191
+#: YouTube/Utils.cs:211
 msgid "Could not resolve YouTube stream."
 msgstr ""

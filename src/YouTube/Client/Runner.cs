@@ -6,7 +6,7 @@ namespace LunaPlayer.YouTube.Client;
 
 /// <summary>What one run of yt-dlp produced.</summary>
 /// <param name="Lines">Its output, blank lines dropped.</param>
-/// <param name="Diagnostic">The first line of its complaint, when it failed. Empty when it did not.</param>
+/// <param name="Diagnostic">The failure and any supporting warning. Empty on success.</param>
 internal readonly record struct YtDlpRun(IReadOnlyList<string> Lines, string Diagnostic)
 {
     internal bool Failed => Diagnostic.Length > 0;
@@ -15,10 +15,8 @@ internal readonly record struct YtDlpRun(IReadOnlyList<string> Lines, string Dia
 /// <summary>Runs yt-dlp and hands back what it printed.</summary>
 ///
 /// <remarks>
-/// The one place a yt-dlp process is started. Everything the other pieces of this module do - resolving,
-/// downloading, listing a channel, updating - is phrased as arguments and routed through <see cref="Run"/>,
-/// so the common prefix, the Deno runtime and the cookie source are added in exactly one place. Its
-/// operations wait for an external process and must run on a worker thread.
+/// Resolving, listing channels and updating run on a worker thread. Downloads have their own progress
+/// reader and share the extraction options with this runner.
 /// </remarks>
 internal sealed class Runner
 {
@@ -27,6 +25,8 @@ internal sealed class Runner
     /// <param name="settings">Read live on each run, so a cookie source chosen in preferences takes effect
     /// on the next yt-dlp call without the runner being rebuilt.</param>
     internal Runner(Settings settings) => _settings = settings;
+
+    internal YouTubeClient PlayerClient => _settings.YouTube.PlayerClient;
 
     /// <summary>The yt-dlp format selector for sound alone, capped at a bitrate in kbps. A cap of 0 means no
     /// cap (take the best) and a negative cap means take the worst.</summary>
@@ -43,9 +43,9 @@ internal sealed class Runner
     internal static string VideoFormat(int height)
         => height switch
         {
-            0 => "best[ext=mp4]/best",
-            < 0 => "worst[ext=mp4]/worst",
-            _ => $"best[height<=?{height}][ext=mp4]/best[height<=?{height}]/best[ext=mp4]/best",
+            0 => "bv*+ba/b",
+            < 0 => "wv*+wa/w",
+            _ => $"bv*[height<=?{height}]+ba/b[height<=?{height}]/bv*+ba/b",
         };
 
     /// <summary>The format selector for a play: sound alone capped at a bitrate, or picture capped at a
@@ -55,22 +55,18 @@ internal sealed class Runner
 
     /// <summary>Whether a run was refused for making too many requests.</summary>
     internal static bool RateLimited(YtDlpRun run)
-        => run.Diagnostic.Contains("HTTP Error 429", StringComparison.OrdinalIgnoreCase)
-            || run.Diagnostic.Contains("Too Many Requests", StringComparison.OrdinalIgnoreCase);
+        => YtDlpDiagnostics.IsRateLimit(run.Diagnostic);
 
     internal YtDlpRun Run(
         IEnumerable<string> arguments,
         CancellationToken token,
         Action<string>? onLine = null,
-        TimeSpan? timeout = null)
+        TimeSpan? timeout = null,
+        YouTubeClient client = YouTubeClient.Default)
     {
-        var all = new List<string> { "--no-warnings", "--extractor-args", "youtube:player_client=android" };
+        var all = new List<string>();
+        Utils.AddExtractionOptions(all, _settings.YouTube, client);
         all.AddRange(arguments);
-        // Only added when it is not already there: the download path puts it in itself, because it builds
-        // its own argument list rather than going through the common prefix.
-        if (Utils.DenoRuntime is string runtime && !all.Contains("--js-runtimes"))
-            all.AddRange(["--js-runtimes", runtime]);
-        Utils.AddCookies(all, _settings.YouTube);
 
         using var process = Utils.Start(Utils.YtDlpPath, all);
         // Killed the moment the token is set rather than at the next line of output. yt-dlp can sit for a
@@ -78,14 +74,14 @@ internal sealed class Runner
         // only answers when the program next speaks is a Cancel button that does not work.
         using var abort = token.Register(() => Stop(process));
         var lines = new List<string>();
-        var errors = new List<string>();
+        var diagnostics = new YtDlpDiagnostics();
         // Read on a thread of its own. A program that fills one pipe while nothing drains the other stops
         // there for good, and yt-dlp writes a great deal to both.
         var reading = Task.Run(() =>
         {
             string? line;
             while ((line = process.StandardError.ReadLine()) is not null)
-                errors.Add(line.Trim());
+                diagnostics.Add(line.Trim());
         }, CancellationToken.None);
         try
         {
@@ -117,11 +113,10 @@ internal sealed class Runner
         }
         if (process.ExitCode == 0)
             return new YtDlpRun(lines, string.Empty);
-        return new YtDlpRun([], ShortDiagnostic(errors) is { Length: > 0 } complaint
-            ? complaint
-            : ShortDiagnostic(lines) is { Length: > 0 } fallback
-                ? fallback
-                : $"yt-dlp exited with code {process.ExitCode}.");
+        foreach (var line in lines)
+            if (line.StartsWith("ERROR:", StringComparison.OrdinalIgnoreCase))
+                diagnostics.Add(line);
+        return new YtDlpRun([], diagnostics.Failure(process.ExitCode));
     }
 
     private static void Stop(Process process)
@@ -135,11 +130,5 @@ internal sealed class Runner
         {
             // It finished between the test and the kill, which is the outcome that was wanted.
         }
-    }
-
-    private static string ShortDiagnostic(IReadOnlyList<string> lines)
-    {
-        var first = lines.FirstOrDefault(line => line.Length > 0)?.Trim() ?? string.Empty;
-        return first.Length <= 220 ? first : string.Concat(first.AsSpan(0, 220).TrimEnd(), "...");
     }
 }

@@ -200,6 +200,7 @@ internal sealed class Settings
         Audio.SeekStepKey = Audio.SeekStepKey.Length == 1 && "1234567890-".Contains(Audio.SeekStepKey, StringComparison.Ordinal)
             ? Audio.SeekStepKey : "2";
         YouTube.SearchResultCount = Math.Clamp(YouTube.SearchResultCount, 5, 100);
+        if (!Enum.IsDefined(YouTube.PlayerClient)) YouTube.PlayerClient = YouTubeClient.Default;
         YouTube.CookiesPath ??= string.Empty;
         Spotify.ClientId = (Spotify.ClientId ?? string.Empty).Trim();
         Spotify.AudioQuality = Spotify.AudioQuality is "NORMAL" or "HIGH" or "VERY_HIGH"

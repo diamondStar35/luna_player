@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using LunaPlayer.Media;
 
 namespace LunaPlayer.YouTube.Client;
 
@@ -25,21 +26,46 @@ internal static class Helpers
         }
     }
 
-    /// <summary>The address to play, out of everything yt-dlp said about a video.</summary>
-    internal static string? PickStream(JsonElement data)
+    /// <summary>The selected stream or pair. A video with a missing companion track must be retried
+    /// instead of handing the player a silent picture.</summary>
+    internal static (string Url, string? AudioUrl)? PickStream(JsonElement data, bool audioOnly)
     {
-        if (Text(data, "url") is { Length: > 0 } direct)
-            return direct;
-        // A format that needs joining is reported as parts. This playback path cannot join separate live
-        // streams, so use the first part, which carries the picture.
-        if (!data.TryGetProperty("requested_formats", out var parts) || parts.ValueKind != JsonValueKind.Array)
+        if (data.ValueKind != JsonValueKind.Object)
             return null;
+        if (!data.TryGetProperty("requested_formats", out var parts) || parts.ValueKind != JsonValueKind.Array)
+        {
+            if (Text(data, "url") is not string direct || !LinkValidator.IsHttpUrl(direct)
+                || Text(data, "acodec") == "none"
+                || (!audioOnly && Text(data, "vcodec") == "none"))
+                return null;
+            return (direct, null);
+        }
+        string? video = null, audio = null;
         foreach (var part in parts.EnumerateArray())
         {
-            if (part.ValueKind == JsonValueKind.Object && Text(part, "url") is { Length: > 0 } address)
-                return address;
+            if (part.ValueKind != JsonValueKind.Object || Text(part, "url") is not string address
+                || !LinkValidator.IsHttpUrl(address))
+                continue;
+            // HLS tracks can have an unknown codec. "none" on the opposite track still tells us its role.
+            var noVideo = Text(part, "vcodec") == "none";
+            var noAudio = Text(part, "acodec") == "none";
+            if (!noVideo && (noAudio || Has(part, "vcodec")))
+                video ??= address;
+            else if (!noAudio && (noVideo || Has(part, "acodec")))
+                audio ??= address;
         }
-        return null;
+        if (audio is null) return null;
+        if (audioOnly) return (audio, null);
+        return video is null ? null : (video, audio);
+    }
+
+    /// <summary>With -g yt-dlp prints video first and separate audio second, or one combined URL.</summary>
+    internal static (string Url, string? AudioUrl)? PickStream(IReadOnlyList<string> lines, bool audioOnly)
+    {
+        if (lines.Count is < 1 or > 2 || !LinkValidator.IsHttpUrl(lines[0])) return null;
+        if (lines.Count == 1) return (lines[0], null);
+        if (!LinkValidator.IsHttpUrl(lines[1])) return null;
+        return audioOnly ? (lines[1], null) : (lines[0], lines[1]);
     }
 
     /// <summary>What yt-dlp says about a video, falling back to what the caller already knew.</summary>
