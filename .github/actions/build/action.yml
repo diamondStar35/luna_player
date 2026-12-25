@@ -1,5 +1,5 @@
 name: Build Release
-description: Validate, publish Release, and package the installer and portable archive.
+description: Validate and package the installer, portable archive and QuickJS runtime.
 inputs:
   channel:
     description: stable or nightly
@@ -32,6 +32,9 @@ runs:
         path: src/LunaPlayer.iss
         options: /O+
         install_latest: true
+    - name: Build QuickJS-NG for Windows x64
+      if: steps.metadata.outputs.publish == 'true'
+      uses: ./.github/actions/build-quickjs
     - shell: pwsh
       run: ./scripts/publishing/checksums.ps1
       if: steps.metadata.outputs.publish == 'true'

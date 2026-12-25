@@ -1,8 +1,11 @@
 """Offline tests for release publication; no GitHub credentials or requests."""
 
+import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -14,7 +17,7 @@ SPEC.loader.exec_module(publication)
 
 
 class GitHub:
-    def __init__(self, existing=True, fail_upload=False, commits=None):
+    def __init__(self, existing=True, fail_upload=None, commits=None):
         self.existing = existing
         self.fail_upload = fail_upload
         self.calls = []
@@ -26,7 +29,7 @@ class GitHub:
         payload = json.loads(Path(args[args.index('--input') + 1]).read_text()) if '--input' in args else None
         self.calls.append((args, payload))
         if args[1:3] == ['release', 'upload']:
-            if self.fail_upload:
+            if self.fail_upload == Path(args[4]).name:
                 raise subprocess.CalledProcessError(1, args, stderr='upload failed')
             value = None
         else:
@@ -52,17 +55,32 @@ class PublicationTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.directory = Path(self.temporary.name)
         self.metadata = dict(version='0.7.2', sha='a' * 40, changes=['A "quoted" change.'],
-                             archive='Luna_Player-v-0.7.2.zip', installer='Luna_Player-v-0.7.2.exe')
+                             archive='Luna_Player-v-0.7.2.zip', installer='Luna_Player-v-0.7.2.exe',
+                             quickjs='quick-js.exe')
         (self.directory / 'release-metadata.json').write_text(json.dumps(self.metadata))
         assets = self.directory / 'release-assets'
         assets.mkdir()
-        for name in [self.metadata['archive'], self.metadata['installer'], 'SHA256SUMS.txt']:
+        self.asset_names = [self.metadata['archive'], self.metadata['installer'],
+                            self.metadata['quickjs'], 'SHA256SUMS.txt']
+        for name in self.asset_names:
             (assets / name).write_text('fixture')
 
     def publish(self, channel='nightly', **options):
         remote = GitHub(**options)
         publication.publish(channel, self.directory, 'test/player', run=remote)
         return remote.calls
+
+    @unittest.skipUnless(shutil.which('pwsh'), 'PowerShell is required to generate checksums')
+    def test_checksum_manifest_covers_all_binary_assets(self):
+        assets = self.directory / 'release-assets'
+        (self.directory / 'dist').mkdir()
+        (self.directory / 'dist/LunaPlayerSetup.exe').write_bytes(b'installer')
+        (assets / self.metadata['quickjs']).write_bytes(b'quickjs')
+        subprocess.run(['pwsh', '-NoProfile', '-File', ROOT / 'scripts/publishing/checksums.ps1'],
+                       cwd=self.directory, env={**os.environ, 'GITHUB_WORKSPACE': str(self.directory)}, check=True)
+        expected = [f"{hashlib.sha256((assets / name).read_bytes()).hexdigest()}  {name}"
+                    for name in self.asset_names[:-1]]
+        self.assertEqual(expected, (assets / 'SHA256SUMS.txt').read_text().splitlines())
 
     def test_initial_nightly_creates_tag_once_and_publishes_prerelease(self):
         calls = self.publish(existing=False)
@@ -114,35 +132,45 @@ class PublicationTests(unittest.TestCase):
     def test_existing_nightly_uploads_manifest_last_then_moves_tag(self):
         calls = self.publish()
         uploads = [args for args, _ in calls if args[1:3] == ['release', 'upload']]
-        self.assertEqual(3, len(uploads))
-        self.assertEqual('SHA256SUMS.txt', Path(uploads[-1][4]).name)
+        self.assertEqual(self.asset_names, [Path(args[4]).name for args in uploads])
         self.assertTrue(all('--clobber' in args for args in uploads))
         self.assertEqual({'sha': self.metadata['sha'], 'force': True}, calls[-2][1])
         deletes = [args[2] for args, _ in calls if 'DELETE' in args]
         self.assertEqual(['repos/test/player/releases/assets/1'], deletes)
 
-    def test_upload_failure_does_not_move_tag_or_finalize_release(self):
-        remote = GitHub(fail_upload=True)
-        with self.assertRaises(subprocess.CalledProcessError):
-            publication.publish('nightly', self.directory, 'test/player', run=remote)
-        self.assertFalse(any('PATCH' in args for args, _ in remote.calls))
+    def test_upload_failure_stops_before_later_assets_and_tag_updates(self):
+        for index, name in enumerate(self.asset_names):
+            with self.subTest(name=name):
+                remote = GitHub(fail_upload=name)
+                with self.assertRaises(subprocess.CalledProcessError):
+                    publication.publish('nightly', self.directory, 'test/player', run=remote)
+                attempted = [Path(args[4]).name for args, _ in remote.calls if args[1:3] == ['release', 'upload']]
+                self.assertEqual(self.asset_names[:index + 1], attempted)
+                self.assertFalse(any('PATCH' in args for args, _ in remote.calls))
 
     def test_existing_stable_tag_is_untouched(self):
         self.assertEqual(1, len(self.publish('stable')))
 
     def test_new_stable_release_uses_versioned_tag_without_force_updates(self):
         calls = self.publish('stable', existing=False)
+        uploads = [args for args, _ in calls if args[1:3] == ['release', 'upload']]
+        self.assertEqual(self.asset_names, [Path(args[4]).name for args in uploads])
+        self.assertFalse(any('--clobber' in args for args in uploads))
         self.assertTrue(any(body and body.get('ref') == 'refs/tags/v0.7.2' for _, body in calls))
         self.assertFalse(calls[-1][1]['prerelease'])
         self.assertEqual('true', calls[-1][1]['make_latest'])
         self.assertFalse(any(body and body.get('force') for _, body in calls))
 
     def test_missing_assets_fail_before_any_remote_changes(self):
-        (self.directory / 'release-assets/SHA256SUMS.txt').unlink()
-        remote = GitHub()
-        with self.assertRaises(FileNotFoundError):
-            publication.publish('nightly', self.directory, 'test/player', run=remote)
-        self.assertFalse(remote.calls)
+        for name in self.asset_names:
+            with self.subTest(name=name):
+                asset = self.directory / 'release-assets' / name
+                asset.unlink()
+                remote = GitHub()
+                with self.assertRaises(FileNotFoundError):
+                    publication.publish('nightly', self.directory, 'test/player', run=remote)
+                self.assertFalse(remote.calls)
+                asset.write_text('fixture')
 
     def test_version_change_removes_previous_nightly_filenames(self):
         self.metadata.update(version='0.8.0', archive='Luna_Player-v-0.8.0.zip', installer='Luna_Player-v-0.8.0.exe')
@@ -153,18 +181,6 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(['repos/test/player/releases/assets/1', 'repos/test/player/releases/assets/2'],
                          [args[2] for args, _ in calls if 'DELETE' in args])
         self.assertEqual('nightly', calls[-1][1]['tag_name'])
-
-    def test_checksum_upload_failure_does_not_finalize_or_move_the_tag(self):
-        remote = GitHub()
-
-        def fail_checksum(args, **options):
-            if args[1:3] == ['release', 'upload'] and Path(args[4]).name == 'SHA256SUMS.txt':
-                raise subprocess.CalledProcessError(1, args, stderr='checksum upload failed')
-            return remote(args, **options)
-
-        with self.assertRaises(subprocess.CalledProcessError):
-            publication.publish('nightly', self.directory, 'test/player', run=fail_checksum)
-        self.assertFalse(any('PATCH' in args for args, _ in remote.calls))
 
     def test_lookup_permission_error_is_not_treated_as_a_missing_release(self):
         def forbidden(args, **options):
