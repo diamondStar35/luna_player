@@ -7,7 +7,7 @@ if (-not (Test-Path -LiteralPath $source)) {
 Copy-Item -LiteralPath $source -Destination (Join-Path 'release-assets' $metadata.installer)
 
 $assetDirectory = Join-Path $env:GITHUB_WORKSPACE 'release-assets'
-$lines = @($metadata.archive, $metadata.installer) | ForEach-Object {
+$lines = @($metadata.archive, $metadata.installer, $metadata.quickjs) | ForEach-Object {
   $path = Join-Path $assetDirectory $_
   if (-not (Test-Path -LiteralPath $path)) {
     throw "Cannot checksum missing release asset '$path'."

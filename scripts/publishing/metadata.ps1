@@ -12,6 +12,7 @@ if ($Channel -eq 'stable') {
 @{
     version = $version; tag = $tag
     archive = "Luna_Player-v-$version.zip"; installer = "Luna_Player-v-$version.exe"
+    quickjs = 'quick-js.exe'
     changes = @($info.changes); sha = (git rev-parse HEAD).Trim()
     built_at = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm UTC')
 } | ConvertTo-Json -Depth 4 | Set-Content release-metadata.json -Encoding utf8
