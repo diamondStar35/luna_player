@@ -20,6 +20,7 @@ internal sealed class Resolver
     internal Resolver(Runner runner) => _runner = runner;
 
     internal YouTubeClient PlayerClient => _runner.PlayerClient;
+    internal bool UsePoTokenProvider => _runner.UsePoTokenProvider;
 
     /// <summary>Turns a video into something playable.</summary>
     internal ResolveOutcome Resolve(

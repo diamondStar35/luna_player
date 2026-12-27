@@ -15,6 +15,7 @@ public sealed class ClientTests
             SettingsJsonContext.Default.Settings)!;
         Assert.AreEqual(VideoQuality.P480, settings.YouTube.VideoQuality);
         Assert.AreEqual(YouTubeClient.Default, settings.YouTube.PlayerClient);
+        Assert.IsTrue(settings.YouTube.UsePoTokenProvider);
         var arguments = new List<string>();
         Utils.AddExtractionOptions(arguments, settings.YouTube, settings.YouTube.PlayerClient);
         Assert.DoesNotContain("--extractor-args", arguments);

@@ -57,6 +57,7 @@ internal sealed partial class Sessions : IDisposable
     private readonly Action<string> _copy;
     private readonly Action<string> _browse;
     private readonly Browsing _browsing;
+    private readonly Components.Service _components;
     private Session? _session;
     private Session? _browsingSession;
     private PendingMove? _pending;
@@ -89,6 +90,7 @@ internal sealed partial class Sessions : IDisposable
         _speech = speech;
         _dispatcher = dispatcher;
         _cache = cache;
+        _components = components;
         _directDownload = directDownload;
         _download = download;
         _queueDownload = queueDownload;
@@ -138,7 +140,11 @@ internal sealed partial class Sessions : IDisposable
 
     internal void Search(string query, int filter) => _browsing.Search(query, filter);
 
-    internal void OpenPlaylist(string link) => _browsing.OpenPlaylist(link);
+    internal void OpenPlaylist(string link)
+    {
+        if (_components.Ensure(() => OpenPlaylist(link)) == Components.Service.ComponentsState.Ready)
+            _browsing.OpenPlaylist(link);
+    }
 
     internal void GoToChannel(string channelUrl, string title) => _browsing.OpenChannel(channelUrl, title);
 
@@ -157,6 +163,8 @@ internal sealed partial class Sessions : IDisposable
         }
         // A link is played as its picture, at the video quality: it is what Enter would do to a row, and a
         // lone link carries no key to say otherwise.
+        if (_components.Ensure(() => PlayLink(link)) != Components.Service.ComponentsState.Ready)
+            return;
         Resolve(watchUrl, YouTubeResult.None, false, (int)_settings.YouTube.VideoQuality,
             CancellationToken.None,
             outcome =>
