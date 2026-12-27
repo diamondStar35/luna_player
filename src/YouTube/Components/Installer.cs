@@ -1,5 +1,6 @@
 using System.IO.Compression;
 using System.Net.Http.Headers;
+using System.Security.Cryptography;
 using System.Text.Json;
 using LunaPlayer.Configuration;
 using LunaPlayer.Configuration.Models;
@@ -7,7 +8,7 @@ using LunaPlayer.Media;
 
 namespace LunaPlayer.YouTube.Components;
 
-/// <summary>Fetches yt-dlp and Deno from the projects that publish them.</summary>
+/// <summary>Fetches yt-dlp, Deno and the optional PO token provider.</summary>
 ///
 /// <remarks>
 /// Both yt-dlp and Deno are taken from their own GitHub releases, straight from the "latest" address
@@ -34,20 +35,21 @@ internal sealed class Installer
     internal Installer()
         => _http.DefaultRequestHeaders.UserAgent.Add(Agent);
 
-    /// <summary>How many of the two are missing, so the window can say "one of two" before it starts.
-    /// </summary>
-    internal static int MissingCount => Utils.Missing.Count;
+    internal static int MissingCount(bool usePoTokenProvider)
+        => (Utils.HasYtDlp ? 0 : 1) + (Utils.HasDeno ? 0 : 1)
+            + (usePoTokenProvider && !PoTokenProvider.Local.Installed ? 1 : 0);
 
-    /// <summary>Fetches whichever of the two are not already there.</summary>
+    /// <summary>Fetches missing components, installing Deno before the provider that uses it.</summary>
     ///
     /// <remarks>
     /// One that is present is left alone rather than replaced, which is what makes this safe to call from
     /// the point of use: a user who has yt-dlp and no Deno waits for Deno alone.
     /// </remarks>
-    /// <param name="report">The component, its version where one is known, which of the two it is, the
+    /// <param name="report">The component, its version where one is known, its step number, the
     /// bytes so far and the bytes expected.</param>
     internal void Install(
         YtDlpChannel channel,
+        bool usePoTokenProvider,
         Action<string, int, long, long> report,
         CancellationToken token)
     {
@@ -80,6 +82,9 @@ internal sealed class Installer
             ExtractDeno(item.Destination, token);
             File.Delete(item.Destination);
         }
+        if (usePoTokenProvider && !PoTokenProvider.Local.Installed)
+            PoTokenProvider.Local.Install(this, Utils.DenoPath,
+                (name, got, size) => report(name, wanted.Count + 1, got, size), token);
     }
 
     /// <summary>The newest version tag a project has published, or an empty string.</summary>
@@ -109,7 +114,8 @@ internal sealed class Installer
         }
     }
 
-    private void Fetch(string url, string destination, Action<long, long> report, CancellationToken token)
+    internal void Fetch(string url, string destination, Action<long, long> report, CancellationToken token,
+        string? expectedSha256 = null)
     {
         System.IO.Directory.CreateDirectory(Path.GetDirectoryName(destination) ?? Utils.Directory);
         var scratch = Paths.TemporaryFor(destination);
@@ -134,6 +140,13 @@ internal sealed class Installer
                     report(got, size);
                 }
             }
+            if (expectedSha256 is not null)
+            {
+                using var file = File.OpenRead(scratch);
+                if (!Convert.ToHexString(SHA256.HashData(file)).Equals(expectedSha256, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException($"Checksum mismatch for {Path.GetFileName(destination)}.");
+            }
+            token.ThrowIfCancellationRequested();
             File.Move(scratch, destination, overwrite: true);
         }
         catch (Exception)

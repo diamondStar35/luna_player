@@ -39,19 +39,6 @@ internal static partial class Utils
     /// </summary>
     internal static bool HasAll => HasYtDlp && HasDeno;
 
-    /// <summary>The names of the ones that are not there, for a message that says what is being fetched.
-    /// </summary>
-    internal static IReadOnlyList<string> Missing
-    {
-        get
-        {
-            var missing = new List<string>(2);
-            if (!HasYtDlp) missing.Add("yt-dlp");
-            if (!HasDeno) missing.Add("Deno");
-            return missing;
-        }
-    }
-
     /// <summary>What to pass yt-dlp so it uses the Deno beside it, or null when there is none.</summary>
     /// <remarks>
     /// The path is spelled with forward slashes: yt-dlp splits this
@@ -69,7 +56,7 @@ internal static partial class Utils
     /// beside LunaPlayer.exe. Changing only the child's PATH rather than Luna's own leaves Luna itself
     /// alone.
     /// </remarks>
-    internal static Process Start(string executable, IEnumerable<string> arguments)
+    internal static Process Start(string executable, IEnumerable<string> arguments, string? workingDirectory = null)
     {
         var info = new ProcessStartInfo(executable)
         {
@@ -79,7 +66,7 @@ internal static partial class Utils
             StandardErrorEncoding = Encoding.UTF8,
             UseShellExecute = false,
             CreateNoWindow = true,
-            WorkingDirectory = Directory,
+            WorkingDirectory = workingDirectory ?? Directory,
         };
         foreach (var argument in arguments)
             info.ArgumentList.Add(argument);
@@ -96,7 +83,10 @@ internal static partial class Utils
     internal static void AddExtractionOptions(List<string> arguments, YouTubeSettings settings, YouTubeClient client)
     {
         if (DenoRuntime is string runtime)
+        {
             arguments.AddRange(["--js-runtimes", runtime]);
+            Components.PoTokenProvider.Local.AddOptions(arguments, settings.UsePoTokenProvider);
+        }
         var hasCookies = settings.CookiesFromFirefox || File.Exists(settings.CookiesPath);
         if (settings.CookiesFromFirefox)
             arguments.AddRange(["--cookies-from-browser", "firefox"]);

@@ -11,25 +11,25 @@ internal static class GlobalActions
     internal static IReadOnlyList<ActionDefinition> All { get; } =
     [
         // Translators: Name of the command that starts or pauses playing, here in the list of shortcuts that work while another program is in front.
-        new(ActionId.PlayPause, Tr("Play or pause"), new("space", WinAlt)),
+        new(ActionId.PlayPause, ShortcutCategory.Global, Tr("Play or pause"), new("space", WinAlt)),
         // Translators: Name of the command that moves back in the file, here in the list of shortcuts that work while another program is in front.
-        new(ActionId.SeekBackward, Tr("Rewind by one step"), new("left", WinAlt)),
+        new(ActionId.SeekBackward, ShortcutCategory.Global, Tr("Rewind by one step"), new("left", WinAlt)),
         // Translators: Name of the command that moves forward in the file, here in the list of shortcuts that work while another program is in front.
-        new(ActionId.SeekForward, Tr("Fast forward by one step"), new("right", WinAlt)),
+        new(ActionId.SeekForward, ShortcutCategory.Global, Tr("Fast forward by one step"), new("right", WinAlt)),
         // Translators: Name of the command that makes the sound louder, here in the list of shortcuts that work while another program is in front.
-        new(ActionId.VolumeUp, Tr("Increase volume"), new("up", WinAlt)),
+        new(ActionId.VolumeUp, ShortcutCategory.Global, Tr("Increase volume"), new("up", WinAlt)),
         // Translators: Name of the command that makes the sound quieter, here in the list of shortcuts that work while another program is in front.
-        new(ActionId.VolumeDown, Tr("Decrease volume"), new("down", WinAlt)),
+        new(ActionId.VolumeDown, ShortcutCategory.Global, Tr("Decrease volume"), new("down", WinAlt)),
         // Translators: Name of the command that plays the next file, here in the list of shortcuts that work while another program is in front.
-        new(ActionId.NextTrack, Tr("Play the next file"), new("page_down", WinAlt)),
+        new(ActionId.NextTrack, ShortcutCategory.Global, Tr("Play the next file"), new("page_down", WinAlt)),
         // Translators: Name of the command that plays the previous file, here in the list of shortcuts that work while another program is in front.
-        new(ActionId.PreviousTrack, Tr("Play the previous file"), new("page_up", WinAlt)),
+        new(ActionId.PreviousTrack, ShortcutCategory.Global, Tr("Play the previous file"), new("page_up", WinAlt)),
         // The same three keys as the local bindings, with the global modifier.
         // Translators: Name of the system-wide command that begins recording.
-        new(ActionId.StartRecording, Tr("Start recording"), new("f9", WinAlt)),
+        new(ActionId.StartRecording, ShortcutCategory.Global, Tr("Start recording"), new("f9", WinAlt)),
         // Translators: Name of the system-wide command that holds a recording where it is, or starts it again.
-        new(ActionId.PauseRecording, Tr("Pause or resume recording"), new("f7", WinAlt)),
+        new(ActionId.PauseRecording, ShortcutCategory.Global, Tr("Pause or resume recording"), new("f7", WinAlt)),
         // Translators: Name of the system-wide command that ends a recording and closes the file.
-        new(ActionId.StopRecording, Tr("Stop recording"), new("f8", WinAlt)),
+        new(ActionId.StopRecording, ShortcutCategory.Global, Tr("Stop recording"), new("f8", WinAlt)),
     ];
 }

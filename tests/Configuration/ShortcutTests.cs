@@ -17,7 +17,7 @@ public sealed class ShortcutTests
     {
         var settings = JsonSerializer.Deserialize("{}", SettingsJsonContext.Default.Settings)!;
         Assert.IsFalse(settings.Shortcuts.DisableSecondary);
-        var shortcuts = new ShortcutManager([new(ActionId.PlayPause, "Play", new("space"), new("enter"))]);
+        var shortcuts = new ShortcutManager([new(ActionId.PlayPause, ShortcutCategory.Playback, "Play", new("space"), new("enter"))]);
         shortcuts.Apply(settings.Shortcuts.Primary, settings.Shortcuts.Secondary, settings.Shortcuts.DisableSecondary);
         Assert.HasCount(2, shortcuts.GetBindings());
         Assert.IsTrue(shortcuts.GetBindings().Any(binding => binding.Slot == ShortcutSlot.Secondary));
@@ -30,7 +30,7 @@ public sealed class ShortcutTests
     {
         var primary = new Shortcut("space");
         var secondary = customize ? new Shortcut("p", ShortcutModifiers.Alt) : new Shortcut("enter");
-        var shortcuts = new ShortcutManager([new(ActionId.PlayPause, "Play", primary, new("enter"))]);
+        var shortcuts = new ShortcutManager([new(ActionId.PlayPause, ShortcutCategory.Playback, "Play", primary, new("enter"))]);
         var overrides = new Dictionary<ActionId, Shortcut>();
         if (customize) overrides[ActionId.PlayPause] = secondary;
 
@@ -65,7 +65,7 @@ public sealed class ShortcutTests
         Assert.IsTrue(settings.Shortcuts.DisableSecondary);
         Assert.AreEqual(AltLeft, settings.Shortcuts.Secondary[ActionId.PlayPause]);
         Assert.AreEqual(AltRight, settings.Shortcuts.Global[ActionId.PlayPause]);
-        var globals = new ShortcutManager([new(ActionId.PlayPause, "Play", new("space"))]);
+        var globals = new ShortcutManager([new(ActionId.PlayPause, ShortcutCategory.Playback, "Play", new("space"))]);
         globals.Apply(settings.Shortcuts.Global, new Dictionary<ActionId, Shortcut>());
         Assert.AreEqual(AltRight, globals.GetBindings().Single().Shortcut);
     }
@@ -111,7 +111,7 @@ public sealed class ShortcutTests
     public void PrimaryShortcutSwapsAreAppliedTogether()
     {
         var shortcuts = new ShortcutManager([
-            new(ActionId.RotateSofaLeft, "Left", Left), new(ActionId.RotateSofaRight, "Right", Right)]);
+            new(ActionId.RotateSofaLeft, ShortcutCategory.Audio, "Left", Left), new(ActionId.RotateSofaRight, ShortcutCategory.Audio, "Right", Right)]);
         shortcuts.Apply(new Dictionary<ActionId, Shortcut>
         {
             [ActionId.RotateSofaLeft] = Right,
@@ -127,8 +127,8 @@ public sealed class ShortcutTests
     {
         var enter = new Shortcut("enter");
         var shortcuts = new ShortcutManager([
-            new(ActionId.PlayPause, "Play", new("space"), enter),
-            new(ActionId.RotateSofaLeft, "Left", Left)]);
+            new(ActionId.PlayPause, ShortcutCategory.Playback, "Play", new("space"), enter),
+            new(ActionId.RotateSofaLeft, ShortcutCategory.Audio, "Left", Left)]);
         shortcuts.Apply(new Dictionary<ActionId, Shortcut> { [ActionId.RotateSofaLeft] = enter },
             new Dictionary<ActionId, Shortcut> { [ActionId.PlayPause] = Left });
         Assert.AreEqual(enter, shortcuts.Get(ActionId.RotateSofaLeft));
@@ -140,7 +140,7 @@ public sealed class ShortcutTests
     public void ConflictsWithUnchangedDefaultsDoNotStealKeys()
     {
         var shortcuts = new ShortcutManager([
-            new(ActionId.RotateSofaLeft, "Left", Left), new(ActionId.RotateSofaRight, "Right", Right)]);
+            new(ActionId.RotateSofaLeft, ShortcutCategory.Audio, "Left", Left), new(ActionId.RotateSofaRight, ShortcutCategory.Audio, "Right", Right)]);
         shortcuts.Apply(new Dictionary<ActionId, Shortcut> { [ActionId.RotateSofaLeft] = Right },
             new Dictionary<ActionId, Shortcut>());
         Assert.AreEqual(Left, shortcuts.Get(ActionId.RotateSofaLeft));
@@ -152,9 +152,9 @@ public sealed class ShortcutTests
     public void RejectingOneOverrideRestoresConflictingDependentDefaults()
     {
         var shortcuts = new ShortcutManager([
-            new(ActionId.RotateSofaLeft, "Left", Left),
-            new(ActionId.RotateSofaRight, "Right", Right),
-            new(ActionId.SofaElevationUp, "Up", AltLeft)]);
+            new(ActionId.RotateSofaLeft, ShortcutCategory.Audio, "Left", Left),
+            new(ActionId.RotateSofaRight, ShortcutCategory.Audio, "Right", Right),
+            new(ActionId.SofaElevationUp, ShortcutCategory.Audio, "Up", AltLeft)]);
         shortcuts.Apply(new Dictionary<ActionId, Shortcut>
         {
             [ActionId.RotateSofaLeft] = Right,
@@ -169,7 +169,7 @@ public sealed class ShortcutTests
     [TestMethod]
     public void InvalidAndUnknownOverridesAreIgnored()
     {
-        var shortcuts = new ShortcutManager([new(ActionId.RotateSofaLeft, "Left", Left)]);
+        var shortcuts = new ShortcutManager([new(ActionId.RotateSofaLeft, ShortcutCategory.Audio, "Left", Left)]);
         shortcuts.Apply(new Dictionary<ActionId, Shortcut>
         {
             [ActionId.RotateSofaLeft] = new("invalid-key"),

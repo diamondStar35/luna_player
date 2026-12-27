@@ -14,9 +14,9 @@ internal static class IptvActions
     internal static IReadOnlyList<ActionDefinition> All { get; } =
     [
         // Translators: Name of the command that opens the window where IPTV sources are added and edited.
-        new(ActionId.OpenIptvSources, Tr("Manage IPTV sources"),
+        new(ActionId.OpenIptvSources, ShortcutCategory.Tools, Tr("Manage IPTV sources"),
             new("i", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
         // Translators: Name of the command that opens the list of channels the chosen IPTV source holds.
-        new(ActionId.OpenIptvChannels, Tr("Browse IPTV channels")),
+        new(ActionId.OpenIptvChannels, ShortcutCategory.Tools, Tr("Browse IPTV channels")),
     ];
 }

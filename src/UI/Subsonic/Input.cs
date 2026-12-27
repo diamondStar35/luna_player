@@ -47,6 +47,8 @@ internal sealed partial class BrowserDialog
     }
     private bool Shortcut(KeyEventArgs key, bool items)
     {
+        if (key.Code == Key.Back && ReferenceEquals(Window.FindFocus(), _search))
+            return false;
         _shortcuts.Apply(_shortcutSettings.MusicServers, new Dictionary<LunaPlayer.Actions.ActionId, LunaPlayer.Actions.Shortcut>());
         var value = LunaPlayer.Actions.ShortcutKeys.NameOf(key.Code, (int)key.Code);
         if (value is null) return false;

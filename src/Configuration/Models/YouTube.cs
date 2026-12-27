@@ -45,6 +45,8 @@ internal sealed class YouTubeSettings
     [JsonConverter(typeof(JsonStringEnumConverter<YouTubeClient>))]
     public YouTubeClient PlayerClient { get; set; } = YouTubeClient.Default;
 
+    public bool UsePoTokenProvider { get; set; } = true;
+
     /// <summary>How many search results to ask for.</summary>
     /// <remarks>
     /// A target rather than an exact number: YouTube answers a search in batches of its own choosing, so the
@@ -99,6 +101,7 @@ internal sealed class YouTubeSettings
         VideoQuality = source.VideoQuality;
         AudioQuality = source.AudioQuality;
         PlayerClient = source.PlayerClient;
+        UsePoTokenProvider = source.UsePoTokenProvider;
         SearchResultCount = source.SearchResultCount;
         SearchSuggestions = source.SearchSuggestions;
         MixedLink = source.MixedLink;

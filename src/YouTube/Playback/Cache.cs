@@ -51,7 +51,7 @@ internal sealed class ResolveCache : IDisposable
     /// addresses, and one must not be handed back for the other.
     /// </remarks>
     internal string Key(string watchUrl, bool audioOnly, int quality)
-        => $"{watchUrl}|a={(audioOnly ? 1 : 0)}|q={quality}|client={_resolver.PlayerClient}";
+        => $"{watchUrl}|a={(audioOnly ? 1 : 0)}|q={quality}|client={_resolver.PlayerClient}|pot={_resolver.UsePoTokenProvider}";
 
     /// <summary>What has already been resolved for a video, or null. Never starts work and never blocks,
     /// so it is safe on the UI thread - which is the point of it: it decides whether a video can be played

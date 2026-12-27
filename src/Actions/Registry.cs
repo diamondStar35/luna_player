@@ -1,8 +1,15 @@
 namespace LunaPlayer.Actions;
 
+internal enum ShortcutCategory
+{
+    General, Playback, Audio, Seeking, Files, Playlists, Bookmarks, Selections, Subtitles,
+    YouTube, Downloads, MusicServers, Recording, Tools, Global,
+}
+
 /// <summary>One command the player offers: what it is called and which keys invoke it.</summary>
 internal sealed record ActionDefinition(
     ActionId Id,
+    ShortcutCategory Category,
     string Label,
     Shortcut? PrimaryShortcut = null,
     Shortcut? SecondaryShortcut = null);
@@ -13,13 +20,13 @@ internal static class HelpActions
     internal static IReadOnlyList<ActionDefinition> All { get; } =
     [
         // Translators: Name of the command that opens the Luna Player user guide.
-        new(ActionId.UserGuide, Tr("User guide"), new Shortcut("f1")),
+        new(ActionId.UserGuide, ShortcutCategory.General, Tr("User guide"), new Shortcut("f1")),
         // Translators: Name of the command that shows information about Luna Player.
-        new(ActionId.About, Tr("About")),
+        new(ActionId.About, ShortcutCategory.General, Tr("About")),
         // Translators: Name of the command that opens the notes for the installed Luna Player release.
-        new(ActionId.ReleaseNotes, Tr("Release notes")),
+        new(ActionId.ReleaseNotes, ShortcutCategory.General, Tr("Release notes")),
         // Translators: Name of the command that opens the PayPal donation page in a web browser.
-        new(ActionId.Donate, Tr("Donate")),
+        new(ActionId.Donate, ShortcutCategory.General, Tr("Donate")),
     ];
 }
 
@@ -29,7 +36,7 @@ internal static class UpdateActions
     internal static IReadOnlyList<ActionDefinition> All { get; } =
     [
         // Translators: Name of the command that checks whether a newer Luna Player release is available.
-        new(ActionId.CheckAppUpdates, Tr("Check for app updates")),
+        new(ActionId.CheckAppUpdates, ShortcutCategory.General, Tr("Check for app updates")),
     ];
 }
 
@@ -39,15 +46,15 @@ internal static class ToolsActions
     internal static IReadOnlyList<ActionDefinition> All { get; } =
     [
         // Translators: Name of the command that opens the window for converting files to another audio format.
-        new(ActionId.OpenMediaConverter, Tr("Open the media converter")),
+        new(ActionId.OpenMediaConverter, ShortcutCategory.Tools, Tr("Open the media converter")),
         // Translators: Name of the command opening the internet radio browser.
-        new(ActionId.OpenRadioBrowser, Tr("Open the radio browser"), new("r", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
+        new(ActionId.OpenRadioBrowser, ShortcutCategory.Tools, Tr("Open the radio browser"), new("r", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
         // Translators: Command in shortcut preferences that opens the Spotify home, search and library browser. Keep Spotify unchanged.
-        new(ActionId.OpenSpotifyBrowser, Tr("Open the Spotify browser"), new("s", ShortcutModifiers.Alt)),
+        new(ActionId.OpenSpotifyBrowser, ShortcutCategory.Tools, Tr("Open the Spotify browser"), new("s", ShortcutModifiers.Alt)),
         // Translators: Command opening the Navidrome, Subsonic and OpenSubsonic music-server browser.
-        new(ActionId.OpenMusicServers, Tr("Open music servers"), new("m", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
+        new(ActionId.OpenMusicServers, ShortcutCategory.MusicServers, Tr("Open music servers"), new("m", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
         // Translators: Command opening the Spotify account and audio-quality page in Preferences. Keep Spotify unchanged.
-        new(ActionId.OpenSpotifyCredentials, Tr("Spotify preferences")),
+        new(ActionId.OpenSpotifyCredentials, ShortcutCategory.Tools, Tr("Spotify preferences")),
     ];
 }
 

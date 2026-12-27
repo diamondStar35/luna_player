@@ -89,6 +89,9 @@ public sealed class PlaybackTests
         var key = cache.Key("watch", false, 720);
         settings.YouTube.PlayerClient = YouTubeClient.MobileWeb;
         Assert.AreNotEqual(key, cache.Key("watch", false, 720));
+        var withProvider = cache.Key("watch", false, 720);
+        settings.YouTube.UsePoTokenProvider = false;
+        Assert.AreNotEqual(withProvider, cache.Key("watch", false, 720));
     }
 
     [TestMethod]

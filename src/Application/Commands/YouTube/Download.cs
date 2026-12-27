@@ -108,9 +108,7 @@ internal sealed partial class YouTube
     /// <summary>Whether the yt-dlp programs are present; offers to fetch them and retries if not.</summary>
     private bool EnsureComponents(System.Action retry)
     {
-        if (Backend.HasComponents)
-            return true;
-        return _components.Ensure(_settings.YouTube.Channel, retry)
+        return _components.Ensure(retry)
             is LunaPlayer.YouTube.Components.Service.ComponentsState.Ready;
     }
 }

@@ -259,6 +259,7 @@ internal sealed class Settings
         Shortcuts.Primary ??= [];
         Shortcuts.Secondary ??= [];
         Shortcuts.Global ??= [];
+        Shortcuts.MusicServers ??= [];
     }
 
     /// <summary>Normalizes shortcut overrides after localization has initialized the translated action
@@ -272,6 +273,9 @@ internal sealed class Settings
         var globalManager = new ShortcutManager(GlobalActions.All);
         globalManager.Apply(Shortcuts.Global, ReadOnlyDictionary<ActionId, Shortcut>.Empty);
         Shortcuts.Global = globalManager.PrimaryOverrides();
+        var browserManager = new ShortcutManager(MusicServerActions.All);
+        browserManager.Apply(Shortcuts.MusicServers, ReadOnlyDictionary<ActionId, Shortcut>.Empty);
+        Shortcuts.MusicServers = browserManager.PrimaryOverrides();
     }
 
     private static bool FiniteBetween(double value, double minimum, double maximum)
