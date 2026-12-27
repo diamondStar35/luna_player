@@ -11,6 +11,7 @@ internal sealed class GeneralPreferences : LunaPlayer.UI.Preferences.Preferences
     private readonly Choice _videoQuality;
     private readonly Choice _audioQuality;
     private readonly Choice _playerClient;
+    private readonly CheckBox _usePoTokenProvider;
     private readonly SpinCtrl _resultCount;
     private readonly CheckBox _searchSuggestions;
     private readonly Choice _mixedLink;
@@ -68,6 +69,8 @@ internal sealed class GeneralPreferences : LunaPlayer.UI.Preferences.Preferences
         var clientLabel = new StaticText(panel, label: Tr("YouTube player client"));
         _playerClient = Choice(panel, Array.ConvertAll(Enum.GetValues<YouTubeClient>(), ClientLabel),
             (int)settings.PlayerClient);
+        // Translators: Enable the optional Proof of Origin (PO) token provider for yt-dlp.
+        _usePoTokenProvider = new CheckBox(panel, label: Tr("Use a PO token provider")) { Checked = settings.UsePoTokenProvider };
         // Translators: Label of the box holding how many videos a search should look for.
         var resultCountLabel = new StaticText(panel, label: Tr("Number of search results"));
         _resultCount = new SpinCtrl(panel, settings.SearchResultCount, 5, 100);
@@ -135,12 +138,13 @@ internal sealed class GeneralPreferences : LunaPlayer.UI.Preferences.Preferences
         _checkUpdates = new CheckBox(panel, label: Tr("Check for yt-dlp updates on startup")) { Checked = settings.CheckComponentUpdates };
         // Translators: Button on the YouTube settings page that fetches the extra programs YouTube downloads need.
         var download = new Button(panel, label: Tr("Download YouTube components"));
-        download.Click += (_, _) => operations.DownloadYouTubeComponents(SelectedChannel);
+        download.Click += (_, _) => operations.DownloadYouTubeComponents(SelectedChannel, _usePoTokenProvider.Checked);
 
         var sizer = new BoxSizer(Orientation.Vertical);
         AddField(sizer, videoQualityLabel, _videoQuality);
         AddField(sizer, audioQualityLabel, _audioQuality);
         AddField(sizer, clientLabel, _playerClient);
+        sizer.Add(_usePoTokenProvider, flags: SizerFlags.BorderLeft | SizerFlags.BorderRight | SizerFlags.BorderBottom, border: 8);
         AddField(sizer, resultCountLabel, _resultCount);
         sizer.Add(_searchSuggestions, flags: SizerFlags.BorderLeft | SizerFlags.BorderRight | SizerFlags.BorderBottom, border: 8);
         AddField(sizer, mixedLinkLabel, _mixedLink);
@@ -159,6 +163,9 @@ internal sealed class GeneralPreferences : LunaPlayer.UI.Preferences.Preferences
         Help(_playerClient,
             // Translators: F1 help for the YouTube player client list. Keep yt-dlp as the program name.
             Tr("Default lets yt-dlp choose how to request streams for playback and downloads. Try another client if a video will not play. Luna uses the default if the selected client fails or cannot use your cookies."));
+        Help(_usePoTokenProvider,
+            // Translators: F1 help for the optional Proof of Origin (PO) token provider. Keep the program names unchanged.
+            Tr("Download the PO token provider with the YouTube components. When YouTube requires proof of origin, yt-dlp can use Deno to generate a token locally. Clear this check box to stop using the provider."));
         Help(_resultCount,
             // Translators: Help text for the box holding how many videos a search should look for. The two numbers are
             // the smallest and largest it accepts.
@@ -179,7 +186,7 @@ internal sealed class GeneralPreferences : LunaPlayer.UI.Preferences.Preferences
         Help(download,
             // Translators: Help text for the button that fetches the extra programs YouTube downloads need. "yt-dlp" is
             // a program name and is not translated.
-            Tr("Fetches yt-dlp and the JavaScript runtime it needs. YouTube playback and downloads do not work until these are installed."));
+            Tr("Downloads missing YouTube components, including yt-dlp, Deno and, when enabled, the PO token provider."));
         Help(_cookiesPath,
             // Translators: Help text for the box holding the cookie file yt-dlp will use.
             Tr("The cookie file, in Netscape format, that YouTube requests are sent with. Use it for age-restricted or members-only videos. Choosing a file turns off reading cookies from Firefox."));
@@ -278,6 +285,7 @@ internal sealed class GeneralPreferences : LunaPlayer.UI.Preferences.Preferences
         _settings.VideoQuality = VideoQualities[Math.Clamp(_videoQuality.SelectedIndex, 0, VideoQualities.Length - 1)];
         _settings.AudioQuality = AudioQualities[Math.Clamp(_audioQuality.SelectedIndex, 0, AudioQualities.Length - 1)];
         _settings.PlayerClient = (YouTubeClient)Math.Max(0, _playerClient.SelectedIndex);
+        _settings.UsePoTokenProvider = _usePoTokenProvider.Checked;
         _settings.SearchResultCount = _resultCount.Value;
         _settings.SearchSuggestions = _searchSuggestions.Checked;
         _settings.MixedLink = (MixedLinkBehavior)Math.Max(0, _mixedLink.SelectedIndex);
@@ -293,6 +301,7 @@ internal sealed class GeneralPreferences : LunaPlayer.UI.Preferences.Preferences
         _videoQuality.SelectedIndex = Math.Max(0, Array.IndexOf(VideoQualities, _settings.VideoQuality));
         _audioQuality.SelectedIndex = Math.Max(0, Array.IndexOf(AudioQualities, _settings.AudioQuality));
         _playerClient.SelectedIndex = (int)_settings.PlayerClient;
+        _usePoTokenProvider.Checked = _settings.UsePoTokenProvider;
         _resultCount.Value = _settings.SearchResultCount;
         _searchSuggestions.Checked = _settings.SearchSuggestions;
         _mixedLink.SelectedIndex = (int)_settings.MixedLink;

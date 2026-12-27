@@ -27,6 +27,7 @@ internal sealed class Runner
     internal Runner(Settings settings) => _settings = settings;
 
     internal YouTubeClient PlayerClient => _settings.YouTube.PlayerClient;
+    internal bool UsePoTokenProvider => _settings.YouTube.UsePoTokenProvider;
 
     /// <summary>The yt-dlp format selector for sound alone, capped at a bitrate in kbps. A cap of 0 means no
     /// cap (take the best) and a negative cap means take the worst.</summary>
@@ -119,7 +120,7 @@ internal sealed class Runner
         return new YtDlpRun([], diagnostics.Failure(process.ExitCode));
     }
 
-    private static void Stop(Process process)
+    internal static void Stop(Process process)
     {
         try
         {

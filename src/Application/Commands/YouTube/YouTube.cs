@@ -159,9 +159,7 @@ internal sealed partial class YouTube
     /// </remarks>
     private void RunSearch(string query, int filter)
     {
-        if (!Backend.HasComponents
-            && _components.Ensure(_settings.YouTube.Channel, () => RunSearch(query, filter))
-                is not LunaPlayer.YouTube.Components.Service.ComponentsState.Ready)
+        if (!EnsureComponents(() => RunSearch(query, filter)))
             return;
         _sessions.Search(query, filter);
     }

@@ -8,7 +8,7 @@ using LunaPlayer.UI;
 
 namespace LunaPlayer.YouTube.Components;
 
-/// <summary>Everything about the two programs the optional yt-dlp path needs: whether they are there,
+/// <summary>Everything about the components yt-dlp uses: whether they are there,
 /// fetching them, and keeping them current.</summary>
 ///
 /// <remarks>
@@ -24,7 +24,7 @@ internal sealed class Service
     /// <summary>What came of asking for the programs.</summary>
     internal enum ComponentsState
     {
-        /// <summary>Both are installed. Carry on.</summary>
+        /// <summary>All requested components are installed. Carry on.</summary>
         Ready,
         /// <summary>They are being fetched. Do not carry on, but do not undo anything either: the caller
         /// will be told when they arrive.</summary>
@@ -56,9 +56,6 @@ internal sealed class Service
         _installer = installer;
     }
 
-    /// <summary>Whether both programs are installed.</summary>
-    internal static bool Ready => Utils.HasAll;
-
     /// <summary>Makes sure the programs are there, offering to fetch them if they are not.</summary>
     ///
     /// <remarks>
@@ -67,26 +64,28 @@ internal sealed class Service
     /// takes, this returns at once and calls <paramref name="installed"/> when it is over, so the
     /// player stays usable and the caller can pick up where it left off.
     /// </remarks>
-    internal ComponentsState Ensure(YtDlpChannel channel, Action? installed = null)
+    internal ComponentsState Ensure(Action installed)
     {
-        if (Ready)
+        var options = _settings.YouTube;
+        if (Installer.MissingCount(options.UsePoTokenProvider) == 0)
             return ComponentsState.Ready;
         if (!_view.Dialogs.OfferYouTubeComponents())
-            return ComponentsState.Declined;
-        Install(channel, success =>
+            return Utils.HasAll ? ComponentsState.Ready : ComponentsState.Declined;
+        Install(options.Channel, options.UsePoTokenProvider, success =>
         {
             if (success)
-                installed?.Invoke();
+                installed();
         });
         return ComponentsState.Fetching;
     }
 
     /// <summary>Fetches whichever programs are missing, behind a progress window.</summary>
-    /// <param name="finished">Run on the UI thread once it is over, with whether both are now present. Not
+    /// <param name="finished">Run on the UI thread once it is over, with whether all are now present. Not
     /// run at all if the user aborted.</param>
-    internal void Install(YtDlpChannel channel, Action<bool>? finished = null)
+    internal void Install(YtDlpChannel channel, bool usePoTokenProvider, Action<bool>? finished = null)
     {
-        if (Ready)
+        var steps = Installer.MissingCount(usePoTokenProvider);
+        if (steps == 0)
         {
             _view.Dialogs.ShowInfo(
                 // Translators: Shown when the extra programs YouTube's yt-dlp support needs are already there.
@@ -94,7 +93,6 @@ internal sealed class Service
             finished?.Invoke(true);
             return;
         }
-        var steps = Installer.MissingCount;
         var prompt = new ProgressPrompt(
             // Translators: Title of the window shown while the extra programs for yt-dlp are being fetched.
             Tr("Downloading YouTube components"),
@@ -108,7 +106,7 @@ internal sealed class Service
                     + "\n" + Sizes(update);
             }) { Detailed = true };
         BackgroundProgress.Start(_view, _dispatcher, prompt,
-            (report, token) => Run(channel, report, token),
+            (report, token) => Run(channel, usePoTokenProvider, report, token),
             outcome =>
             {
                 if (outcome.Success)
@@ -215,16 +213,16 @@ internal sealed class Service
 
     // ---- the background jobs ----
 
-    private YouTubeOutcome Run(YtDlpChannel channel, Action<ProgressUpdate> report, CancellationToken token)
+    private YouTubeOutcome Run(YtDlpChannel channel, bool usePoTokenProvider, Action<ProgressUpdate> report, CancellationToken token)
     {
         try
         {
-            _installer.Install(channel,
+            _installer.Install(channel, usePoTokenProvider,
                 (name, step, got, size) => report(Installer.Step(name, step, got, size)), token);
             // No detail when one simply is not there afterwards: there is nothing to add that the
             // message the user reads does not already say, and an English sentence invented here would be
             // the one line of the window that stayed in English.
-            return Utils.HasAll ? YouTubeOutcome.Ok : new YouTubeOutcome(false);
+            return Installer.MissingCount(usePoTokenProvider) == 0 ? YouTubeOutcome.Ok : new YouTubeOutcome(false);
         }
         catch (OperationCanceledException)
         {

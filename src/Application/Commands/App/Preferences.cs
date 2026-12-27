@@ -90,7 +90,8 @@ internal sealed class Preferences
 
         // Called straight from the button and returns at once: the fetch runs behind its own progress
         // window, which is what keeps the Preferences window answering for the length of a download.
-        void DownloadYouTubeComponents(YtDlpChannel channel) => youTubeComponents.Install(channel);
+        void DownloadYouTubeComponents(YtDlpChannel channel, bool usePoTokenProvider)
+            => youTubeComponents.Install(channel, usePoTokenProvider);
 
         void OpenPreferences(bool spotifyCredentials)
         {

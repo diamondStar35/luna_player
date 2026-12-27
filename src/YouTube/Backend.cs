@@ -23,9 +23,6 @@ internal sealed class Backend
         _channels = channels;
     }
 
-    /// <summary>Whether the programs yt-dlp needs have been fetched.</summary>
-    internal static bool HasComponents => Utils.HasAll;
-
     /// <summary>The text the uploader wrote under a video.</summary>
     /// <remarks>Runs on a worker thread, so the failure it reports is a code and a raw detail; the
     /// sentence the user reads is chosen back on the UI thread.</remarks>

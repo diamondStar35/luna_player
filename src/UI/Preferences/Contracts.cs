@@ -33,5 +33,5 @@ internal sealed record PrefsOps(
     /// old one: the page edits a copy and applies it when the window is accepted. Reading it there would
     /// fetch from whichever line was chosen last time, not the one on screen.
     /// </remarks>
-    Action<YtDlpChannel> DownloadYouTubeComponents,
+    Action<YtDlpChannel, bool> DownloadYouTubeComponents,
     Action<Settings> ApplyImmediate);

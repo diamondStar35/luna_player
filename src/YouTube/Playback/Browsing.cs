@@ -130,8 +130,7 @@ internal sealed class Browsing
 
     internal void OpenChannel(YouTubeResult channel)
     {
-        if (!Backend.HasComponents
-            && _components.Ensure(_settings.YouTube.Channel, () => OpenChannel(channel))
+        if (_components.Ensure(() => OpenChannel(channel))
                 is not Components.Service.ComponentsState.Ready)
             return;
         var videoQuality = (int)_settings.YouTube.VideoQuality;
