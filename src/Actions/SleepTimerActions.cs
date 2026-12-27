@@ -13,12 +13,12 @@ internal static class SleepTimerActions
     internal static IReadOnlyList<ActionDefinition> All { get; } =
     [
         // Translators: Name of the command that opens the window where a sleep timer is set.
-        new(ActionId.OpenSleepTimer, Tr("Set sleep timer..."),
+        new(ActionId.OpenSleepTimer, ShortcutCategory.Playback, Tr("Set sleep timer..."),
             new("s", ShortcutModifiers.Control | ShortcutModifiers.Alt)),
         // Translators: Name of the command that cancels a sleep timer that is counting down.
-        new(ActionId.CancelSleepTimer, Tr("Cancel sleep timer")),
+        new(ActionId.CancelSleepTimer, ShortcutCategory.Playback, Tr("Cancel sleep timer")),
         // Translators: Name of the command that speaks how long is left before the sleep timer fires.
-        new(ActionId.AnnounceSleepTimerRemaining, Tr("Sleep timer remaining"),
+        new(ActionId.AnnounceSleepTimerRemaining, ShortcutCategory.Playback, Tr("Sleep timer remaining"),
             new("t", ShortcutModifiers.Control)),
     ];
 }

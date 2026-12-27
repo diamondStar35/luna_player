@@ -7,53 +7,69 @@ using WxSharp;
 
 namespace LunaPlayer.UI.Preferences;
 
-/// <summary>Which set of bindings a <see cref="ShortcutPreferences"/> page edits.</summary>
-internal enum ShortcutScope
-{
-    /// <summary>Shortcuts that work while the player has the focus. Two slots per action.</summary>
-    Local,
-    /// <summary>Shortcuts registered with the system, which work from any application. One slot per action.
-    /// </summary>
-    Global,
-    MusicServers,
-}
-
 internal sealed class ShortcutPreferences : PreferencesPage
 {
     private readonly ShortcutSettings _settings;
-    private readonly ShortcutScope _scope;
-    private readonly LunaPlayer.UI.Services.GlobalShortcuts? _globals;
-    private readonly ActionDefinition[] _actions;
-    private readonly HashSet<ActionId> _editable;
-    private readonly Dictionary<ActionId, Shortcut> _primary = [];
-    private readonly Dictionary<ActionId, Shortcut> _secondary = [];
+    private readonly ShortcutCategory _category;
+    private readonly ShortcutEditor _editor;
+    private readonly GlobalShortcuts? _globals;
+    private ActionDefinition[] Actions => _editor.Actions;
     private readonly ListCtrl _list;
     private readonly CheckBox? _disableSecondary;
     private readonly Button _editPrimary;
     private readonly Button? _editSecondary;
     private readonly Button _reset;
 
-    /// <param name="globals">The live hot key registrations, released while the user is pressing a
-    /// combination. Without that, a combination already in use fires its action instead of being recorded.
-    /// </param>
-    internal ShortcutPreferences(Window parent, ShortcutSettings settings, ShortcutScope scope, LunaPlayer.UI.Services.GlobalShortcuts? globals)
-        : base(new Panel(parent), scope == ShortcutScope.MusicServers ? LunaPlayer.UI.Subsonic.Words.ShortcutHelp : scope == ShortcutScope.Local
-            // Translators: Spoken description of the Keyboard shortcuts settings page, read when the page is opened.
-            ? Tr("Keyboard shortcuts. Select an action, then edit its primary or secondary local shortcut.")
+    internal static string Label(ShortcutCategory category) => category switch
+    {
+        // Translators: Shortcut category for application settings, help and other general commands.
+        ShortcutCategory.General => Tr("General"),
+        // Translators: Shortcut category for playback and track navigation.
+        ShortcutCategory.Playback => Tr("Playback"),
+        // Translators: Shortcut category for volume, audio tracks and effects.
+        ShortcutCategory.Audio => Tr("Audio"),
+        // Translators: Shortcut category for seeking by time, step size and percentage.
+        ShortcutCategory.Seeking => Tr("Seeking"),
+        // Translators: Shortcut category for opening and managing files.
+        ShortcutCategory.Files => Tr("Files"),
+        // Translators: Shortcut category for playlist commands.
+        ShortcutCategory.Playlists => Tr("Playlists"),
+        // Translators: Shortcut category for saving and jumping to bookmarks.
+        ShortcutCategory.Bookmarks => Tr("Bookmarks"),
+        // Translators: Shortcut category for marking, saving and repeating selections.
+        ShortcutCategory.Selections => Tr("Selections"),
+        // Translators: Shortcut category for reading and loading subtitles.
+        ShortcutCategory.Subtitles => Tr("Subtitles"),
+        // Translators: Shortcut category for YouTube browsing and playback commands.
+        ShortcutCategory.YouTube => Tr("YouTube"),
+        // Translators: Shortcut category for downloading files and managing the download queue.
+        ShortcutCategory.Downloads => Tr("Downloads"),
+        ShortcutCategory.MusicServers => Subsonic.Words.Title,
+        // Translators: Shortcut category for recording commands.
+        ShortcutCategory.Recording => Tr("Recording"),
+        // Translators: Shortcut category for tools and online services.
+        ShortcutCategory.Tools => Tr("Tools"),
+        // Translators: Shortcut page for combinations that work while another application has focus.
+        ShortcutCategory.Global => Tr("Global Shortcuts"),
+        _ => throw new ArgumentOutOfRangeException(nameof(category)),
+    };
+
+    internal ShortcutPreferences(Window parent, ShortcutSettings settings, ShortcutCategory category, GlobalShortcuts? globals)
+        : base(new Panel(parent), category switch
+        {
+            ShortcutCategory.MusicServers => Subsonic.Words.ShortcutHelp,
             // Translators: Spoken description of the Global shortcuts settings page, read when the page is opened.
-            : Tr("System-wide shortcuts. Select an action, then edit the combination that triggers it from any application."))
+            ShortcutCategory.Global => Tr("System-wide shortcuts. Select an action, then edit the combination that triggers it from any application."),
+            // Translators: Spoken description of a shortcut category in Preferences.
+            _ => Tr("Select an action to change its keyboard shortcut. Some actions also have a secondary shortcut."),
+        })
     {
         _settings = settings;
-        _scope = scope;
+        _category = category;
         _globals = globals;
-        _actions = [.. scope == ShortcutScope.MusicServers ? MusicServerActions.All : scope == ShortcutScope.Local ? ActionRegistry.All : GlobalActions.All];
-        _editable = [.. _actions.Select(action => action.Id)];
+        _editor = new ShortcutEditor(settings, category);
         var panel = (Panel)Window;
-        var heading = new StaticText(panel, label: scope == ShortcutScope.MusicServers ? LunaPlayer.UI.Subsonic.Words.Title : scope == ShortcutScope.Local
-            // Translators: Heading above the list of shortcuts that work while the player is the program in front.
-            ? Tr("Local Shortcuts")
-            // Translators: Heading above the list of shortcuts that work while another program is in front.
-            : Tr("Global Shortcuts"));
+        var heading = new StaticText(panel, label: Label(category));
         _list = new ListCtrl(panel, style: ListCtrlStyle.Report | ListCtrlStyle.SingleSelection);
         // Translators: Heading of the shortcut list column naming each command.
         _list.InsertColumn(0, Tr("Action"), 210);
@@ -66,11 +82,14 @@ internal sealed class ShortcutPreferences : PreferencesPage
         if (HasSecondary)
             // Translators: Heading of the shortcut list column holding the second, alternative key combination of each command.
             _list.InsertColumn(2, Tr("Secondary Shortcut"), 135);
-        if (HasSecondary)
+        if (category == ShortcutCategory.MusicServers)
+            // Translators: Column showing the window in which a music server shortcut works.
+            _list.InsertColumn(2, Tr("Applies to"), 125);
+        if (category == ShortcutCategory.General)
         {
-            // Translators: Checkbox below the Local Shortcuts list in Preferences; stop handling each action's alternative key combination.
+            // Translators: Checkbox on the General shortcut page in Preferences; stop handling each action's alternative key combination.
             _disableSecondary = new CheckBox(panel, label: Tr("Disable secondary shortcuts"));
-            // Translators: F1 help for the Disable secondary shortcuts checkbox on the Local Shortcuts preferences page.
+            // Translators: F1 help for the Disable secondary shortcuts checkbox on the General shortcut page.
             Help(_disableSecondary, Tr("Disables the alternative shortcuts in the Secondary Shortcut column so those keys keep their normal behavior in the interface. Primary and global shortcuts remain active. Your secondary shortcut assignments are kept and become active again when you clear this checkbox."));
         }
         _editPrimary = new Button(panel, label: HasSecondary
@@ -108,53 +127,30 @@ internal sealed class ShortcutPreferences : PreferencesPage
         Refresh();
     }
 
-    private bool HasSecondary => _scope == ShortcutScope.Local;
+    private bool HasSecondary => Actions.Any(action => action.SecondaryShortcut is not null);
 
     public override void Apply()
     {
-        if (_scope == ShortcutScope.Local)
-        {
-            _settings.Primary = Overrides(_primary, primary: true);
-            _settings.Secondary = Overrides(_secondary, primary: false);
-            _settings.DisableSecondary = _disableSecondary!.Checked;
-        }
-        else if (_scope == ShortcutScope.MusicServers) _settings.MusicServers = Overrides(_primary, primary: true);
-        else
-        {
-            _settings.Global = Overrides(_primary, primary: true);
-        }
+        if (_disableSecondary is not null)
+            _settings.DisableSecondary = _disableSecondary.Checked;
     }
 
     public override void Refresh()
     {
         if (_disableSecondary is not null)
             _disableSecondary.Checked = _settings.DisableSecondary;
-        _primary.Clear();
-        _secondary.Clear();
-        foreach (var action in _actions)
-        {
-            if (action.PrimaryShortcut is Shortcut primary) _primary[action.Id] = primary;
-            if (action.SecondaryShortcut is Shortcut secondary) _secondary[action.Id] = secondary;
-        }
-        // Keyed on the page's own action set rather than on the loaded defaults: an action that ships without
-        // a shortcut can still have been given one, and that binding has to come back.
-        foreach (var pair in _scope == ShortcutScope.MusicServers ? _settings.MusicServers : _scope == ShortcutScope.Local ? _settings.Primary : _settings.Global)
-            if (_editable.Contains(pair.Key)) _primary[pair.Key] = pair.Value;
-        if (HasSecondary)
-            foreach (var pair in _settings.Secondary)
-                if (_secondary.ContainsKey(pair.Key)) _secondary[pair.Key] = pair.Value;
         Rebuild();
     }
 
     private void Edit(ShortcutSlot slot)
     {
         var index = _list.SelectedIndex;
-        if (index < 0 || index >= _actions.Length) return;
-        var action = _actions[(int)index];
+        if (index < 0 || index >= Actions.Length) return;
+        var action = Actions[(int)index];
         if (slot == ShortcutSlot.Secondary && (!HasSecondary || action.SecondaryShortcut is null)) return;
         var shortcut = Capture();
         if (shortcut is null) return;
-        if (HasConflict(action.Id, slot, shortcut.Value))
+        if (!_editor.TryAssign(action, slot, shortcut.Value))
         {
             Messages.Show(
                 // Translators: Shown when the combination the user pressed is already used by another command.
@@ -162,13 +158,12 @@ internal sealed class ShortcutPreferences : PreferencesPage
                 MessageBoxStyle.Ok | MessageBoxStyle.IconError, Window);
             return;
         }
-        (slot == ShortcutSlot.Primary ? _primary : _secondary)[action.Id] = shortcut.Value;
         Rebuild(index);
     }
 
     private Shortcut? Capture()
     {
-        using var dialog = new ShortcutCapture(Window, allowWin: _scope == ShortcutScope.Global);
+        using var dialog = new ShortcutCapture(Window, allowWin: _category == ShortcutCategory.Global);
         // Hot keys are exclusive, so any that are live would swallow the key press instead of it being recorded.
         _globals?.Suspend();
         try
@@ -181,46 +176,43 @@ internal sealed class ShortcutPreferences : PreferencesPage
         }
     }
 
-    private bool HasConflict(ActionId action, ShortcutSlot slot, Shortcut shortcut)
-    {
-        foreach (var pair in _primary)
-            if (!(pair.Key == action && slot == ShortcutSlot.Primary) && pair.Value == shortcut) return true;
-        foreach (var pair in _secondary)
-            if (!(pair.Key == action && slot == ShortcutSlot.Secondary) && pair.Value == shortcut) return true;
-        return false;
-    }
-
     private void Reset()
     {
         if (!HasChangesFromDefaults()) return;
         if (Messages.Show(
             // Translators: Asks the user to confirm putting every shortcut on this page back to the combination the player came with.
-            Tr("Reset all shortcuts to defaults?"),
+            Tr("Reset the shortcuts on this page to their defaults?"),
             MessageBoxStyle.YesNo | MessageBoxStyle.IconQuestion, Window) != MessageBoxStyle.Yes) return;
-        // Only the working copy is cleared; the stored overrides are rewritten from it in Apply.
+        if (!_editor.TryReset())
+        {
+            Messages.Show(
+                // Translators: A shortcut reset would overwrite a key assignment on a different page.
+                Tr("A default shortcut is in use in another category. Change that assignment before resetting this page."),
+                MessageBoxStyle.Ok | MessageBoxStyle.IconError, Window);
+            return;
+        }
         if (_disableSecondary is not null)
             _disableSecondary.Checked = false;
-        _primary.Clear();
-        _secondary.Clear();
-        foreach (var action in _actions)
-        {
-            if (action.PrimaryShortcut is Shortcut primary) _primary[action.Id] = primary;
-            if (action.SecondaryShortcut is Shortcut secondary) _secondary[action.Id] = secondary;
-        }
         Rebuild();
     }
 
     private void Rebuild(long selected = -1)
     {
         _list.Clear();
-        foreach (var action in _actions)
+        foreach (var action in Actions)
         {
             var row = _list.AddItem(action.Label);
-            _list.SetItem(row, 1, _primary.TryGetValue(action.Id, out var primary) ? primary.ToDisplayString() : string.Empty);
+            _list.SetItem(row, 1, _editor.Get(action)?.ToDisplayString() ?? string.Empty);
             if (HasSecondary)
-                _list.SetItem(row, 2, _secondary.TryGetValue(action.Id, out var secondary) ? secondary.ToDisplayString() : string.Empty);
+                _list.SetItem(row, 2, _editor.Get(action, ShortcutSlot.Secondary)?.ToDisplayString() ?? string.Empty);
+            if (_category == ShortcutCategory.MusicServers)
+                _list.SetItem(row, 2, ShortcutEditor.InServerBrowser(action)
+                    // Translators: A music server shortcut available while browsing a server.
+                    ? Tr("Server browser")
+                    // Translators: A music server shortcut available in Luna's main window.
+                    : Tr("Main player"));
         }
-        if (selected >= 0 && selected < _actions.Length)
+        if (selected >= 0 && selected < Actions.Length)
         {
             _list.SelectedIndex = selected;
             _list.SetFocused(selected);
@@ -235,35 +227,11 @@ internal sealed class ShortcutPreferences : PreferencesPage
         var index = _list.SelectedIndex;
         _editPrimary.Enabled = index >= 0;
         if (_editSecondary is not null)
-            _editSecondary.Enabled = index >= 0 && index < _actions.Length && _actions[(int)index].SecondaryShortcut is not null;
+            _editSecondary.Enabled = index >= 0 && index < Actions.Length && Actions[(int)index].SecondaryShortcut is not null;
         _reset.Enabled = HasChangesFromDefaults();
     }
 
-    /// <summary>Whether anything on the page differs from what the player ships with - a rebinding, a shortcut
-    /// added to an action that has none by default, or one taken away. This is what "Reset to Defaults" has to
-    /// offer to undo, so it decides whether that button is available.</summary>
-    private bool HasChangesFromDefaults()
-        => _disableSecondary?.Checked == true
-            || _actions.Any(action => Current(_primary, action.Id) != action.PrimaryShortcut)
-            || (HasSecondary && _actions.Any(action => Current(_secondary, action.Id) != action.SecondaryShortcut));
-
-    private static Shortcut? Current(IReadOnlyDictionary<ActionId, Shortcut> values, ActionId action)
-        => values.TryGetValue(action, out var value) ? value : null;
-
-    private Dictionary<ActionId, Shortcut> Overrides(IReadOnlyDictionary<ActionId, Shortcut> values, bool primary)
-    {
-        var result = new Dictionary<ActionId, Shortcut>();
-        foreach (var action in _actions)
-        {
-            var defaultValue = primary ? action.PrimaryShortcut : action.SecondaryShortcut;
-            // A secondary slot only exists where the action defines one; a primary binding is storable for
-            // every action, so one given to an action that ships without a shortcut is a delta like any other.
-            if (!primary && defaultValue is null) continue;
-            if (!values.TryGetValue(action.Id, out var current) || current == defaultValue) continue;
-            result[action.Id] = current;
-        }
-        return result;
-    }
+    private bool HasChangesFromDefaults() => _disableSecondary?.Checked == true || _editor.HasChanges;
 }
 
 internal sealed partial class ShortcutCapture : IDisposable

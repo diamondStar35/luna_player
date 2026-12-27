@@ -1,4 +1,5 @@
 using LunaPlayer.UI.Services;
+using LunaPlayer.Actions;
 using LunaPlayer.Configuration;
 using LunaPlayer.Configuration.Models;
 using WxSharp;
@@ -66,8 +67,7 @@ internal sealed class MainDialog : IDisposable
         var recordingLabel = Tr("Recording");
         // Translators: Name of the settings category for the key combinations that work while the player is the program in front.
         var shortcutsLabel = Tr("Keyboard Shortcuts");
-        // Translators: Name of the settings category for the key combinations that work while another program is in front.
-        var globalsLabel = Tr("Global Shortcuts");
+        var globalsLabel = ShortcutPreferences.Label(ShortcutCategory.Global);
 
         var root = _tree.AddRoot("root");
         // AddPage binds a tree item to its lazy page factory. Branches such as YouTube use the same tree
@@ -94,19 +94,27 @@ internal sealed class MainDialog : IDisposable
         AddPage(root, discordLabel, () => new DiscordPreferences(_book, settings.Discord));
         AddPage(root, recordingLabel,
             () => new RecordingPreferences(_book, settings.Recording, dispatcher, catalog));
-        var musicShortcuts = AddPage(root, shortcutsLabel,
-            () => new ShortcutPreferences(_book, settings.Shortcuts, ShortcutScope.Local, globalShortcuts));
-        AddPage(musicShortcuts, LunaPlayer.UI.Subsonic.Words.Title, () => new ShortcutPreferences(_book, settings.Shortcuts, ShortcutScope.MusicServers, globalShortcuts));
+        var shortcutsItem = _tree.Add(root, shortcutsLabel);
+        var shortcutLabels = new List<string>();
+        foreach (var category in Enum.GetValues<ShortcutCategory>())
+        {
+            if (category == ShortcutCategory.Global) continue;
+            var label = ShortcutPreferences.Label(category);
+            shortcutLabels.Add(label);
+            AddPage(shortcutsItem, label, () => new ShortcutPreferences(_book, settings.Shortcuts, category, globalShortcuts));
+        }
         AddPage(root, globalsLabel,
-            () => new ShortcutPreferences(_book, settings.Shortcuts, ShortcutScope.Global, globalShortcuts));
+            () => new ShortcutPreferences(_book, settings.Shortcuts, ShortcutCategory.Global, globalShortcuts));
 
         // A parent with children can otherwise retain expansion state assigned by the native control while
         // items are inserted. Preferences always opens with every optional branch closed.
         _tree.Expand(audioItem, expand: false);
         _tree.Expand(youTubeItem, expand: false);
+        _tree.Expand(shortcutsItem, expand: false);
         SizeTreeToLabels([
             generalLabel, backupLabel, audioLabel, audioGeneralLabel, audioPlaybackLabel, sofaLabel, silenceLabel, youTubeLabel,
-            youTubeGeneralLabel, youTubeDownloadLabel, spotifyLabel, discordLabel, recordingLabel, shortcutsLabel, globalsLabel]);
+            youTubeGeneralLabel, youTubeDownloadLabel, spotifyLabel, discordLabel, recordingLabel, shortcutsLabel, globalsLabel,
+            .. shortcutLabels]);
 
         _tree.SelectionChanged += OnTreeChanged;
         _dialog.Bind(WxEvents.CharHook, OnCharHook);
