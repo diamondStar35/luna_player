@@ -371,7 +371,7 @@ Bookmarks and remembered listening positions belong to the whole book. A bookmar
 
 If **Wrap to top for multiple files** is enabled, Next on the last item returns to the first and Previous on the first returns to the last. Automatic advance follows the same rule.
 
-You can turn off secondary shortcuts in **Preferences > Keyboard Shortcuts**. This lets <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> move between controls in the main window while <kbd>Page Down</kbd> and <kbd>Page Up</kbd> continue to change tracks.
+You can turn off secondary shortcuts in **Preferences > Keyboard Shortcuts > General**. This lets <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> move between controls in the main window while <kbd>Page Down</kbd> and <kbd>Page Up</kbd> continue to change tracks.
 
 ### Going to a file number
 
@@ -731,7 +731,9 @@ Luna validates the address format when an entry is saved. It checks whether the 
 
 ### YouTube components and cookies
 
-Luna uses yt-dlp and a JavaScript runtime for YouTube playback, channel browsing, and downloads. Search, playlist listings, descriptions, and search suggestions use Luna's metadata client, but a result cannot be played until the components are installed. Use **Download YouTube components** in Preferences to install or refresh them.
+Luna uses yt-dlp and Deno for YouTube playback, channel browsing, and downloads. Search, playlist listings, descriptions, and search suggestions use Luna's metadata client. Choose **Preferences > YouTube > General > Download YouTube components** to install missing components.
+
+**Use a PO token provider** is on by default. Some streams require a Proof of Origin (PO) token. Luna installs the bgutil plugin and script with the other components, and Deno fetches the script's dependencies. This first installation may take a few minutes. When yt-dlp requests a token, Deno generates it on your computer. If you already have yt-dlp and Deno, the same download button adds the provider. Clear the check box to skip installing or using the provider. You can turn it back on without downloading it again if it is still installed.
 
 In **Preferences > YouTube > General**, leave **YouTube player client** set to **Default (let yt-dlp choose)** for normal use. You can choose another client to try a different set of streams. Luna retries with the default if that client fails and uses the default directly when your selected client cannot use cookies. Your saved choice stays the same.
 
@@ -860,7 +862,7 @@ Use the **Categories** tree to choose what to browse. Depending on the server an
 
 Choose **Artists**, select an artist in the list and press <kbd>Enter</kbd> to open their albums. Select an album and press Enter again to open its songs. Enter also opens collections such as genres, server playlists and podcast channels. The list's label changes to describe its contents, for example **Albums** or **Songs**.
 
-Opening a collection from the list announces the new view and updates the category tree. Selecting a category in the tree does not add a second announcement of the same view. **Back**, or <kbd>Alt</kbd>+<kbd>Left</kbd>, returns to the previous browsing view without changing playback.
+Opening a collection from the list announces the new view and updates the category tree. Selecting a category in the tree does not add a second announcement of the same view. Choose **Back** or press <kbd>Backspace</kbd> to return to the previous view without changing playback. In the search box, Backspace edits your query.
 
 Use **Library** to narrow the current view to one of the available music libraries.
 
@@ -1039,7 +1041,7 @@ Results are matched to songs on the selected server and restricted to the chosen
 
 ### Browser shortcuts
 
-These shortcuts apply while you are in the music-server browser. Most actions use the selected list rows. Bookmarking uses the currently playing song from the selected account. Change browser shortcuts under **Preferences > Keyboard Shortcuts > Music servers**, separately from the main player's shortcuts.
+Change these shortcuts under **Preferences > Keyboard Shortcuts > Music servers**. The **Applies to** column tells you whether a command works in the main player or in the server browser. Most browser actions use the selected list rows. Bookmarking uses the currently playing song from the selected account.
 
 | Action | Shortcut |
 | --- | --- |
@@ -1057,7 +1059,7 @@ These shortcuts apply while you are in the music-server browser. Most actions us
 | Open the download queue | <kbd>Ctrl</kbd>+<kbd>Q</kbd> |
 | Focus search | <kbd>Ctrl</kbd>+<kbd>F</kbd> |
 | Refresh | <kbd>F5</kbd> |
-| Back | <kbd>Alt</kbd>+<kbd>Left</kbd> |
+| Back | <kbd>Backspace</kbd> (edits text while the search box has focus) |
 | Focus Sort by | <kbd>Alt</kbd>+<kbd>B</kbd> |
 | Focus Sort order | <kbd>Alt</kbd>+<kbd>O</kbd> |
 | Rename or edit a supported selection | <kbd>F2</kbd> |
@@ -1347,7 +1349,8 @@ See [Silence removal and audio processing](#8-silence-removal-and-audio-processi
 | Cookie file / Import from Firefox | Supplies account cookies for videos that require them. Only one cookie source can be active. |
 | yt-dlp update channel | Chooses Stable, Nightly, or Master. |
 | Check for yt-dlp updates on startup | Performs a quiet component check after launch. |
-| Download YouTube components | Installs or refreshes yt-dlp and supporting tools. |
+| Use a PO token provider | Lets yt-dlp request Proof of Origin tokens from bgutil using Deno. Enabled by default. |
+| Download YouTube components | Installs missing components, including the PO token provider when enabled. |
 
 ### Spotify
 
@@ -1429,18 +1432,18 @@ This page sets the defaults used by direct recording shortcuts and seeds the rec
 
 ### Keyboard Shortcuts
 
-This page lists every action that can run while Luna's main window has focus. Each action can have a primary shortcut; a few actions also have a predefined secondary slot.
+Expand **Keyboard Shortcuts** with the Right Arrow key and choose a category such as **General**, **Playback**, **Audio** or **Music servers**. Each page lists the actions in that category. Some actions also have a secondary shortcut.
 
 1. Select an action.
-2. Activate **Edit Primary Shortcut** or, where available, **Edit Secondary Shortcut**.
+2. Activate **Edit Shortcut** or, on pages with two shortcut columns, **Edit Primary Shortcut** or **Edit Secondary Shortcut**.
 3. Press the desired combination. Press <kbd>Escape</kbd> to cancel capture.
 4. Press OK in Preferences to apply the changes.
 
-Immediately after the shortcut list, **Disable secondary shortcuts** turns off every assignment in the Secondary Shortcut column. The keys then keep their normal interface behavior; for example, Tab and Shift+Tab can move focus instead of changing tracks. Primary and global shortcuts are unaffected. Your secondary assignments are kept and become active again when you clear the checkbox and choose OK. Page Up and Page Down are the primary Previous and Next shortcuts.
+On the **General** page, **Disable secondary shortcuts** turns off secondary assignments across all categories. Tab and Shift+Tab can then move focus. Page Up and Page Down still change tracks. Primary and global shortcuts are unaffected. Your secondary assignments become active again when you clear the check box and choose OK.
 
-The **Music servers** child page contains the shortcuts used inside that browser. It has separate assignments for opening collections, playing or adding songs, rating, lyrics, bookmarks, server playlists, downloads and browsing navigation. Changing these does not change the main player's shortcuts. See [Browser shortcuts](#browser-shortcuts) for the defaults.
+The **Music servers** page groups the main player's music server commands with commands that work inside the browser. The two windows have independent assignments. See [Browser shortcuts](#browser-shortcuts) for the defaults.
 
-Luna rejects a combination already assigned to another action in the same shortcut set. Local shortcuts can use printable keys, navigation keys, function keys F1 through F24, and Ctrl, Shift, or Alt modifiers. Use **Reset to Defaults** to restore the complete local shortcut page after confirmation.
+Luna checks for duplicate assignments across categories in the same window. Local shortcuts can use printable keys, navigation keys, function keys F1 through F24, and Ctrl, Shift, or Alt modifiers. **Reset to Defaults** restores only the selected page. If a default key is in use on another page, reassign that key before resetting.
 
 ### Global Shortcuts
 
