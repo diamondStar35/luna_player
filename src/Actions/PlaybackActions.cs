@@ -61,148 +61,148 @@ internal static class PlaybackActions
         var actions = new List<ActionDefinition>
         {
             // Translators: Name of the command that starts playing, or pauses playing, in the shortcuts list.
-            new(ActionId.PlayPause, Tr("Play or pause"), new("space"), new("enter")),
+            new(ActionId.PlayPause, ShortcutCategory.Playback, Tr("Play or pause"), new("space"), new("enter")),
             // Translators: Name of the command that moves back in the file by the chosen seek step.
-            new(ActionId.SeekBackward, Tr("Rewind by one step"), new("left")),
+            new(ActionId.SeekBackward, ShortcutCategory.Seeking, Tr("Rewind by one step"), new("left")),
             // Translators: Name of the command that moves forward in the file by the chosen seek step.
-            new(ActionId.SeekForward, Tr("Fast forward by one step"), new("right")),
+            new(ActionId.SeekForward, ShortcutCategory.Seeking, Tr("Fast forward by one step"), new("right")),
             // Translators: Name of the command that moves back by twice the chosen seek step.
-            new(ActionId.SeekBackwardX2, Tr("Rewind by two steps"), new("left", ShortcutModifiers.Shift)),
+            new(ActionId.SeekBackwardX2, ShortcutCategory.Seeking, Tr("Rewind by two steps"), new("left", ShortcutModifiers.Shift)),
             // Translators: Name of the command that moves forward by twice the chosen seek step.
-            new(ActionId.SeekForwardX2, Tr("Fast forward by two steps"), new("right", ShortcutModifiers.Shift)),
+            new(ActionId.SeekForwardX2, ShortcutCategory.Seeking, Tr("Fast forward by two steps"), new("right", ShortcutModifiers.Shift)),
             // Translators: Name of the command that jumps to the very start of the file.
-            new(ActionId.SeekStart, Tr("Beginning of the file"), new("home")),
+            new(ActionId.SeekStart, ShortcutCategory.Seeking, Tr("Beginning of the file"), new("home")),
             // Translators: Name of the command that jumps to the very end of the file.
-            new(ActionId.SeekEnd, Tr("End of the file"), new("end")),
+            new(ActionId.SeekEnd, ShortcutCategory.Seeking, Tr("End of the file"), new("end")),
             // Translators: Name of the command that opens the window asking for a time to jump to.
-            new(ActionId.GoToTime, Tr("Go to time dialog"), new("g", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
+            new(ActionId.GoToTime, ShortcutCategory.Seeking, Tr("Go to time dialog"), new("g", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
             // Translators: Name of the command that opens the window listing the audio output devices to play through.
-            new(ActionId.SoundCards, Tr("Sound cards dialog"), new("a", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
+            new(ActionId.SoundCards, ShortcutCategory.Audio, Tr("Sound cards dialog"), new("a", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
             // Translators: Name of the command that fills the whole screen with the video, or leaves that mode, shown in the shortcut list and the Player menu.
-            new(ActionId.ToggleFullScreen, Tr("Full screen"), new("f11")),
+            new(ActionId.ToggleFullScreen, ShortcutCategory.Playback, Tr("Full screen"), new("f11")),
             // Translators: Name of the command that opens the window listing the file's audio tracks to switch between.
-            new(ActionId.OpenAudioTracks, Tr("Audio tracks dialog"), new("t", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
+            new(ActionId.OpenAudioTracks, ShortcutCategory.Audio, Tr("Audio tracks dialog"), new("t", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
             // Translators: Shortcut command that jumps to the previous chapter in the current source file.
-            new(ActionId.PreviousChapter, Tr("Go to the previous chapter"), new("page_up", ShortcutModifiers.Control)),
+            new(ActionId.PreviousChapter, ShortcutCategory.Playback, Tr("Go to the previous chapter"), new("page_up", ShortcutModifiers.Control)),
             // Translators: Shortcut command that jumps to the next chapter in the current source file.
-            new(ActionId.NextChapter, Tr("Go to the next chapter"), new("page_down", ShortcutModifiers.Control)),
+            new(ActionId.NextChapter, ShortcutCategory.Playback, Tr("Go to the next chapter"), new("page_down", ShortcutModifiers.Control)),
             // Translators: Shortcut command that speaks the current chapter name.
-            new(ActionId.AnnounceChapter, Tr("Speak current chapter name"), new("c")),
+            new(ActionId.AnnounceChapter, ShortcutCategory.Playback, Tr("Speak current chapter name"), new("c")),
             // Translators: Shortcut command that pauses once at the current chapter's end.
-            new(ActionId.ToggleChapterStop, Tr("Stop playback at the end of current chapter")),
+            new(ActionId.ToggleChapterStop, ShortcutCategory.Playback, Tr("Stop playback at the end of current chapter")),
             // Translators: Shortcut command that treats chapters as individual playlist items.
-            new(ActionId.ToggleAudiobookMode, Tr("Turn audiobook mode on or off")),
+            new(ActionId.ToggleAudiobookMode, ShortcutCategory.Playback, Tr("Turn audiobook mode on or off")),
             // Translators: Shortcut command that selects the next audio track within the current media file.
-            new(ActionId.NextAudioTrack, Tr("Next audio track"), new("page_down", ShortcutModifiers.Shift)),
+            new(ActionId.NextAudioTrack, ShortcutCategory.Audio, Tr("Next audio track"), new("page_down", ShortcutModifiers.Shift)),
             // Translators: Name of the command that switches to the previous audio track in the file.
-            new(ActionId.PreviousAudioTrack, Tr("Previous audio track"), new("page_up", ShortcutModifiers.Shift)),
+            new(ActionId.PreviousAudioTrack, ShortcutCategory.Audio, Tr("Previous audio track"), new("page_up", ShortcutModifiers.Shift)),
             // Translators: Name of the command that starts or stops reading the file's subtitles aloud.
-            new(ActionId.ToggleSubtitles, Tr("Turn subtitle reading on or off"), new("u", ShortcutModifiers.Control)),
+            new(ActionId.ToggleSubtitles, ShortcutCategory.Subtitles, Tr("Turn subtitle reading on or off"), new("u", ShortcutModifiers.Control)),
             // Translators: Name of the command that loads a subtitle file from this computer.
-            new(ActionId.LoadSubtitleFile, Tr("Load subtitle from file"), new("j", ShortcutModifiers.Control)),
+            new(ActionId.LoadSubtitleFile, ShortcutCategory.Subtitles, Tr("Load subtitle from file"), new("j", ShortcutModifiers.Control)),
             // Translators: Name of the command that loads a subtitle from a web address.
-            new(ActionId.LoadSubtitleUrl, Tr("Load subtitle from a web address"), new("j", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
+            new(ActionId.LoadSubtitleUrl, ShortcutCategory.Subtitles, Tr("Load subtitle from a web address"), new("j", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
             // Translators: Name of the command that keeps the chosen subtitle selected across the playlist for this session.
-            new(ActionId.RememberSubtitle, Tr("Remember subtitle for this session"), new("u", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
+            new(ActionId.RememberSubtitle, ShortcutCategory.Subtitles, Tr("Remember subtitle for this session"), new("u", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
             // Translators: Name of the command that makes the sound louder.
-            new(ActionId.VolumeUp, Tr("Increase volume"), new("up")),
+            new(ActionId.VolumeUp, ShortcutCategory.Audio, Tr("Increase volume"), new("up")),
             // Translators: Name of the command that makes the sound quieter.
-            new(ActionId.VolumeDown, Tr("Decrease volume"), new("down")),
+            new(ActionId.VolumeDown, ShortcutCategory.Audio, Tr("Decrease volume"), new("down")),
             // Translators: Name of the command that sets the volume to the loudest setting in one step.
-            new(ActionId.VolumeMaximize, Tr("Set volume to maximum"),
+            new(ActionId.VolumeMaximize, ShortcutCategory.Audio, Tr("Set volume to maximum"),
                 new("up", ShortcutModifiers.Control | ShortcutModifiers.Alt)),
             // Translators: Name of the command that sets the volume to the quietest setting in one step.
-            new(ActionId.VolumeMinimize, Tr("Set volume to minimum"),
+            new(ActionId.VolumeMinimize, ShortcutCategory.Audio, Tr("Set volume to minimum"),
                 new("down", ShortcutModifiers.Control | ShortcutModifiers.Alt)),
             // Translators: Name of the command that speaks the current volume.
-            new(ActionId.AnnounceVolume, Tr("Speak current volume"), new("v")),
+            new(ActionId.AnnounceVolume, ShortcutCategory.Audio, Tr("Speak current volume"), new("v")),
             // Translators: Name of the command that speaks how much of the file has already played.
-            new(ActionId.AnnounceElapsed, Tr("Speak elapsed time"), new("e")),
+            new(ActionId.AnnounceElapsed, ShortcutCategory.Playback, Tr("Speak elapsed time"), new("e")),
             // Translators: Name of the command that speaks how much of the file is left to play.
-            new(ActionId.AnnounceRemaining, Tr("Speak remaining time"), new("r")),
+            new(ActionId.AnnounceRemaining, ShortcutCategory.Playback, Tr("Speak remaining time"), new("r")),
             // Translators: Name of the command that speaks the total length of the file.
-            new(ActionId.AnnounceDuration, Tr("Speak total duration"), new("t")),
+            new(ActionId.AnnounceDuration, ShortcutCategory.Playback, Tr("Speak total duration"), new("t")),
             // Translators: Name of the command that speaks how far through the file playing has reached, as a percentage.
-            new(ActionId.AnnouncePercent, Tr("Speak position as a percentage"), new("p")),
+            new(ActionId.AnnouncePercent, ShortcutCategory.Playback, Tr("Speak position as a percentage"), new("p")),
             // Translators: Name of the command that speaks how fast the file is playing.
-            new(ActionId.AnnounceSpeed, Tr("Speak playback speed"), new("s")),
+            new(ActionId.AnnounceSpeed, ShortcutCategory.Playback, Tr("Speak playback speed"), new("s")),
             // Translators: Name of the command that switches between short and detailed spoken announcements.
-            new(ActionId.ToggleVerbosity, Tr("Switch between brief and detailed announcements"), new("v", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
+            new(ActionId.ToggleVerbosity, ShortcutCategory.General, Tr("Switch between brief and detailed announcements"), new("v", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
             // Translators: Name of the command that plays the file faster.
-            new(ActionId.SpeedUp, Tr("Increase playback speed"), new("up", ShortcutModifiers.Control)),
+            new(ActionId.SpeedUp, ShortcutCategory.Playback, Tr("Increase playback speed"), new("up", ShortcutModifiers.Control)),
             // Translators: Name of the command that plays the file slower.
-            new(ActionId.SpeedDown, Tr("Decrease playback speed"), new("down", ShortcutModifiers.Control)),
+            new(ActionId.SpeedDown, ShortcutCategory.Playback, Tr("Decrease playback speed"), new("down", ShortcutModifiers.Control)),
             // Translators: Name of the command that returns the playing speed to normal.
-            new(ActionId.ResetSpeed, Tr("Reset playback speed to normal"), new("y", ShortcutModifiers.Alt)),
+            new(ActionId.ResetSpeed, ShortcutCategory.Playback, Tr("Reset playback speed to normal"), new("y", ShortcutModifiers.Alt)),
             // Translators: Name of the command that raises audio pitch without changing playback speed.
-            new(ActionId.PitchUp, Tr("Raise pitch"), new("up", ShortcutModifiers.Shift)),
+            new(ActionId.PitchUp, ShortcutCategory.Audio, Tr("Raise pitch"), new("up", ShortcutModifiers.Shift)),
             // Translators: Name of the command that lowers audio pitch without changing playback speed.
-            new(ActionId.PitchDown, Tr("Lower pitch"), new("down", ShortcutModifiers.Shift)),
+            new(ActionId.PitchDown, ShortcutCategory.Audio, Tr("Lower pitch"), new("down", ShortcutModifiers.Shift)),
             // Translators: Name of the command that returns audio pitch to its original value.
-            new(ActionId.ResetPitch, Tr("Reset pitch to normal"),
+            new(ActionId.ResetPitch, ShortcutCategory.Audio, Tr("Reset pitch to normal"),
                 new("p", ShortcutModifiers.Alt | ShortcutModifiers.Shift)),
             // Translators: Name of the command that speaks the current audio pitch.
-            new(ActionId.AnnouncePitch, Tr("Speak current pitch"), new("p", ShortcutModifiers.Shift)),
+            new(ActionId.AnnouncePitch, ShortcutCategory.Audio, Tr("Speak current pitch"), new("p", ShortcutModifiers.Shift)),
             // Translators: Name of the command that moves the sound toward the left speaker.
-            new(ActionId.PanLeft, Tr("Pan audio left"), new("left", ShortcutModifiers.Control)),
+            new(ActionId.PanLeft, ShortcutCategory.Audio, Tr("Pan audio left"), new("left", ShortcutModifiers.Control)),
             // Translators: Name of the command that moves the sound toward the right speaker.
-            new(ActionId.PanRight, Tr("Pan audio right"), new("right", ShortcutModifiers.Control)),
+            new(ActionId.PanRight, ShortcutCategory.Audio, Tr("Pan audio right"), new("right", ShortcutModifiers.Control)),
             // Translators: Name of the command that speaks the current left/right audio balance.
-            new(ActionId.AnnouncePan, Tr("Speak current pan"), new("b")),
+            new(ActionId.AnnouncePan, ShortcutCategory.Audio, Tr("Speak current pan"), new("b")),
             // Translators: Shortcut command that enables or disables headphone spatialization for this session.
-            new(ActionId.ToggleHeadphoneSpatialization, Tr("Turn headphone spatialization on or off"),
+            new(ActionId.ToggleHeadphoneSpatialization, ShortcutCategory.Audio, Tr("Turn headphone spatialization on or off"),
                 new("h", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
             // Translators: Shortcut command that rotates the virtual speakers left around the listener.
-            new(ActionId.RotateSofaLeft, Tr("Rotate headphone spatialization left"),
+            new(ActionId.RotateSofaLeft, ShortcutCategory.Audio, Tr("Rotate headphone spatialization left"),
                 new("left", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
             // Translators: Shortcut command that rotates the virtual speakers right around the listener.
-            new(ActionId.RotateSofaRight, Tr("Rotate headphone spatialization right"),
+            new(ActionId.RotateSofaRight, ShortcutCategory.Audio, Tr("Rotate headphone spatialization right"),
                 new("right", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
             // Translators: Shortcut command that raises the virtual speakers above the listener.
-            new(ActionId.SofaElevationUp, Tr("Raise headphone spatialization elevation"),
+            new(ActionId.SofaElevationUp, ShortcutCategory.Audio, Tr("Raise headphone spatialization elevation"),
                 new("up", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
             // Translators: Shortcut command that lowers the virtual speakers below the listener.
-            new(ActionId.SofaElevationDown, Tr("Lower headphone spatialization elevation"),
+            new(ActionId.SofaElevationDown, ShortcutCategory.Audio, Tr("Lower headphone spatialization elevation"),
                 new("down", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
             // Translators: Name of the command that turns skipping the silent parts of the file on or off.
-            new(ActionId.ToggleSilenceRemoval, Tr("Turn silence removal on or off"), new("m", ShortcutModifiers.Control)),
+            new(ActionId.ToggleSilenceRemoval, ShortcutCategory.Audio, Tr("Turn silence removal on or off"), new("m", ShortcutModifiers.Control)),
             // Translators: Name of the command that opens the equalizer editor on the preset in use, shown in the shortcut list.
-            new(ActionId.EditEqualizerPreset, Tr("Edit the current equalizer preset")),
+            new(ActionId.EditEqualizerPreset, ShortcutCategory.Audio, Tr("Edit the current equalizer preset")),
             // Translators: Name of the command that opens the window listing every equalizer preset, shown in the shortcut list.
-            new(ActionId.ManageEqualizerPresets, Tr("Manage equalizer presets")),
+            new(ActionId.ManageEqualizerPresets, ShortcutCategory.Audio, Tr("Manage equalizer presets")),
             // Translators: Name of the command that marks the beginning of a part of the file to play on its own.
-            new(ActionId.StartSelection, Tr("Mark start of selection"), new("[")),
+            new(ActionId.StartSelection, ShortcutCategory.Selections, Tr("Mark start of selection"), new("[")),
             // Translators: Name of the command that marks the end of a part of the file to play on its own.
-            new(ActionId.EndSelection, Tr("Mark end of selection"), new("]")),
+            new(ActionId.EndSelection, ShortcutCategory.Selections, Tr("Mark end of selection"), new("]")),
             // Translators: Name of the command that forgets the marked part and plays the whole file again.
-            new(ActionId.ClearSelection, Tr("Clear the selection"), new("backspace")),
+            new(ActionId.ClearSelection, ShortcutCategory.Selections, Tr("Clear the selection"), new("backspace")),
             // Translators: Name of the command that marks the beginning of a precise selection slot.
-            new(ActionId.SetSelectionStartMarker, Tr("Set selection start marker"), new("[", ShortcutModifiers.Shift)),
+            new(ActionId.SetSelectionStartMarker, ShortcutCategory.Selections, Tr("Set selection start marker"), new("[", ShortcutModifiers.Shift)),
             // Translators: Name of the command that asks for the exact time where a selection begins.
-            new(ActionId.SetSelectionStartTime, Tr("Set selection start time"), new("[", ShortcutModifiers.Control)),
+            new(ActionId.SetSelectionStartTime, ShortcutCategory.Selections, Tr("Set selection start time"), new("[", ShortcutModifiers.Control)),
             // Translators: Name of the command that marks the end of a precise selection slot.
-            new(ActionId.SetSelectionEndMarker, Tr("Set selection end marker"), new("]", ShortcutModifiers.Shift)),
+            new(ActionId.SetSelectionEndMarker, ShortcutCategory.Selections, Tr("Set selection end marker"), new("]", ShortcutModifiers.Shift)),
             // Translators: Name of the command that asks for the exact time where a selection ends.
-            new(ActionId.SetSelectionEndTime, Tr("Set selection end time"), new("]", ShortcutModifiers.Control)),
+            new(ActionId.SetSelectionEndTime, ShortcutCategory.Selections, Tr("Set selection end time"), new("]", ShortcutModifiers.Control)),
             // Translators: Name of the command that plays the selection before the current one.
-            new(ActionId.PreviousSelection, Tr("Previous selection"), new("b", ShortcutModifiers.Shift)),
+            new(ActionId.PreviousSelection, ShortcutCategory.Selections, Tr("Previous selection"), new("b", ShortcutModifiers.Shift)),
             // Translators: Name of the command that plays the selection after the current one.
-            new(ActionId.NextSelection, Tr("Next selection"), new("n", ShortcutModifiers.Shift)),
+            new(ActionId.NextSelection, ShortcutCategory.Selections, Tr("Next selection"), new("n", ShortcutModifiers.Shift)),
             // Translators: Name of the command that removes the current precise selection slot.
-            new(ActionId.ClearSelectionPoint, Tr("Clear selection point"), new("backspace", ShortcutModifiers.Shift)),
+            new(ActionId.ClearSelectionPoint, ShortcutCategory.Selections, Tr("Clear selection point"), new("backspace", ShortcutModifiers.Shift)),
             // Translators: Name of the command that removes every selection from the current file.
-            new(ActionId.ClearAllSelections, Tr("Clear all selections"), new("backspace", ShortcutModifiers.Control)),
+            new(ActionId.ClearAllSelections, ShortcutCategory.Selections, Tr("Clear all selections"), new("backspace", ShortcutModifiers.Control)),
             // Translators: Name of the command that saves the selected part as a new media file.
-            new(ActionId.SaveSelection, Tr("Save selected time to a file"), new("s", ShortcutModifiers.Control)),
+            new(ActionId.SaveSelection, ShortcutCategory.Selections, Tr("Save selected time to a file"), new("s", ShortcutModifiers.Control)),
             // Translators: Name of the command that saves every precise selection as a separate media file.
-            new(ActionId.SaveSelections, Tr("Save selection points to files"),
+            new(ActionId.SaveSelections, ShortcutCategory.Selections, Tr("Save selection points to files"),
                 new("s", ShortcutModifiers.Control | ShortcutModifiers.Shift)),
             // Translators: Name of the command that turns repeated selection playback on or off.
-            new(ActionId.ToggleRepeatSelections, Tr("Repeat selections")),
+            new(ActionId.ToggleRepeatSelections, ShortcutCategory.Selections, Tr("Repeat selections")),
         };
 
         actions.AddRange(SeekSteps.Select(step => new ActionDefinition(
-            step.Id,
+            step.Id, ShortcutCategory.Seeking,
             // Translators: Name of the command that chooses how far a single rewind or fast forward moves.
             // {amount} is one of the seek step amounts, such as "10 seconds".
             TrFormat("Set seek step to {amount}", step.Label),
@@ -218,7 +218,7 @@ internal static class PlaybackActions
                 ? new Shortcut("0", ShortcutModifiers.Control | ShortcutModifiers.Shift)
                 : null;
             actions.Add(new ActionDefinition(
-                jump.Id,
+                jump.Id, ShortcutCategory.Seeking,
                 // Translators: Name of the command that jumps to a position given as a percentage of the file.
                 // {percent} is a whole number from 10 to 100.
                 TrFormat("Jump to {percent}% of the file", jump.Percent),

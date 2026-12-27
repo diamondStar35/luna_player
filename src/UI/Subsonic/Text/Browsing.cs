@@ -121,5 +121,5 @@ internal static partial class Words
         Tr("The starting year must not be later than the ending year.");
     internal static string ShortcutHelp =>
         // Translators: Description of the music-server browser shortcut preferences page.
-        Tr("These shortcuts work in the Music servers browser. Playback and download shortcuts apply to its item list. Select an action to change its shortcut.");
+        Tr("Shortcuts for opening music servers and controlling the current song work in the main player. Browser shortcuts apply while browsing the server. Backspace edits text when search has focus.");
 }
