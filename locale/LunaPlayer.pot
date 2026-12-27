@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Luna Player\n"
 "Report-Msgid-Bugs-To: https://github.com/diamondStar35/luna_player/issues\n"
-"POT-Creation-Date: 2026-12-25 14:09+0200\n"
+"POT-Creation-Date: 2026-12-28 00:03+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -805,56 +805,56 @@ msgstr ""
 
 #. Translators: Name of the command that opens the Luna Player user guide.
 #. Translators: Help menu item that opens the user guide matching the application language.
-#: Actions/Registry.cs:16 UI/Menus/HelpMenu.cs:18
+#: Actions/Registry.cs:23 UI/Menus/HelpMenu.cs:18
 msgid "User guide"
 msgstr ""
 
 #. Translators: Name of the command that shows information about Luna Player.
 #. Translators: Help menu item that shows information about Luna Player.
-#: Actions/Registry.cs:18 UI/Menus/HelpMenu.cs:20
+#: Actions/Registry.cs:25 UI/Menus/HelpMenu.cs:20
 msgid "About"
 msgstr ""
 
 #. Translators: Name of the command that opens the notes for the installed Luna Player release.
 #. Translators: Help menu item that opens the GitHub page for the installed release.
-#: Actions/Registry.cs:20 UI/Menus/HelpMenu.cs:22
+#: Actions/Registry.cs:27 UI/Menus/HelpMenu.cs:22
 msgid "Release notes"
 msgstr ""
 
 #. Translators: Name of the command that opens the PayPal donation page in a web browser.
 #. Translators: Help menu item that opens the PayPal donation page in a web browser.
-#: Actions/Registry.cs:22 UI/Menus/HelpMenu.cs:24
+#: Actions/Registry.cs:29 UI/Menus/HelpMenu.cs:24
 msgid "Donate"
 msgstr ""
 
 #. Translators: Name of the command that checks whether a newer Luna Player release is available.
 #. Translators: Help menu item that checks whether a newer Luna Player release is available.
-#: Actions/Registry.cs:32 UI/Menus/HelpMenu.cs:13
+#: Actions/Registry.cs:39 UI/Menus/HelpMenu.cs:13
 msgid "Check for app updates"
 msgstr ""
 
 #. Translators: Name of the command that opens the window for converting files to another audio format.
-#: Actions/Registry.cs:42
+#: Actions/Registry.cs:49
 msgid "Open the media converter"
 msgstr ""
 
 #. Translators: Name of the command opening the internet radio browser.
-#: Actions/Registry.cs:44
+#: Actions/Registry.cs:51
 msgid "Open the radio browser"
 msgstr ""
 
 #. Translators: Command in shortcut preferences that opens the Spotify home, search and library browser. Keep Spotify unchanged.
-#: Actions/Registry.cs:46
+#: Actions/Registry.cs:53
 msgid "Open the Spotify browser"
 msgstr ""
 
 #. Translators: Command opening the Navidrome, Subsonic and OpenSubsonic music-server browser.
-#: Actions/Registry.cs:48
+#: Actions/Registry.cs:55
 msgid "Open music servers"
 msgstr ""
 
 #. Translators: Command opening the Spotify account and audio-quality page in Preferences. Keep Spotify unchanged.
-#: Actions/Registry.cs:50
+#: Actions/Registry.cs:57
 msgid "Spotify preferences"
 msgstr ""
 
@@ -986,12 +986,12 @@ msgid "Could not apply the silence removal filter."
 msgstr ""
 
 #. Translators: Shown when the settings the user accepted could not be written to disk.
-#: Application/Commands/App/Preferences.cs:125
+#: Application/Commands/App/Preferences.cs:126
 msgid "Could not save settings."
 msgstr ""
 
 #. Translators: Shown after the user picks a different language, because the player only reads it when it starts.
-#: Application/Commands/App/Preferences.cs:132
+#: Application/Commands/App/Preferences.cs:133
 msgid "Please restart the app for language changes to take effect."
 msgstr ""
 
@@ -1107,7 +1107,7 @@ msgstr ""
 
 #. Translators: Stands in for a file size the download server did not state.
 #. Translators: Stands in for a file size the download did not state.
-#: Application/Commands/App/Updates.cs:263 YouTube/Components/Service.cs:309
+#: Application/Commands/App/Updates.cs:263 YouTube/Components/Service.cs:307
 msgid "Unknown"
 msgstr ""
 
@@ -2861,7 +2861,7 @@ msgstr ""
 #. Translators: Adds {reason}, the system's explanation, below a destination-folder error.
 #. Translators: Adds {reason}, the system's explanation, below the YouTube component error in {message}.
 #: Application/Commands/Recording/Recording.cs:192 Recording/Sources.cs:89
-#: UI/Conversion/Submit.cs:40 YouTube/Components/Service.cs:129
+#: UI/Conversion/Submit.cs:40 YouTube/Components/Service.cs:127
 msgid ""
 "{message}\n"
 "{reason}"
@@ -2905,14 +2905,14 @@ msgstr ""
 #. Translators: Spoken when the playing video does not say which channel published it.
 #. Translators: Spoken when the chosen video does not say which channel published it.
 #: Application/Commands/YouTube/CurrentVideo.cs:87 YouTube/Playback/Feed.cs:55
-#: YouTube/Playback/Sessions.cs:305
+#: YouTube/Playback/Sessions.cs:313
 msgid "Channel link is not available."
 msgstr ""
 
 #. Translators: The short wording spoken when the playing video does not name its channel.
 #. Translators: The short wording spoken when the chosen video does not name its channel.
 #: Application/Commands/YouTube/CurrentVideo.cs:89 YouTube/Playback/Feed.cs:57
-#: YouTube/Playback/Sessions.cs:307
+#: YouTube/Playback/Sessions.cs:315
 msgid "No channel link."
 msgstr ""
 
@@ -3059,22 +3059,22 @@ msgid "Channel links are not supported here."
 msgstr ""
 
 #. Translators: Spoken when the list of search suggestions appears under the YouTube search box.
-#: Application/Commands/YouTube/YouTube.cs:174
+#: Application/Commands/YouTube/YouTube.cs:172
 msgid "Search suggestions shown"
 msgstr ""
 
 #. Translators: The short wording spoken when search suggestions appear.
-#: Application/Commands/YouTube/YouTube.cs:176
+#: Application/Commands/YouTube/YouTube.cs:174
 msgid "Suggestions shown"
 msgstr ""
 
 #. Translators: Spoken when a command that only works on a YouTube video is used on something else.
-#: Application/Commands/YouTube/YouTube.cs:196
+#: Application/Commands/YouTube/YouTube.cs:194
 msgid "No YouTube video is active."
 msgstr ""
 
 #. Translators: The short wording spoken when a YouTube command is used on something that is not one.
-#: Application/Commands/YouTube/YouTube.cs:198
+#: Application/Commands/YouTube/YouTube.cs:196
 msgid "No YouTube video."
 msgstr ""
 
@@ -3614,7 +3614,7 @@ msgstr ""
 #. Translators: File-type name for the entry that shows every file in a picker.
 #. Translators: File type name for showing every file in the cookie-file picker on the general YouTube settings page.
 #: Media/MediaLibrary.cs:70 UI/Iptv/SourceEditDialog.cs:185
-#: UI/YouTube/GeneralPreferences.cs:234
+#: UI/YouTube/GeneralPreferences.cs:241
 msgid "All Files"
 msgstr ""
 
@@ -3995,7 +3995,7 @@ msgstr ""
 #. Translators: Spoken description of the general YouTube settings page, read when the page is open.
 #: UI/Audio/GeneralPreferences.cs:22 UI/Audio/PlaybackPreferences.cs:28
 #: UI/Preferences/General.cs:28 UI/Preferences/Recording.cs:44
-#: UI/YouTube/DownloadPreferences.cs:56 UI/YouTube/GeneralPreferences.cs:49
+#: UI/YouTube/DownloadPreferences.cs:56 UI/YouTube/GeneralPreferences.cs:50
 msgid ""
 "Move through this page with Tab or Shift+Tab. Press F1 while a control is "
 "focused to hear what it changes."
@@ -4332,7 +4332,7 @@ msgstr ""
 #: UI/Iptv/SourceEditDialog.cs:73 UI/Preferences/Recording.cs:72
 #: UI/Recording/MainDialog.cs:154 UI/Selections/SaveDialog.cs:47
 #: UI/Subsonic/Text/Downloads.cs:10 UI/YouTube/DownloadDialog.cs:97
-#: UI/YouTube/DownloadPreferences.cs:66 UI/YouTube/GeneralPreferences.cs:95
+#: UI/YouTube/DownloadPreferences.cs:66 UI/YouTube/GeneralPreferences.cs:98
 msgid "Browse..."
 msgstr ""
 
@@ -4976,7 +4976,7 @@ msgstr ""
 
 #. Translators: Shown for the total download size before yt-dlp reports it.
 #. Translators: Stands in for a version number that could not be read.
-#: UI/Downloads/DownloadProgressDialog.cs:146 YouTube/Components/Service.cs:270
+#: UI/Downloads/DownloadProgressDialog.cs:146 YouTube/Components/Service.cs:268
 msgid "unknown"
 msgstr ""
 
@@ -5480,10 +5480,12 @@ msgstr ""
 
 #. Translators: File-type name for M3U and M3U8 IPTV playlists.
 #. Translators: File menu submenu for creating, managing and saving named playlists.
+#. Translators: Shortcut category for playlist commands.
 #. Translators: Option in the Spotify search filter to show playlists.
 #. Translators: A channel browser tab: the playlists the channel publishes.
 #: UI/Iptv/SourceEditDialog.cs:183 UI/Menus/FileMenu.cs:62
-#: UI/Spotify/BrowserDialog.cs:107 YouTube/Client/Channels.cs:36
+#: UI/Preferences/Shortcut.cs:36 UI/Spotify/BrowserDialog.cs:107
+#: YouTube/Client/Channels.cs:36
 msgid "Playlists"
 msgstr ""
 
@@ -5570,7 +5572,8 @@ msgid "Selection"
 msgstr ""
 
 #. Translators: Name of the Bookmarks menu in the menu bar.
-#: UI/Menus/Builder.cs:82
+#. Translators: Shortcut category for saving and jumping to bookmarks.
+#: UI/Menus/Builder.cs:82 UI/Preferences/Shortcut.cs:38
 msgid "Bookmarks"
 msgstr ""
 
@@ -5591,15 +5594,18 @@ msgstr ""
 
 #. Translators: Name of the menu bar menu holding what can be recorded and how.
 #. Translators: Name of the settings category for recording sound.
+#. Translators: Shortcut category for recording commands.
 #. Translators: Title of the window where recording is set up and started.
 #. Translators: Title of the messages shown about recording.
-#: UI/Menus/Builder.cs:96 UI/Preferences/MainDialog.cs:66
-#: UI/Recording/MainDialog.cs:89 UI/Recording/MainDialog.cs:248
+#: UI/Menus/Builder.cs:96 UI/Preferences/MainDialog.cs:67
+#: UI/Preferences/Shortcut.cs:49 UI/Recording/MainDialog.cs:89
+#: UI/Recording/MainDialog.cs:248
 msgid "Recording"
 msgstr ""
 
 #. Translators: Name of the Tools menu in the menu bar, holding the media converter.
-#: UI/Menus/Builder.cs:99
+#. Translators: Shortcut category for tools and online services.
+#: UI/Menus/Builder.cs:99 UI/Preferences/Shortcut.cs:51
 msgid "Tools"
 msgstr ""
 
@@ -6029,7 +6035,8 @@ msgid "Audio track"
 msgstr ""
 
 #. Translators: Player submenu listing the file's subtitles to read aloud, with Off at the top.
-#: UI/Menus/PlayerMenu.cs:190
+#. Translators: Shortcut category for reading and loading subtitles.
+#: UI/Menus/PlayerMenu.cs:190 UI/Preferences/Shortcut.cs:42
 msgid "Subtitles"
 msgstr ""
 
@@ -6892,49 +6899,54 @@ msgid ""
 msgstr ""
 
 #. Translators: Title of the window holding every setting of the player.
-#: UI/Preferences/MainDialog.cs:39
+#: UI/Preferences/MainDialog.cs:40
 msgid "Preferences"
 msgstr ""
 
 #. Translators: Name of the settings category holding the language, speech and file-opening settings.
 #. Translators: Name of the general settings page inside the Audio category.
 #. Translators: Name of the general settings page inside the YouTube category.
-#: UI/Preferences/MainDialog.cs:46 UI/Preferences/MainDialog.cs:52
-#: UI/Preferences/MainDialog.cs:62
+#. Translators: Shortcut category for application settings, help and other general commands.
+#: UI/Preferences/MainDialog.cs:47 UI/Preferences/MainDialog.cs:53
+#: UI/Preferences/MainDialog.cs:63 UI/Preferences/Shortcut.cs:26
 msgid "General"
 msgstr ""
 
 #. Translators: Name of the settings category for saving a copy of the settings and bookmarks and putting them back.
-#: UI/Preferences/MainDialog.cs:48
+#: UI/Preferences/MainDialog.cs:49
 msgid "Backup and restore"
 msgstr ""
 
 #. Translators: Name of the expandable settings category containing general and playback audio pages.
+#. Translators: Shortcut category for volume, audio tracks and effects.
 #. Translators: One of the download types: save the sound alone as an audio file.
 #. Translators: One of the YouTube download types: save the sound alone as an audio file.
-#: UI/Preferences/MainDialog.cs:50 UI/YouTube/DownloadDialog.cs:66
-#: UI/YouTube/DownloadPreferences.cs:75
+#: UI/Preferences/MainDialog.cs:51 UI/Preferences/Shortcut.cs:30
+#: UI/YouTube/DownloadDialog.cs:66 UI/YouTube/DownloadPreferences.cs:75
 msgid "Audio"
 msgstr ""
 
 #. Translators: Name of the playback settings page inside the Audio category.
+#. Translators: Shortcut category for playback and track navigation.
 #. Translators: Tab containing stream format, listening reports and queue synchronization settings.
-#: UI/Preferences/MainDialog.cs:54 UI/Subsonic/Text/Connections.cs:40
+#: UI/Preferences/MainDialog.cs:55 UI/Preferences/Shortcut.cs:28
+#: UI/Subsonic/Text/Connections.cs:40
 msgid "Playback"
 msgstr ""
 
 #. Translators: Name of the SOFA headphone spatialization settings page inside Audio.
-#: UI/Preferences/MainDialog.cs:56
+#: UI/Preferences/MainDialog.cs:57
 msgid "Headphone spatialization"
 msgstr ""
 
 #. Translators: Name of the settings category for trimming the silent parts out of what is played.
-#: UI/Preferences/MainDialog.cs:58
+#: UI/Preferences/MainDialog.cs:59
 msgid "Silence removal"
 msgstr ""
 
 #. Translators: Name of the expandable settings category containing the general and download pages for YouTube.
-#: UI/Preferences/MainDialog.cs:60
+#. Translators: Shortcut category for YouTube browsing and playback commands.
+#: UI/Preferences/MainDialog.cs:61 UI/Preferences/Shortcut.cs:44
 msgid "YouTube"
 msgstr ""
 
@@ -6943,21 +6955,15 @@ msgstr ""
 #. Translators: Title of the window where a download's name, type, format and quality are chosen.
 #. Translators: The button that starts this download immediately.
 #. Translators: Button that saves the video chosen in the list of results to a folder on this computer.
-#: UI/Preferences/MainDialog.cs:64 UI/Subsonic/Text/Downloads.cs:34
+#: UI/Preferences/MainDialog.cs:65 UI/Subsonic/Text/Downloads.cs:34
 #: UI/YouTube/DownloadDialog.cs:56 UI/YouTube/DownloadDialog.cs:127
 #: UI/YouTube/ResultsDialog.cs:204
 msgid "Download"
 msgstr ""
 
 #. Translators: Name of the settings category for the key combinations that work while the player is the program in front.
-#: UI/Preferences/MainDialog.cs:68
+#: UI/Preferences/MainDialog.cs:69
 msgid "Keyboard Shortcuts"
-msgstr ""
-
-#. Translators: Name of the settings category for the key combinations that work while another program is in front.
-#. Translators: Heading above the list of shortcuts that work while another program is in front.
-#: UI/Preferences/MainDialog.cs:70 UI/Preferences/Shortcut.cs:56
-msgid "Global Shortcuts"
 msgstr ""
 
 #. Translators: Name of the Spotify credentials and audio-quality category in Preferences. Keep Spotify unchanged.
@@ -6975,7 +6981,7 @@ msgid "Discord"
 msgstr ""
 
 #. Translators: Help text for the settings tree down the left of the Preferences window.
-#: UI/Preferences/MainDialog.cs:217
+#: UI/Preferences/MainDialog.cs:225
 msgid ""
 "Use the Arrow keys to move through settings pages. Press the Right Arrow key "
 "on a category to show its pages and the Left Arrow key to hide them. The "
@@ -6983,7 +6989,7 @@ msgid ""
 msgstr ""
 
 #. Translators: Spoken when the user asks for help on a control that has none.
-#: UI/Preferences/MainDialog.cs:224
+#: UI/Preferences/MainDialog.cs:232
 msgid "No detailed help is available for this control."
 msgstr ""
 
@@ -7002,7 +7008,7 @@ msgstr ""
 #. Translators: Label of the list that chooses the sound quality a video's audio is played at.
 #: UI/Preferences/Recording.cs:66 UI/Spotify/CredentialsPreferences.cs:26
 #: UI/YouTube/DownloadDialog.cs:89 UI/YouTube/DownloadPreferences.cs:107
-#: UI/YouTube/GeneralPreferences.cs:62
+#: UI/YouTube/GeneralPreferences.cs:63
 msgid "Audio quality"
 msgstr ""
 
@@ -7077,53 +7083,79 @@ msgstr ""
 msgid "{value} kbps"
 msgstr ""
 
-#. Translators: Spoken description of the Keyboard shortcuts settings page, read when the page is opened.
-#: UI/Preferences/Shortcut.cs:42
-msgid ""
-"Keyboard shortcuts. Select an action, then edit its primary or secondary "
-"local shortcut."
+#. Translators: Shortcut category for seeking by time, step size and percentage.
+#: UI/Preferences/Shortcut.cs:32
+msgid "Seeking"
+msgstr ""
+
+#. Translators: Shortcut category for opening and managing files.
+#: UI/Preferences/Shortcut.cs:34
+msgid "Files"
+msgstr ""
+
+#. Translators: Shortcut category for marking, saving and repeating selections.
+#: UI/Preferences/Shortcut.cs:40
+msgid "Selections"
+msgstr ""
+
+#. Translators: Shortcut category for downloading files and managing the download queue.
+#. Translators: Tab containing the default destination and folder organization for original-file downloads.
+#: UI/Preferences/Shortcut.cs:46 UI/Subsonic/Text/Connections.cs:43
+msgid "Downloads"
+msgstr ""
+
+#. Translators: Shortcut page for combinations that work while another application has focus.
+#: UI/Preferences/Shortcut.cs:53
+msgid "Global Shortcuts"
 msgstr ""
 
 #. Translators: Spoken description of the Global shortcuts settings page, read when the page is opened.
-#: UI/Preferences/Shortcut.cs:44
+#: UI/Preferences/Shortcut.cs:62
 msgid ""
 "System-wide shortcuts. Select an action, then edit the combination that "
 "triggers it from any application."
 msgstr ""
 
-#. Translators: Heading above the list of shortcuts that work while the player is the program in front.
-#: UI/Preferences/Shortcut.cs:54
-msgid "Local Shortcuts"
+#. Translators: Spoken description of a shortcut category in Preferences.
+#: UI/Preferences/Shortcut.cs:64
+msgid ""
+"Select an action to change its keyboard shortcut. Some actions also have a "
+"secondary shortcut."
 msgstr ""
 
 #. Translators: Heading of the shortcut list column naming each command.
-#: UI/Preferences/Shortcut.cs:59
+#: UI/Preferences/Shortcut.cs:75
 msgid "Action"
 msgstr ""
 
 #. Translators: Heading of the shortcut list column holding the first key combination of each command.
-#: UI/Preferences/Shortcut.cs:62
+#: UI/Preferences/Shortcut.cs:78
 msgid "Primary Shortcut"
 msgstr ""
 
 #. Translators: Heading of the shortcut list column holding the key combination of each command, on the page
 #. where a command has only one.
-#: UI/Preferences/Shortcut.cs:65
+#: UI/Preferences/Shortcut.cs:81
 msgid "Shortcut"
 msgstr ""
 
 #. Translators: Heading of the shortcut list column holding the second, alternative key combination of each command.
-#: UI/Preferences/Shortcut.cs:68
+#: UI/Preferences/Shortcut.cs:84
 msgid "Secondary Shortcut"
 msgstr ""
 
-#. Translators: Checkbox below the Local Shortcuts list in Preferences; stop handling each action's alternative key combination.
-#: UI/Preferences/Shortcut.cs:72
+#. Translators: Column showing the window in which a music server shortcut works.
+#: UI/Preferences/Shortcut.cs:87
+msgid "Applies to"
+msgstr ""
+
+#. Translators: Checkbox on the General shortcut page in Preferences; stop handling each action's alternative key combination.
+#: UI/Preferences/Shortcut.cs:91
 msgid "Disable secondary shortcuts"
 msgstr ""
 
-#. Translators: F1 help for the Disable secondary shortcuts checkbox on the Local Shortcuts preferences page.
-#: UI/Preferences/Shortcut.cs:74
+#. Translators: F1 help for the Disable secondary shortcuts checkbox on the General shortcut page.
+#: UI/Preferences/Shortcut.cs:93
 msgid ""
 "Disables the alternative shortcuts in the Secondary Shortcut column so those "
 "keys keep their normal behavior in the interface. Primary and global "
@@ -7132,52 +7164,69 @@ msgid ""
 msgstr ""
 
 #. Translators: Button that changes the first key combination of the chosen command.
-#: UI/Preferences/Shortcut.cs:78
+#: UI/Preferences/Shortcut.cs:97
 msgid "Edit Primary Shortcut"
 msgstr ""
 
 #. Translators: Button that changes the key combination of the chosen command, on the page where a command has only one.
-#: UI/Preferences/Shortcut.cs:80
+#: UI/Preferences/Shortcut.cs:99
 msgid "Edit Shortcut"
 msgstr ""
 
 #. Translators: Button that changes the second, alternative key combination of the chosen command.
-#: UI/Preferences/Shortcut.cs:82
+#: UI/Preferences/Shortcut.cs:101
 msgid "Edit Secondary Shortcut"
 msgstr ""
 
 #. Translators: Button that puts every shortcut on this page back to the combination the player came with.
-#: UI/Preferences/Shortcut.cs:84
+#: UI/Preferences/Shortcut.cs:103
 msgid "Reset to Defaults"
 msgstr ""
 
 #. Translators: Shown when the combination the user pressed is already used by another command.
-#: UI/Preferences/Shortcut.cs:161
+#: UI/Preferences/Shortcut.cs:157
 msgid "That shortcut is already assigned to another action."
 msgstr ""
 
 #. Translators: Asks the user to confirm putting every shortcut on this page back to the combination the player came with.
-#: UI/Preferences/Shortcut.cs:198
-msgid "Reset all shortcuts to defaults?"
+#: UI/Preferences/Shortcut.cs:184
+msgid "Reset the shortcuts on this page to their defaults?"
+msgstr ""
+
+#. Translators: A shortcut reset would overwrite a key assignment on a different page.
+#: UI/Preferences/Shortcut.cs:190
+msgid ""
+"A default shortcut is in use in another category. Change that assignment "
+"before resetting this page."
+msgstr ""
+
+#. Translators: A music server shortcut available while browsing a server.
+#: UI/Preferences/Shortcut.cs:211
+msgid "Server browser"
+msgstr ""
+
+#. Translators: A music server shortcut available in Luna's main window.
+#: UI/Preferences/Shortcut.cs:213
+msgid "Main player"
 msgstr ""
 
 #. Translators: Title of the window that waits for a combination that will work while another program is in front.
-#: UI/Preferences/Shortcut.cs:287
+#: UI/Preferences/Shortcut.cs:255
 msgid "Set Global Shortcut"
 msgstr ""
 
 #. Translators: Title of the small window that waits for the user to press the combination they want.
-#: UI/Preferences/Shortcut.cs:289
+#: UI/Preferences/Shortcut.cs:257
 msgid "Set Shortcut"
 msgstr ""
 
 #. Translators: Message in the window that waits for a system-wide key combination. Escape is the name of the key that closes it.
-#: UI/Preferences/Shortcut.cs:292
+#: UI/Preferences/Shortcut.cs:260
 msgid "Press the desired global shortcut. Escape cancels."
 msgstr ""
 
 #. Translators: Message in the window that waits for a key combination. Escape is the name of the key that closes it.
-#: UI/Preferences/Shortcut.cs:294
+#: UI/Preferences/Shortcut.cs:262
 msgid "Press the desired shortcut. Escape cancels."
 msgstr ""
 
@@ -7437,7 +7486,7 @@ msgstr ""
 #. Translators: Spoken once a video has been added to the favourites from the results list.
 #. Translators: The short wording spoken once a video has been added to the favourites.
 #: UI/Radio/Actions.cs:49 UI/Subsonic/Text/Operations.cs:7
-#: YouTube/Playback/Browsing.cs:194 YouTube/Playback/Browsing.cs:196
+#: YouTube/Playback/Browsing.cs:193 YouTube/Playback/Browsing.cs:195
 msgid "Added to favorites."
 msgstr ""
 
@@ -7446,7 +7495,7 @@ msgstr ""
 #. Translators: Spoken once a video has been taken back out of the favourites from the results list.
 #. Translators: The short wording spoken once a video has been removed from the favourites.
 #: UI/Radio/Actions.cs:51 UI/Subsonic/Text/Operations.cs:10
-#: YouTube/Playback/Browsing.cs:177 YouTube/Playback/Browsing.cs:179
+#: YouTube/Playback/Browsing.cs:176 YouTube/Playback/Browsing.cs:178
 msgid "Removed from favorites."
 msgstr ""
 
@@ -8712,8 +8761,9 @@ msgstr ""
 #. Translators: Description of the music-server browser shortcut preferences page.
 #: UI/Subsonic/Text/Browsing.cs:124
 msgid ""
-"These shortcuts work in the Music servers browser. Playback and download "
-"shortcuts apply to its item list. Select an action to change its shortcut."
+"Shortcuts for opening music servers and controlling the current song work in "
+"the main player. Browser shortcuts apply while browsing the server. "
+"Backspace edits text when search has focus."
 msgstr ""
 
 #. Translators: Heading for the saved music-server connection editor and label of the account selector in the browser.
@@ -8750,11 +8800,6 @@ msgstr ""
 #. Translators: Tab containing the server address and credentials.
 #: UI/Subsonic/Text/Connections.cs:37
 msgid "Connection"
-msgstr ""
-
-#. Translators: Tab containing the default destination and folder organization for original-file downloads.
-#: UI/Subsonic/Text/Connections.cs:43
-msgid "Downloads"
 msgstr ""
 
 #. Translators: Button that checks connection credentials without saving the server profile.
@@ -9865,7 +9910,7 @@ msgstr ""
 #. Translators: Label of the list that chooses the picture quality for downloaded YouTube videos.
 #. Translators: Label of the list that chooses the picture quality a video is played at.
 #: UI/YouTube/DownloadDialog.cs:69 UI/YouTube/DownloadPreferences.cs:79
-#: UI/YouTube/GeneralPreferences.cs:56
+#: UI/YouTube/GeneralPreferences.cs:57
 msgid "Video quality"
 msgstr ""
 
@@ -10099,97 +10144,102 @@ msgid "Favorite videos"
 msgstr ""
 
 #. Translators: Label for the list of YouTube apps that yt-dlp can use for playback and downloads.
-#: UI/YouTube/GeneralPreferences.cs:68
+#: UI/YouTube/GeneralPreferences.cs:69
 msgid "YouTube player client"
 msgstr ""
 
+#. Translators: Enable the optional Proof of Origin (PO) token provider for yt-dlp.
+#: UI/YouTube/GeneralPreferences.cs:73
+msgid "Use a PO token provider"
+msgstr ""
+
 #. Translators: Label of the box holding how many videos a search should look for.
-#: UI/YouTube/GeneralPreferences.cs:72
+#: UI/YouTube/GeneralPreferences.cs:75
 msgid "Number of search results"
 msgstr ""
 
 #. Translators: Tick box on the YouTube settings page: offer search suggestions as the user types.
-#: UI/YouTube/GeneralPreferences.cs:75
+#: UI/YouTube/GeneralPreferences.cs:78
 msgid "Show search suggestions while typing"
 msgstr ""
 
 #. Translators: Label of the list that chooses what to do with a link naming a video and a playlist at once.
-#: UI/YouTube/GeneralPreferences.cs:77
+#: UI/YouTube/GeneralPreferences.cs:80
 msgid "Video+playlist link behavior"
 msgstr ""
 
 #. Translators: One of the choices for a link naming both: ask which was meant, every time.
-#: UI/YouTube/GeneralPreferences.cs:80
+#: UI/YouTube/GeneralPreferences.cs:83
 msgid "Ask every time"
 msgstr ""
 
 #. Translators: One of the choices for a link naming both: always play the single video.
 #. Translators: Button that plays the one video a link names, rather than the playlist it also names.
-#: UI/YouTube/GeneralPreferences.cs:82 UI/YouTube/LinkKindDialog.cs:28
+#: UI/YouTube/GeneralPreferences.cs:85 UI/YouTube/LinkKindDialog.cs:28
 msgid "Play the video"
 msgstr ""
 
 #. Translators: One of the choices for a link naming both: always open the whole playlist.
 #. Translators: Button that lists every video in the playlist a link names, rather than the one video.
-#: UI/YouTube/GeneralPreferences.cs:84 UI/YouTube/LinkKindDialog.cs:31
+#: UI/YouTube/GeneralPreferences.cs:87 UI/YouTube/LinkKindDialog.cs:31
 msgid "Open the playlist"
 msgstr ""
 
 #. Translators: Heading of the group of settings that give YouTube the browser cookies it may need.
-#: UI/YouTube/GeneralPreferences.cs:90
+#: UI/YouTube/GeneralPreferences.cs:93
 msgid "Cookies"
 msgstr ""
 
 #. Translators: Label of the box showing the cookie file yt-dlp will use, if one was chosen.
-#: UI/YouTube/GeneralPreferences.cs:92
+#: UI/YouTube/GeneralPreferences.cs:95
 msgid "Cookie file"
 msgstr ""
 
 #. Translators: Button that switches Luna to reading cookies straight from Firefox each time, with no file.
 #. "Firefox" is a program name and is not translated.
-#: UI/YouTube/GeneralPreferences.cs:99
+#: UI/YouTube/GeneralPreferences.cs:102
 msgid "Import from Firefox"
 msgstr ""
 
 #. Translators: Label of the read-only box that says which cookie source is in use.
-#: UI/YouTube/GeneralPreferences.cs:104
+#: UI/YouTube/GeneralPreferences.cs:107
 msgid "Cookie status"
 msgstr ""
 
 #. Translators: Label of the list that chooses which line of yt-dlp releases to follow. "yt-dlp" is a
 #. program name and is not translated.
-#: UI/YouTube/GeneralPreferences.cs:125
+#: UI/YouTube/GeneralPreferences.cs:128
 msgid "yt-dlp update channel"
 msgstr ""
 
 #. Translators: One of the yt-dlp release lines: the tested one.
-#: UI/YouTube/GeneralPreferences.cs:128
+#: UI/YouTube/GeneralPreferences.cs:131
 msgid "Stable"
 msgstr ""
 
 #. Translators: One of the yt-dlp release lines: rebuilt every night.
-#: UI/YouTube/GeneralPreferences.cs:130
+#: UI/YouTube/GeneralPreferences.cs:133
 msgid "Nightly"
 msgstr ""
 
 #. Translators: One of the yt-dlp release lines: rebuilt from the latest source.
-#: UI/YouTube/GeneralPreferences.cs:132
+#: UI/YouTube/GeneralPreferences.cs:135
 msgid "Master"
 msgstr ""
 
 #. Translators: Tick box on the YouTube settings page: look for a newer yt-dlp each time the player starts.
 #. "yt-dlp" is a program name and is not translated.
-#: UI/YouTube/GeneralPreferences.cs:135
+#: UI/YouTube/GeneralPreferences.cs:138
 msgid "Check for yt-dlp updates on startup"
 msgstr ""
 
 #. Translators: Button on the YouTube settings page that fetches the extra programs YouTube downloads need.
-#: UI/YouTube/GeneralPreferences.cs:137
+#: UI/YouTube/GeneralPreferences.cs:140
 msgid "Download YouTube components"
 msgstr ""
 
 #. Translators: Help text for the list that chooses the picture quality a video is played at.
-#: UI/YouTube/GeneralPreferences.cs:155
+#: UI/YouTube/GeneralPreferences.cs:159
 msgid ""
 "Sets the picture height Luna asks for when you play a video with Enter. A "
 "lower height starts sooner and uses less network; Luna falls back to the "
@@ -10197,30 +10247,38 @@ msgid ""
 msgstr ""
 
 #. Translators: Help text for the list that chooses the sound quality a video's audio is played at.
-#: UI/YouTube/GeneralPreferences.cs:158
+#: UI/YouTube/GeneralPreferences.cs:162
 msgid ""
-"Sets the bitrate Luna asks for when you play a video's sound alone with Ctrl"
-"+Enter. Luna falls back to the closest the video offers."
+"Sets the bitrate Luna asks for when you play a video's sound alone with "
+"Ctrl+Enter. Luna falls back to the closest the video offers."
 msgstr ""
 
 #. Translators: F1 help for the YouTube player client list. Keep yt-dlp as the program name.
-#: UI/YouTube/GeneralPreferences.cs:161
+#: UI/YouTube/GeneralPreferences.cs:165
 msgid ""
 "Default lets yt-dlp choose how to request streams for playback and "
 "downloads. Try another client if a video will not play. Luna uses the "
 "default if the selected client fails or cannot use your cookies."
 msgstr ""
 
+#. Translators: F1 help for the optional Proof of Origin (PO) token provider. Keep the program names unchanged.
+#: UI/YouTube/GeneralPreferences.cs:168
+msgid ""
+"Download the PO token provider with the YouTube components. When YouTube "
+"requires proof of origin, yt-dlp can use Deno to generate a token locally. "
+"Clear this check box to stop using the provider."
+msgstr ""
+
 #. Translators: Help text for the box holding how many videos a search should look for. The two numbers are
 #. the smallest and largest it accepts.
-#: UI/YouTube/GeneralPreferences.cs:165
+#: UI/YouTube/GeneralPreferences.cs:172
 msgid ""
 "Sets the size of the first result page, from 5 through 100 videos. Larger "
 "pages take longer to fetch; reaching the end still loads more results."
 msgstr ""
 
 #. Translators: Help text for the tick box that offers search suggestions while typing.
-#: UI/YouTube/GeneralPreferences.cs:168
+#: UI/YouTube/GeneralPreferences.cs:175
 msgid ""
 "When checked, a list of completions is offered as you type, fetched from "
 "YouTube. When unchecked, no completions are fetched and typing makes no "
@@ -10228,14 +10286,14 @@ msgid ""
 msgstr ""
 
 #. Translators: Help text for the list that chooses what to do with a link naming a video and a playlist at once.
-#: UI/YouTube/GeneralPreferences.cs:171
+#: UI/YouTube/GeneralPreferences.cs:178
 msgid ""
 "For an address containing both a video and a playlist, Luna can ask each "
 "time, open only that video, or list the complete playlist."
 msgstr ""
 
 #. Translators: Help text for the list that chooses which line of yt-dlp releases to follow. "yt-dlp" is a program name and is not translated.
-#: UI/YouTube/GeneralPreferences.cs:174
+#: UI/YouTube/GeneralPreferences.cs:181
 msgid ""
 "Stable changes least often and is intended for normal use. Nightly is "
 "rebuilt each night. Master follows the newest source and may be unreliable."
@@ -10243,7 +10301,7 @@ msgstr ""
 
 #. Translators: Help text for the tick box that looks for a newer yt-dlp at startup. "yt-dlp" is a program
 #. name and is not translated.
-#: UI/YouTube/GeneralPreferences.cs:178
+#: UI/YouTube/GeneralPreferences.cs:185
 msgid ""
 "When checked, Luna looks for a newer yt-dlp when it starts and offers to "
 "download it. When unchecked, no update check runs at startup."
@@ -10251,14 +10309,14 @@ msgstr ""
 
 #. Translators: Help text for the button that fetches the extra programs YouTube downloads need. "yt-dlp" is
 #. a program name and is not translated.
-#: UI/YouTube/GeneralPreferences.cs:182
+#: UI/YouTube/GeneralPreferences.cs:189
 msgid ""
-"Fetches yt-dlp and the JavaScript runtime it needs. YouTube playback and "
-"downloads do not work until these are installed."
+"Downloads missing YouTube components, including yt-dlp, Deno and, when "
+"enabled, the PO token provider."
 msgstr ""
 
 #. Translators: Help text for the box holding the cookie file yt-dlp will use.
-#: UI/YouTube/GeneralPreferences.cs:185
+#: UI/YouTube/GeneralPreferences.cs:192
 msgid ""
 "The cookie file, in Netscape format, that YouTube requests are sent with. "
 "Use it for age-restricted or members-only videos. Choosing a file turns off "
@@ -10266,7 +10324,7 @@ msgid ""
 msgstr ""
 
 #. Translators: Help text for the button that picks a cookie file by hand.
-#: UI/YouTube/GeneralPreferences.cs:188
+#: UI/YouTube/GeneralPreferences.cs:195
 msgid ""
 "Opens a file picker to choose a cookie file saved from your browser. This "
 "turns off reading cookies from Firefox."
@@ -10274,7 +10332,7 @@ msgstr ""
 
 #. Translators: Help text for the button that switches to reading cookies from Firefox. "Firefox" is a
 #. program name and is not translated.
-#: UI/YouTube/GeneralPreferences.cs:192
+#: UI/YouTube/GeneralPreferences.cs:199
 msgid ""
 "Reads cookies straight from Firefox each time, always up to date, with no "
 "file to keep. This clears any cookie file you chose. Firefox must be "
@@ -10282,90 +10340,90 @@ msgid ""
 msgstr ""
 
 #. Translators: Help text for the read-only box that reports which cookie source is in use.
-#: UI/YouTube/GeneralPreferences.cs:195
+#: UI/YouTube/GeneralPreferences.cs:202
 msgid ""
 "Reports whether YouTube requests currently use Firefox cookies, a cookie "
 "file, or no cookies at all."
 msgstr ""
 
 #. Translators: YouTube client selected automatically by yt-dlp. Keep yt-dlp as the program name.
-#: UI/YouTube/GeneralPreferences.cs:202
+#: UI/YouTube/GeneralPreferences.cs:209
 msgid "Default (let yt-dlp choose)"
 msgstr ""
 
 #. Translators: YouTube client for Android devices.
-#: UI/YouTube/GeneralPreferences.cs:204
+#: UI/YouTube/GeneralPreferences.cs:211
 msgid "Android"
 msgstr ""
 
 #. Translators: YouTube client for desktop web browsers.
-#: UI/YouTube/GeneralPreferences.cs:206
+#: UI/YouTube/GeneralPreferences.cs:213
 msgid "Web"
 msgstr ""
 
 #. Translators: YouTube client for mobile web browsers.
-#: UI/YouTube/GeneralPreferences.cs:208
+#: UI/YouTube/GeneralPreferences.cs:215
 msgid "Mobile web"
 msgstr ""
 
 #. Translators: YouTube client for Apple iOS devices.
-#: UI/YouTube/GeneralPreferences.cs:210
+#: UI/YouTube/GeneralPreferences.cs:217
 msgid "iOS"
 msgstr ""
 
 #. Translators: YouTube client for smart televisions.
-#: UI/YouTube/GeneralPreferences.cs:212
+#: UI/YouTube/GeneralPreferences.cs:219
 msgid "Smart TV"
 msgstr ""
 
 #. Translators: YouTube player embedded in another website.
-#: UI/YouTube/GeneralPreferences.cs:214
+#: UI/YouTube/GeneralPreferences.cs:221
 msgid "Embedded web player"
 msgstr ""
 
 #. Translators: YouTube client for Android virtual reality headsets.
-#: UI/YouTube/GeneralPreferences.cs:216
+#: UI/YouTube/GeneralPreferences.cs:223
 msgid "Android VR"
 msgstr ""
 
 #. Translators: YouTube client for creators using YouTube Studio.
-#: UI/YouTube/GeneralPreferences.cs:218
+#: UI/YouTube/GeneralPreferences.cs:225
 msgid "YouTube Studio"
 msgstr ""
 
 #. Translators: YouTube web client for Apple's Safari browser.
-#: UI/YouTube/GeneralPreferences.cs:220
+#: UI/YouTube/GeneralPreferences.cs:227
 msgid "Safari"
 msgstr ""
 
 #. Translators: YouTube client for Samsung televisions.
-#: UI/YouTube/GeneralPreferences.cs:222
+#: UI/YouTube/GeneralPreferences.cs:229
 msgid "Samsung TV"
 msgstr ""
 
 #. Translators: YouTube client for Apple visionOS devices.
-#: UI/YouTube/GeneralPreferences.cs:224
+#: UI/YouTube/GeneralPreferences.cs:231
 msgid "visionOS"
 msgstr ""
 
 #. Translators: File type name in the cookie-file picker on the general YouTube settings page.
-#: UI/YouTube/GeneralPreferences.cs:232
+#: UI/YouTube/GeneralPreferences.cs:239
 msgid "Cookie files"
 msgstr ""
 
 #. Translators: Cookie status: Luna is reading cookies straight from Firefox. "Firefox" is a program
 #. name and is not translated.
-#: UI/YouTube/GeneralPreferences.cs:264
+#: UI/YouTube/GeneralPreferences.cs:271
 msgid "Using Firefox cookies"
 msgstr ""
 
 #. Translators: Cookie status naming the file in use. {path} is a file path.
-#: UI/YouTube/GeneralPreferences.cs:267
+#: UI/YouTube/GeneralPreferences.cs:274
 msgid "Using cookie file: {path}"
 msgstr ""
 
 #. Translators: Cookie status: no cookies are sent with YouTube requests.
-#: UI/YouTube/GeneralPreferences.cs:269
+#: UI/YouTube/GeneralPreferences.cs:276
 msgid "No cookies"
 msgstr ""
 
@@ -10497,7 +10555,7 @@ msgstr ""
 
 #. Translators: A channel browser tab: the channel's ordinary videos.
 #. Translators: Title of the window listing the videos a search or a playlist turned up.
-#: YouTube/Client/Channels.cs:30 YouTube/Playback/Sessions.cs:276
+#: YouTube/Client/Channels.cs:30 YouTube/Playback/Sessions.cs:284
 msgid "Videos"
 msgstr ""
 
@@ -10517,58 +10575,58 @@ msgid "Community"
 msgstr ""
 
 #. Translators: Shown when the extra programs YouTube's yt-dlp support needs are already there.
-#: YouTube/Components/Service.cs:93
+#: YouTube/Components/Service.cs:92
 msgid "YouTube components are already installed."
 msgstr ""
 
 #. Translators: Title of the window shown while the extra programs for yt-dlp are being fetched.
-#: YouTube/Components/Service.cs:100
+#: YouTube/Components/Service.cs:98
 msgid "Downloading YouTube components"
 msgstr ""
 
 #. Translators: First message shown while the extra programs for yt-dlp are being fetched.
-#: YouTube/Components/Service.cs:102
+#: YouTube/Components/Service.cs:100
 msgid "Contacting the download site..."
 msgstr ""
 
 #. Translators: Progress heading while an extra program is being fetched. {name} is the
 #. program and its version, {step} which one it is and {total} how many there are.
-#: YouTube/Components/Service.cs:107
+#: YouTube/Components/Service.cs:105
 msgid "Downloading {name}, {step} of {total}"
 msgstr ""
 
 #. Translators: Shown once the extra programs for yt-dlp have been fetched.
-#: YouTube/Components/Service.cs:118
+#: YouTube/Components/Service.cs:116
 msgid "YouTube components were downloaded successfully."
 msgstr ""
 
 #. Translators: Shown when the extra programs needed for YouTube playback could not be installed.
-#: YouTube/Components/Service.cs:123
+#: YouTube/Components/Service.cs:121
 msgid "Could not install YouTube components."
 msgstr ""
 
 #. Translators: Shown when the user asks to update yt-dlp and it has not been installed.
-#: YouTube/Components/Service.cs:147
+#: YouTube/Components/Service.cs:145
 msgid "yt-dlp is not installed yet."
 msgstr ""
 
 #. Translators: Spoken when the user asks to update yt-dlp.
 #. Translators: The short wording spoken when the user asks to update yt-dlp.
-#: YouTube/Components/Service.cs:153 YouTube/Components/Service.cs:155
+#: YouTube/Components/Service.cs:151 YouTube/Components/Service.cs:153
 msgid "Updating yt-dlp..."
 msgstr ""
 
 #. Translators: Title of the window shown while yt-dlp is updating itself.
-#: YouTube/Components/Service.cs:158
+#: YouTube/Components/Service.cs:156
 msgid "Updating yt-dlp"
 msgstr ""
 
 #. Translators: First message shown while yt-dlp is updating itself.
-#: YouTube/Components/Service.cs:160
+#: YouTube/Components/Service.cs:158
 msgid "Checking current yt-dlp version..."
 msgstr ""
 
-#: YouTube/Components/Service.cs:209
+#: YouTube/Components/Service.cs:207
 msgid ""
 "A newer yt-dlp version is available on the '{channel}' channel.\n"
 "Current version: {current}\n"
@@ -10578,23 +10636,23 @@ msgid ""
 msgstr ""
 
 #. Translators: Shown when yt-dlp could not update itself and said nothing useful about why.
-#: YouTube/Components/Service.cs:266
+#: YouTube/Components/Service.cs:264
 msgid "Could not update yt-dlp."
 msgstr ""
 
 #. Translators: Shown once yt-dlp has updated itself. {old} and {new} are version numbers and
 #. {channel} is the release line being followed.
-#: YouTube/Components/Service.cs:275
+#: YouTube/Components/Service.cs:273
 msgid "yt-dlp updated from {old} to {new} on the '{channel}' channel."
 msgstr ""
 
 #. Translators: Shown when yt-dlp was already the newest build. {version} is its version number
 #. and {channel} is the release line being followed.
-#: YouTube/Components/Service.cs:281
+#: YouTube/Components/Service.cs:279
 msgid "yt-dlp is already up to date ({version}) on the '{channel}' channel."
 msgstr ""
 
-#: YouTube/Components/Service.cs:298
+#: YouTube/Components/Service.cs:296
 msgid ""
 "Total size: {total}\n"
 "Downloaded: {got}\n"
@@ -10652,27 +10710,27 @@ msgid "No videos were found in this playlist."
 msgstr ""
 
 #. Translators: Title of the window shown while a YouTube channel is being opened.
-#: YouTube/Playback/Browsing.cs:144
+#: YouTube/Playback/Browsing.cs:143
 msgid "Loading channel"
 msgstr ""
 
 #. Translators: First message shown while a YouTube channel is being opened.
-#: YouTube/Playback/Browsing.cs:146
+#: YouTube/Playback/Browsing.cs:145
 msgid "Loading channel videos..."
 msgstr ""
 
 #. Translators: Shown when a YouTube channel could not be read.
-#: YouTube/Playback/Browsing.cs:158
+#: YouTube/Playback/Browsing.cs:157
 msgid "Could not read this YouTube channel."
 msgstr ""
 
 #. Translators: Spoken when a video could not be removed from the favourites.
-#: YouTube/Playback/Browsing.cs:185
+#: YouTube/Playback/Browsing.cs:184
 msgid "Could not remove from favorites."
 msgstr ""
 
 #. Translators: Spoken when a video could not be added to the favourites.
-#: YouTube/Playback/Browsing.cs:202
+#: YouTube/Playback/Browsing.cs:201
 msgid "Could not add to favorites."
 msgstr ""
 
@@ -10735,39 +10793,39 @@ msgid "Playlist videos"
 msgstr ""
 
 #. Translators: Shown when an address looked like a YouTube link but names no video.
-#: YouTube/Playback/Sessions.cs:155
+#: YouTube/Playback/Sessions.cs:161
 msgid "This link does not include a YouTube video."
 msgstr ""
 
 #. Translators: Title of the window shown while the address of a video is being looked up.
-#: YouTube/Playback/Sessions.cs:366
+#: YouTube/Playback/Sessions.cs:374
 msgid "Loading YouTube stream"
 msgstr ""
 
 #. Translators: First message shown while the address of a video is being looked up.
-#: YouTube/Playback/Sessions.cs:368
+#: YouTube/Playback/Sessions.cs:376
 msgid "Fetching stream URL..."
 msgstr ""
 
 #. Translators: Shown when a video is private, deleted, or never existed.
-#: YouTube/Utils.cs:172
+#: YouTube/Utils.cs:162
 msgid "This video is not available."
 msgstr ""
 
 #. Translators: Shown when YouTube has the video but will not serve it - age restricted, blocked
 #. in this country, or paid for.
-#: YouTube/Utils.cs:175
+#: YouTube/Utils.cs:165
 msgid "YouTube will not play this video here."
 msgstr ""
 
 #. Translators: Shown when a video exists but offers nothing the player can play.
-#: YouTube/Utils.cs:177
+#: YouTube/Utils.cs:167
 msgid "Could not resolve a playable stream."
 msgstr ""
 
 #. Translators: Shown when the programs YouTube playback needs are not installed. "yt-dlp" is a
 #. program name and is not translated.
-#: YouTube/Utils.cs:180
+#: YouTube/Utils.cs:170
 msgid ""
 "YouTube components are missing. Download them from the YouTube settings to "
 "play or download videos."
@@ -10775,31 +10833,31 @@ msgstr ""
 
 #. Translators: Shown when YouTube is refusing requests from this computer for the time being.
 #. "HTTP 429" is the numbered error it answers with and is not translated.
-#: YouTube/Utils.cs:183
+#: YouTube/Utils.cs:173
 msgid ""
 "YouTube returned HTTP 429 (Too Many Requests). Your IP may be temporarily "
 "rate-limited."
 msgstr ""
 
 #. Translators: Shown when the request never reached YouTube or its answer never arrived.
-#: YouTube/Utils.cs:185
+#: YouTube/Utils.cs:175
 msgid "Could not reach YouTube. Check the network connection."
 msgstr ""
 
 #. Translators: Shown when something went wrong that the player cannot explain more precisely.
-#: YouTube/Utils.cs:189
+#: YouTube/Utils.cs:179
 msgid "Could not read this video."
 msgstr ""
 
 #. Translators: Adds the technical reason under a message about YouTube. {message} is that
 #. message and {details} is the reason, which is not translated.
-#: YouTube/Utils.cs:195
+#: YouTube/Utils.cs:185
 msgid ""
 "{message}\n"
 "Details: {details}"
 msgstr ""
 
 #. Translators: Shown when a video could not be turned into something playable and nothing said why.
-#: YouTube/Utils.cs:211
+#: YouTube/Utils.cs:201
 msgid "Could not resolve YouTube stream."
 msgstr ""
