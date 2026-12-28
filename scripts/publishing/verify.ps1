@@ -1,22 +1,22 @@
 $ErrorActionPreference = 'Stop'
 $metadata = Get-Content release-metadata.json -Raw | ConvertFrom-Json
-$executable = Get-Item 'src/bin/Release/net10.0-windows10.0.19041.0/win-x64/LunaPlayer.exe'
+$publishRoot = (Resolve-Path 'src/bin/Release/net11.0-windows10.0.19041.0/win-x64').Path
+$executable = Get-Item -LiteralPath (Join-Path $publishRoot 'LunaPlayer.exe')
 $builtVersion = ([string]$executable.VersionInfo.ProductVersion).Split('+')[0]
 if ($builtVersion -ne $metadata.version) {
   throw "Built application version '$builtVersion' does not match release version '$($metadata.version)'."
 }
-if (-not (Test-Path -LiteralPath 'src/bin/Release/net10.0-windows10.0.19041.0/win-x64/Updater.exe')) {
+if (-not (Test-Path -LiteralPath (Join-Path $publishRoot 'Updater.exe'))) {
   throw "Updater.exe was not included in the published application."
 }
-if (-not (Test-Path -LiteralPath 'src/bin/Release/net10.0-windows10.0.19041.0/win-x64/docs/en/user-guide.html')) {
+if (-not (Test-Path -LiteralPath (Join-Path $publishRoot 'docs/en/user-guide.html'))) {
   throw "The rendered English user guide was not included in the published application."
 }
-if (Test-Path -LiteralPath 'src/bin/Release/net10.0-windows10.0.19041.0/win-x64/docs/en/user-guide.md') {
+if (Test-Path -LiteralPath (Join-Path $publishRoot 'docs/en/user-guide.md')) {
   throw "The Markdown user-guide source was included in the published application."
 }
 
 $localeRoot = (Resolve-Path 'locale').Path
-$publishRoot = (Resolve-Path 'src/bin/Release/net10.0-windows10.0.19041.0/win-x64').Path
 $catalogues = @(Get-ChildItem -LiteralPath $localeRoot -Recurse -Filter 'LunaPlayer.po')
 if ($catalogues.Count -eq 0) {
   throw 'No translation catalogues were found.'

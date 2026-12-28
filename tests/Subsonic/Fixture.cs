@@ -31,7 +31,7 @@ internal sealed class Handler(Func<Sent, CancellationToken, Task<HttpResponseMes
 }
 internal static class Fixture
 {
-    internal static Options Options => new()
+    internal static Options Options { get; } = new()
     { Server = new Uri("https://music.example/prefix/"), Credentials = new() { Username = "user", Password = "secret" } };
     internal static HttpResponseMessage Json(string payload = "", HttpStatusCode status = HttpStatusCode.OK)
         => new(status) { Content = new StringContent("{\"subsonic-response\":{\"status\":\"ok\",\"version\":\"1.16.1\""
