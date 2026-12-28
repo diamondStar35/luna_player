@@ -19,22 +19,19 @@ internal sealed partial class Player
     internal event Action? SamplingTick;
     internal void SampleMedia() => SamplingTick?.Invoke();
     internal MediaTags? CatalogTags => CurrentPath is { } path && _catalogTags.TryGetValue(path, out var tags) ? tags : null;
-    internal StreamFormat? CurrentStreamFormat
+    internal StreamFormat? GetCurrentStreamFormat()
     {
-        get
-        {
-            if (!_loaded || _engine.IsLoading || _currentInput is null) return null;
-            var expected = _currentInput.Format;
-            if (_engine.GetStreamFormat() is not { } actual) return expected;
-            var sameCodec = expected?.Codec is null || actual.Codec is null
-                || string.Equals(expected.Codec, actual.Codec, StringComparison.OrdinalIgnoreCase);
-            // A server can fall back to another encoding. Do not attach the negotiated
-            // encoding's quality measurements to a different codec observed by the decoder.
-            return new(actual.Codec ?? expected?.Codec, actual.Container ?? (sameCodec ? expected?.Container : null),
-                actual.BitRate ?? (sameCodec ? expected?.BitRate : null), actual.SampleRate ?? (sameCodec ? expected?.SampleRate : null),
-                actual.BitDepth ?? (sameCodec ? expected?.BitDepth : null), actual.Channels ?? (sameCodec ? expected?.Channels : null),
-                sameCodec ? expected?.Transcoded : null);
-        }
+        if (!_loaded || _engine.IsLoading || _currentInput is null) return null;
+        var expected = _currentInput.Format;
+        if (_engine.GetStreamFormat() is not { } actual) return expected;
+        var sameCodec = expected?.Codec is null || actual.Codec is null
+            || string.Equals(expected.Codec, actual.Codec, StringComparison.OrdinalIgnoreCase);
+        // A server can fall back to another encoding. Do not attach the negotiated
+        // encoding's quality measurements to a different codec observed by the decoder.
+        return new(actual.Codec ?? expected?.Codec, actual.Container ?? (sameCodec ? expected?.Container : null),
+            actual.BitRate ?? (sameCodec ? expected?.BitRate : null), actual.SampleRate ?? (sameCodec ? expected?.SampleRate : null),
+            actual.BitDepth ?? (sameCodec ? expected?.BitDepth : null), actual.Channels ?? (sameCodec ? expected?.Channels : null),
+            sameCodec ? expected?.Transcoded : null);
     }
     internal void SetMediaResolver(IMediaResolver resolver, Action<Action> post) { _mediaResolver = resolver; _postMedia = post; }
 

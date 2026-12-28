@@ -8,7 +8,7 @@ namespace LunaPlayer.Tests.Subsonic.AudioMuse;
 [TestClass, TestCategory("Integration"), TestCategory("Subsonic")]
 public sealed class ClientTests
 {
-    private static Ai.Options Options => new()
+    private static Ai.Options Options { get; } = new()
     { Server = new Uri("https://ai.example/prefix/"), Token = "separate-token", MusicServer = "Home", ResultCount = 7 };
 
     [TestMethod]

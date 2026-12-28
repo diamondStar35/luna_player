@@ -7,7 +7,7 @@ fix, open an issue first to discuss the approach before writing code.
 
 ## Requirements
 
-- .NET 10 SDK
+- .NET 11 SDK
 - Visual Studio 2022 Build Tools or later, with the MSVC v143 x64 build tools
 - Python 3, with the documentation packages in `docs/requirements.txt`
 - GNU gettext tools
@@ -22,7 +22,7 @@ python -m pip install --requirement docs/requirements.txt
 dotnet build src/LunaPlayer.csproj
 ```
 
-The build output is written to `src/bin/<Configuration>/net10.0-windows10.0.19041.0/win-x64/`.
+The build output is written to `src/bin/<Configuration>/net11.0-windows10.0.19041.0/win-x64/`.
 
 If the repository was cloned without submodules, run:
 
@@ -77,7 +77,7 @@ python docs/render_docs.py
 
 Open the generated `docs/<language-code>/user-guide.html` and check its headings, lists, tables,
 links, code blocks and language. Then build Luna and confirm that the HTML appears under
-`src/bin/<Configuration>/net10.0-windows10.0.19041.0/win-x64/docs/<language-code>/`, while the
+`src/bin/<Configuration>/net11.0-windows10.0.19041.0/win-x64/docs/<language-code>/`, while the
 Markdown source does not. If the Help integration changed, run Luna in that language and verify
 that <kbd>F1</kbd> opens the corresponding guide, falling back to English when necessary.
 

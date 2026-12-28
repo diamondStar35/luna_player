@@ -18,7 +18,7 @@ public sealed class FormatTests
         player.SetMediaResolver(new Resolver(), pump.Post);
         player.InsertMedia([(new Reference(Guid.NewGuid(), "song").Address, MediaTags.None)], true);
         await pump.Until(() => player.IsLoaded);
-        var format = player.CurrentStreamFormat!;
+        var format = player.GetCurrentStreamFormat()!;
         Assert.AreEqual(fallback ? "opus" : "flac", format.Codec);
         Assert.AreEqual(fallback ? 48000 : 96000, format.SampleRate);
         Assert.AreEqual(fallback ? (int?)null : 24, format.BitDepth);
