@@ -109,6 +109,11 @@ public sealed class NativeRangeTests
         var start = selection ? 5 : 10.1;
         rig.Player.SeekAbsolute(start + 0.1);
         await rig.Until(() => rig.Player.IsLoaded && !rig.Engine.IsLoading);
+        // Decoder readiness precedes the worker restoring the reopened stream's loop options.
+        await rig.Until(() => MpvSession.TryConvertDouble(rig.Mpv.GetProperty("ab-loop-a"), out var loopStart)
+            && Math.Abs(loopStart) < 0.001
+            && MpvSession.TryConvertDouble(rig.Mpv.GetProperty("ab-loop-b"), out var loopEnd)
+            && Math.Abs(loopEnd - 0.4) < 0.001);
         Assert.AreEqual(0d, Convert.ToDouble(rig.Mpv.GetProperty("ab-loop-a")), 0.001);
         Assert.AreEqual(0.4d, Convert.ToDouble(rig.Mpv.GetProperty("ab-loop-b")), 0.001);
         rig.Player.Play();
