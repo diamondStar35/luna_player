@@ -143,7 +143,7 @@ other languages are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Building from source
 
-Requires the .NET 10 SDK and Visual Studio Build Tools with the MSVC x64 toolchain.
+Requires the .NET 11 SDK and Visual Studio Build Tools with the MSVC x64 toolchain.
 
 ```
 git clone --recurse-submodules https://github.com/diamondStar35/luna_player

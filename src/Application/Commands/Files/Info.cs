@@ -272,7 +272,7 @@ internal sealed partial class Files
         Add(metadata.Value("icy-br"),
             // Translators: Line spoken by Ctrl+Alt+I. {bitrate} is the radio stream's advertised bitrate in kilobits per second. Keep kbps as the bitrate unit.
             value => TrFormat("Bitrate: {bitrate} kbps", value));
-        if (!_spotify.IsActive && _player.CurrentStreamFormat is { } stream)
+        if (!_spotify.IsActive && _player.GetCurrentStreamFormat() is { } stream)
         {
             var description = LunaPlayer.UI.Subsonic.StreamPresentation.Describe(stream);
             if (description.Length > 0) lines.Add(description);

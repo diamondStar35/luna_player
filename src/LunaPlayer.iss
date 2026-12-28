@@ -6,7 +6,7 @@
 ;     ISCC src\LunaPlayer.iss
 ;
 
-#define BuildDir "bin\Release\net10.0-windows10.0.19041.0\win-x64"
+#define BuildDir "bin\Release\net11.0-windows10.0.19041.0\win-x64"
 #define AppExeName "LunaPlayer.exe"
 #define InstallerMarker ".luna_installed"
 
