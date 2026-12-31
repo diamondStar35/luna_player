@@ -66,7 +66,7 @@ internal sealed partial class Player
 
     internal void SetChapters(string path, IReadOnlyList<Chapter> chapters)
     {
-        if (!_playlist.SourceFiles.Any(source => Configuration.Paths.AreSame(path, source)))
+        if (!_playlist.ContainsSource(path))
             return;
         var oldItem = _playlist.CurrentItem;
         var position = SourceElapsed ?? 0;

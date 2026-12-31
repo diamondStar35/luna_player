@@ -14,6 +14,7 @@ internal sealed partial class Metadata : IDisposable
     private readonly IApplicationDispatcher _dispatcher;
     private readonly Lifetime _lifetime = new();
     private readonly HashSet<Guid> _refreshed = [];
+    private string? _playlistIdentity;
     internal event Action<Guid, Exception?>? Status;
 
     internal Metadata(Connections connections, Player player, IApplicationDispatcher dispatcher)
@@ -26,7 +27,7 @@ internal sealed partial class Metadata : IDisposable
     internal void ProfilesChanged()
     {
         foreach (var profile in _connections.Profiles) _player.RetryServerMedia(profile.Id);
-        _refreshed.Clear(); _artworkIdentity = null; CurrentChanged();
+        _refreshed.Clear(); _playlistIdentity = null; _artworkIdentity = null; CurrentChanged();
     }
     private void Changed(Guid server, Entry[] songs)
         => _lifetime.Post(_dispatcher.Post, () => _player.UpdateCatalog(server, songs));
@@ -35,6 +36,9 @@ internal sealed partial class Metadata : IDisposable
     {
         if (_lifetime.Token.IsCancellationRequested) return;
         Artwork();
+        var identity = _player.SourceIdentity;
+        if (_playlistIdentity == identity) return;
+        _playlistIdentity = identity;
         var references = _player.Items.Select(item => item.ServerMedia).Where(reference => reference?.Kind == MediaKind.Song)
             .Select(reference => reference!).GroupBy(reference => reference.ServerId);
         foreach (var group in references)

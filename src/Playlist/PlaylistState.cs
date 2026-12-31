@@ -16,7 +16,14 @@ internal sealed partial class PlaylistState
     private readonly ChapterProjection _projection = new();
     private bool _audiobookMode { get => _projection.Enabled; set => _projection.Enabled = value; }
     private readonly Navigation _navigation;
-    internal PlaylistState() => _navigation = new Navigation(_items);
+    private readonly IReadOnlyList<PlaylistItem> _sourceOrder;
+    private readonly IReadOnlyList<PlaylistItem> _shuffledOrder;
+    internal PlaylistState()
+    {
+        _navigation = new Navigation(_items);
+        _sourceOrder = _items.AsReadOnly();
+        _shuffledOrder = _shuffle.Arrange(_items);
+    }
     private ShuffleOrder _shuffle => _navigation.Order;
     private readonly MarkedFileSet _marks = new();
     private readonly PlaylistEntries _entries = new();
@@ -33,10 +40,11 @@ internal sealed partial class PlaylistState
     internal int Count => _items.Count;
     /// <summary>The files in their active order: shuffled while shuffle is enabled, source order otherwise.</summary>
     internal IReadOnlyList<PlaylistItem> Items => IsShuffleEnabled
-        ? _shuffle.Arrange(_items)
-        : _items.AsReadOnly();
-    internal string SourceIdentity => string.Join(";", _sources.Select(item => item.Id));
-    internal IReadOnlyList<string> SourceFiles => _sources.Select(item => item.Path).DistinctBy(Paths.Key, StringComparer.OrdinalIgnoreCase).ToArray();
+        ? _shuffledOrder
+        : _sourceOrder;
+    internal string SourceIdentity => _sources.Identity;
+    internal IReadOnlyList<string> SourceFiles => _sources.Files;
+    internal bool ContainsSource(string path) => _sources.ContainsPath(path);
     internal bool IsShuffleEnabled => _navigation.Enabled;
     internal bool IsRepeatFileEnabled { get; private set; }
 

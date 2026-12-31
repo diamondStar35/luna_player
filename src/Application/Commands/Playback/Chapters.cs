@@ -20,7 +20,7 @@ internal sealed class Chapters : IDisposable
     private readonly IApplicationDispatcher _dispatcher;
     private readonly Probe _probe = new();
     private CancellationTokenSource? _probing;
-    private string[] _probePaths = [];
+    private IReadOnlyList<string>? _probeSources;
     private string? _probeIdentity;
     private bool _disposed;
 
@@ -141,11 +141,11 @@ internal sealed class Chapters : IDisposable
     {
         // Live radio and Spotify sessions are not finite chapter playlists. Ordinary seekable links can
         // still expose chapters through the active engine without probing every network entry in advance.
-        var paths = _player.AudiobookMode && !_player.InRadioSession && !_player.InSpotifySession
-            ? _player.SourceFiles.Where(File.Exists).ToArray() : [];
+        IReadOnlyList<string> sources = _player.AudiobookMode && !_player.InRadioSession && !_player.InSpotifySession
+            ? _player.SourceFiles : Array.Empty<string>();
         var identity = _player.SourceIdentity;
-        if (_probeIdentity == identity && _probePaths.SequenceEqual(paths, StringComparer.OrdinalIgnoreCase)) return;
-        _probePaths = paths;
+        if (_probeIdentity == identity && ReferenceEquals(_probeSources, sources)) return;
+        _probeSources = sources;
         _probeIdentity = identity;
         _probing?.Cancel();
         _probing?.Dispose();
@@ -154,9 +154,10 @@ internal sealed class Chapters : IDisposable
         var token = cancellation.Token;
         _ = Task.Run(() =>
         {
-            foreach (var path in paths)
+            foreach (var path in sources)
             {
                 if (token.IsCancellationRequested) return;
+                if (!File.Exists(path)) continue;
                 var result = _probe.Read(path, token);
                 if (token.IsCancellationRequested || _disposed) return;
                 if (result?.Chapters is not { } chapters) continue;
