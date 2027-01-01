@@ -30,7 +30,7 @@ internal static partial class ThemeService
         SystemOptions.SetOption(MswDarkModeOption, value);
     }
 
-    private static bool IsHighContrast()
+    internal static bool IsHighContrast()
     {
         var info = new HighContrast { Size = (uint)Marshal.SizeOf<HighContrast>() };
         if (!SystemParametersInfo(SpiGetHighContrast, info.Size, ref info, 0))
