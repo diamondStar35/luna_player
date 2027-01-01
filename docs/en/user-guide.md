@@ -31,7 +31,8 @@ If **Remember last file position** is enabled, starting Luna without another fil
 
 ### Main window
 
-The main window contains a menu bar and five buttons:
+The main window contains a menu bar, a toolbar with **Open file**, **Open folder**
+and **Preferences**, and five playback buttons:
 
 - **Previous** moves to the previous item.
 - **Rewind** moves backward by the selected seek amount.
@@ -40,6 +41,16 @@ The main window contains a menu bar and five buttons:
 - **Next** moves to the next item.
 
 Every command is also available from a menu or shortcut. Items that cannot apply to the current media are disabled. For example, file properties are available for a local file but not for a web stream, and the **Video options** menu is enabled only for an active YouTube video.
+
+The status bar shows the track title, playback state, elapsed and remaining time,
+total duration, current file number and playlist count, volume and speed. Unknown
+times appear as `--:--`, for example while connecting to a live stream. Hover over
+truncated status text to read it in full. Both bars are visible by default; hide
+either in **Preferences > Appearance**. Status updates do not change the window title.
+Larger text sizes and narrow windows use compact status values; full labels
+remain available in tooltips and to screen readers.
+Both bars are hidden during full-screen playback and return to your chosen
+visibility settings when you leave full-screen mode.
 
 ### Keyboard navigation
 
@@ -341,7 +352,7 @@ You can also load subtitles that are not embedded in the video:
 
 Enable **Remember subtitle for this session**, or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd>, to carry the selected subtitle language across the current playlist. This choice lasts only until Luna closes. If the next file has no subtitle in that language, Luna leaves its subtitle selection unchanged.
 
-By default, Luna finishes speaking a subtitle line before reading the next one. Enable **Interrupt the current line when a new subtitle appears** on the General Preferences page if keeping pace with the picture is more important than hearing every line in full.
+By default, Luna finishes speaking a subtitle line before reading the next one. Enable **Interrupt the current line when a new subtitle appears** in **Preferences > Subtitles** if keeping pace with the picture is more important than hearing every line in full.
 
 ### Chapters and audiobooks
 
@@ -1261,19 +1272,51 @@ Press <kbd>F1</kbd> while a setting has focus to hear a detailed explanation of 
 | Setting | Purpose |
 | --- | --- |
 | Language | Uses the Windows display language or an included translation. Restart Luna after changing it. |
-| Theme | Follows Windows or forces a light or dark appearance. High contrast always follows Windows. Restart Luna after changing it. |
-| Start maximized | Opens the main window maximized on the next launch. Off by default, keeping the normal window size. |
 | Remember last file position | Restores the last active local file and its position on the next launch. |
 | Speak file name when navigating | Announces the item reached with Previous or Next. |
 | Check for app updates on startup | Checks quietly after startup and prompts only for a ready, newer release. |
 | Save settings on close | Saves session changes such as volume and speed when Luna exits. Explicitly accepted Preferences changes are still saved immediately. |
 | Open files in the existing window when Luna is already running | Sends files opened from Windows to the current Luna window. Clear it to open each request in a separate window. |
 | Disable system media controls | Removes Luna from the Windows media overlay and ignores hardware media keys. |
-| Show the playing track in the window title | Shows the current item and whether it is paused in Luna's title bar. This is off by default to avoid repeated screen-reader announcements. |
-| Interrupt the current line when a new subtitle appears | Lets a new spoken subtitle cut off the preceding one to keep pace with the picture. |
 | Verbosity | Chooses full Beginner announcements or shorter Advanced announcements. |
 | What would you like to open with files? | Controls whether one opened file brings in no neighbors, its folder, or its folder and subfolders. |
 | Register/Unregister file extensions | Adds or removes Luna's supported media registrations for the current Windows user. |
+
+### Appearance
+
+| Setting | Purpose |
+| --- | --- |
+| Theme | Follows Windows or uses a light or dark appearance. Restart Luna after changing it. |
+| Start maximized | Opens the main window maximized on the next launch. |
+| Show the playing track in the window title | Adds the current track and pause state to the title bar. Off by default to avoid repeated screen-reader announcements. |
+| Show toolbar / Show status bar | Shows or hides each bar independently. Both start enabled. |
+| Video layout | Keeps the current main-window layout or puts video in a dedicated area above the playback buttons. Restart Luna after changing it. |
+| Video scaling | **Fit** preserves the whole picture and its proportions. **Fill** crops edges to fill the area. **Stretch** fills it by changing its proportions. Applied when you press **OK**. |
+| Interface text size | Uses the system font size or a chosen size in points for Luna's window and dialog controls. |
+| Use custom colors | Enables a shared background, text and accent palette. The accent is used for buttons and the toolbar. |
+| Background color / Text color / Accent color | Opens a color picker or accepts a value such as `#336699`. Leave a field empty to follow the theme. |
+
+Custom colors are optional. Windows high-contrast colors take priority. Text size
+and color changes apply when you press **OK**. Existing theme, window-title and
+startup preferences are preserved when upgrading.
+Native Windows menus and system dialogs retain Windows' own appearance and text settings.
+
+### Subtitles
+
+Choose a font and size, bold text, text and background colors, outline color and
+size, shadow offset, and vertical position. Enable **Show subtitle background**
+to draw a background box. Shadow offset also sets the box's padding. Position
+runs from 0 at the top to 100 at the bottom; sizes scale with the video window.
+Font size uses a whole-number spinner and defaults to MPV's 38 scaled pixels at
+a window height of 720 pixels. Outline size and shadow offset use text fields
+that accept decimal values from 0 to 10.
+
+These appearance settings apply to plain-text subtitles. Embedded ASS/SSA
+styling and bitmap subtitles keep their own appearance. Changing appearance
+does not select a subtitle track or turn on spoken subtitles.
+
+**Interrupt the current line when a new subtitle appears** controls speech only.
+It is off by default so each spoken line can finish before the next begins.
 
 ### Backup and restore
 
