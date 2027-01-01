@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Luna Player\n"
 "Report-Msgid-Bugs-To: https://github.com/diamondStar35/luna_player/issues\n"
-"POT-Creation-Date: 2027-01-01 21:27+0200\n"
+"POT-Creation-Date: 2027-01-01 21:35+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6640,9 +6640,8 @@ msgstr ""
 #. Translators: F1 help for the application theme selector.
 #: UI/Preferences/Appearance.cs:37
 msgid ""
-"Chooses a light or dark appearance for Luna. System default follows the "
-"Windows theme. Windows high-contrast colors always take priority. Restart "
-"Luna after changing this setting."
+"Choose a light or dark theme, or follow Windows with System default. Windows "
+"high-contrast colors take priority. Restart Luna to use the new theme."
 msgstr ""
 
 #. Translators: Opens the main window maximized on the next launch.
@@ -6668,17 +6667,17 @@ msgstr ""
 #. Translators: F1 help for showing the main toolbar.
 #: UI/Preferences/Appearance.cs:49
 msgid ""
-"Shows the Open file, Open folder and Preferences toolbar above the playback "
-"buttons. Clear this to hide it; the same commands remain available through "
-"menus and shortcuts. The toolbar is always hidden in full-screen mode."
+"Shows Open file, Open folder and Preferences above the playback buttons. "
+"These commands are also available in the menus. The toolbar stays hidden in "
+"full-screen mode."
 msgstr ""
 
 #. Translators: F1 help for showing playback status.
 #: UI/Preferences/Appearance.cs:51
 msgid ""
-"Shows the track title, playback state, elapsed and remaining time, duration, "
-"file count, volume and speed in the status bar. Clear this to hide the bar. "
-"It is always hidden in full-screen mode."
+"Shows playback details at the bottom of the window: track title, state, "
+"times, file count, volume and speed. The status bar stays hidden in full-"
+"screen mode."
 msgstr ""
 
 #. Translators: Selects which part of the main window hosts video playback.
@@ -6699,8 +6698,8 @@ msgstr ""
 #. Translators: F1 help for the video host layout; this choice is applied only at startup.
 #: UI/Preferences/Appearance.cs:62
 msgid ""
-"Current layout uses the main window for video. Dedicated video area keeps "
-"video above the playback buttons. Restart Luna after changing this setting."
+"Current layout lets video use the main window. Dedicated video area places "
+"it above the playback buttons. Restart Luna to use the new layout."
 msgstr ""
 
 #. Translators: Controls video scaling within its display area.
@@ -6726,9 +6725,9 @@ msgstr ""
 #. Translators: F1 help describing the video scaling choices.
 #: UI/Preferences/Appearance.cs:75
 msgid ""
-"Fit shows the complete picture with its original proportions. Fill crops the "
-"edges to fill the area. Stretch fills the area by changing the picture's "
-"proportions. Changes apply immediately after pressing OK."
+"Fit shows the whole picture without distortion. Fill crops the edges to "
+"cover the video area. Stretch covers the area but can make the picture look "
+"wider or taller."
 msgstr ""
 
 #. Translators: Interface font size in points.
@@ -6739,10 +6738,9 @@ msgstr ""
 #. Translators: F1 help for the interface text-size selector.
 #: UI/Preferences/Appearance.cs:85
 msgid ""
-"Sets the text size in Luna's main window and dialogs, from 8 to 48 points. "
-"System default uses the Windows text size. This does not change subtitle "
-"size or the text in native Windows menus and system dialogs. Changes apply "
-"when you press OK."
+"Sets text in Luna's own windows and dialogs to a size from 8 to 48 points. "
+"System default follows the Windows font size. Subtitle size is controlled on "
+"the Subtitles page."
 msgstr ""
 
 #. Translators: Enables the background, text and accent color overrides below.
@@ -6753,11 +6751,8 @@ msgstr ""
 #. Translators: F1 help for enabling the shared custom color palette.
 #: UI/Preferences/Appearance.cs:90
 msgid ""
-"Enables the Background color, Text color and Accent color fields for Luna's "
-"own windows and dialogs. Clear this to use the current theme's colors. "
-"Native Windows menus and system dialogs keep their own appearance. Windows "
-"high-contrast colors take priority over custom colors. Changes apply when "
-"you press OK."
+"Uses the colors below for Luna's own windows and dialogs instead of the "
+"theme's colors. Windows high-contrast colors take priority."
 msgstr ""
 
 #. Translators: Background color shared by application windows and dialogs.
@@ -6780,77 +6775,62 @@ msgstr ""
 #. Translators: F1 help for entering the shared window background color.
 #: UI/Preferences/Appearance.cs:98
 msgid ""
-"Sets the background color of Luna's main window and dialogs. Enter a color "
-"as #RRGGBB, such as #182235, or leave this field empty to use the current "
-"theme's background."
+"The background color of Luna's windows and dialogs. Enter a color code such "
+"as #182235, or leave blank to follow the theme."
 msgstr ""
 
 #. Translators: F1 help for choosing the shared window background color.
 #: UI/Preferences/Appearance.cs:100
-msgid ""
-"Opens a color picker for window and dialog backgrounds. Accepting a color "
-"puts its code in the Background color field. Press OK in Preferences to "
-"apply it."
+msgid "Choose the window background color from a palette."
 msgstr ""
 
 #. Translators: F1 help for entering the shared foreground text color.
 #: UI/Preferences/Appearance.cs:102
 msgid ""
-"Sets the text color in Luna's main window and dialogs. Enter a color as "
-"#RRGGBB, such as #F2F4F8, or leave this field empty to use the current "
-"theme's text color. Choose a color that is easy to read against your "
-"background."
+"The color of text in Luna's windows and dialogs. Enter a color code such as "
+"#F2F4F8, or leave blank to follow the theme."
 msgstr ""
 
 #. Translators: F1 help for choosing the shared foreground text color.
 #: UI/Preferences/Appearance.cs:104
-msgid ""
-"Opens a color picker for window and dialog text. Accepting a color puts its "
-"code in the Text color field. Press OK in Preferences to apply it."
+msgid "Choose the window text color from a palette."
 msgstr ""
 
 #. Translators: F1 help for entering the shared accent color.
 #: UI/Preferences/Appearance.cs:106
 msgid ""
-"Sets the background color of buttons and the toolbar. Luna chooses light or "
-"dark button text to keep it readable. Enter a color as #RRGGBB, such as "
-"#264066, or leave this field empty to use the current theme's accent."
+"The color used for buttons and the toolbar. Button text adjusts for "
+"contrast. Enter a color code such as #264066, or leave blank to follow the "
+"theme."
 msgstr ""
 
 #. Translators: F1 help for choosing the shared accent color.
 #: UI/Preferences/Appearance.cs:108
-msgid ""
-"Opens a color picker for buttons and the toolbar. Accepting a color puts its "
-"code in the Accent color field. Press OK in Preferences to apply it."
+msgid "Choose the button and toolbar color from a palette."
 msgstr ""
 
 #. Translators: F1 help for showing the track in the title bar.
 #: UI/Preferences/Appearance.cs:112
 msgid ""
-"Shows the current track and pause state in Luna's window title. Screen "
-"readers may announce each title change. Leave this off, the default, to keep "
-"the title as Luna Player."
+"Adds the track name and pause state to the window title. Screen readers may "
+"announce these title changes."
 msgstr ""
 
 #. Translators: F1 help for starting maximized.
 #: UI/Preferences/Appearance.cs:114
-msgid ""
-"Opens Luna's main window maximized. Leave this off to use the normal window "
-"size. Changes take effect the next time Luna starts."
+msgid "Opens Luna with its main window maximized on the next launch."
 msgstr ""
 
 #. Translators: An invalid saved color field is disabled until custom colors are enabled.
 #: UI/Preferences/Appearance.cs:135
-msgid ""
-"{name} is invalid. Enable Use custom colors, then choose a color, enter a "
-"value such as #336699, or clear the field to follow the theme."
+msgid "{name} has an invalid color code. Enable Use custom colors to edit it."
 msgstr ""
 
 #. Translators: Invalid hexadecimal color in Appearance preferences; {name} identifies the field.
 #: UI/Preferences/Appearance.cs:139
 msgid ""
-"{name}: choose a color or enter a value such as #336699. Leave the field "
-"empty to follow the theme."
+"{name}: enter a color code such as #336699, or leave blank to follow the "
+"theme."
 msgstr ""
 
 #. Translators: Spoken description of the backup and restore settings page, read when the page is opened.
@@ -7866,9 +7846,8 @@ msgstr ""
 #. Translators: F1 help for interrupting subtitle speech.
 #: UI/Preferences/Subtitles.cs:29
 msgid ""
-"When reading subtitles aloud, lets a new line stop the one still being "
-"spoken so the speech keeps pace with the picture. Leave it off, the default, "
-"to hear each line to the end before the next begins."
+"Stops the subtitle being spoken when a new line appears. When disabled, "
+"finishes the current line before reading the next."
 msgstr ""
 
 #. Translators: Subtitle font-family label.
@@ -7879,10 +7858,9 @@ msgstr ""
 #. Translators: F1 help for the subtitle font-family edit field.
 #: UI/Preferences/Subtitles.cs:35
 msgid ""
-"Sets the font family used to display plain-text subtitles. Enter an "
-"installed font name or use Choose font. The default, sans-serif, lets the "
-"renderer choose a suitable sans-serif font. Embedded ASS/SSA subtitle fonts "
-"are preserved."
+"Enter an installed font name, such as Arial, or use Choose font to browse. "
+"The default, sans-serif, chooses a suitable font automatically. Subtitles "
+"with their own fonts keep them."
 msgstr ""
 
 #. Translators: Opens a font-family picker for subtitles.
@@ -7892,10 +7870,7 @@ msgstr ""
 
 #. Translators: F1 help for the subtitle font-picker button.
 #: UI/Preferences/Subtitles.cs:42
-msgid ""
-"Opens the Windows font dialog. Accepting a font updates the Font, Font size "
-"and Bold controls on this page. Press OK in Preferences to apply those "
-"choices to plain-text subtitles."
+msgid "Browse installed fonts. Your selection also updates Font size and Bold."
 msgstr ""
 
 #. Translators: Subtitle font size in scaled video pixels.
@@ -7906,10 +7881,9 @@ msgstr ""
 #. Translators: F1 help for the integer subtitle font-size spinner; the unit is scaled video pixels.
 #: UI/Preferences/Subtitles.cs:51
 msgid ""
-"Sets the size of plain-text subtitles. Enter a whole number from 8 to 160 or "
-"use the arrow keys. The default is 38 scaled pixels at a window height of "
-"720 pixels; the displayed size scales with the video window. Embedded ASS/"
-"SSA subtitle sizes are preserved."
+"Controls how large subtitles appear, from 8 to 160. The default, 38, means "
+"38 pixels at a window height of 720 pixels and scales with the window. "
+"Subtitles with their own styling keep their size."
 msgstr ""
 
 #. Translators: Uses bold subtitle text.
@@ -7919,25 +7893,18 @@ msgstr ""
 
 #. Translators: F1 help for bold subtitle text.
 #: UI/Preferences/Subtitles.cs:56
-msgid ""
-"Displays plain-text subtitles in bold to make their letters thicker. Clear "
-"this to use regular text. Embedded ASS/SSA subtitle styling is preserved."
+msgid "Uses thicker letters to make subtitles stand out against the video."
 msgstr ""
 
 #. Translators: F1 help for entering the subtitle text color.
 #: UI/Preferences/Subtitles.cs:60
 msgid ""
-"Sets the color of plain-text subtitle letters. Enter a color as #RRGGBB, "
-"such as #FFFFFF for white. Choose a color that remains readable over the "
-"video or your subtitle background. Embedded ASS/SSA text colors are "
-"preserved."
+"The color of subtitle letters. Enter a color code, such as #FFFFFF for white."
 msgstr ""
 
 #. Translators: F1 help for the subtitle text-color picker button.
 #: UI/Preferences/Subtitles.cs:62
-msgid ""
-"Opens a color picker for plain-text subtitle letters. Accepting a color "
-"fills the Text color field. Press OK in Preferences to apply it."
+msgid "Choose the subtitle text color from a palette."
 msgstr ""
 
 #. Translators: Adds a solid background behind subtitle text.
@@ -7948,26 +7915,21 @@ msgstr ""
 #. Translators: F1 help for drawing a box behind subtitle text.
 #: UI/Preferences/Subtitles.cs:67
 msgid ""
-"Draws a background box around all lines of plain-text subtitles. Background "
-"color sets the box color, and Shadow offset sets its padding. Clear this to "
-"use an outline and optional shadow without a box. Embedded ASS/SSA styling "
-"is preserved."
+"Adds a solid box behind the subtitles to separate them from the picture. "
+"Background color sets its color; Shadow offset sets the space around the "
+"text."
 msgstr ""
 
 #. Translators: F1 help for entering the subtitle background and shadow color.
 #: UI/Preferences/Subtitles.cs:71
 msgid ""
-"Sets the plain-text subtitle box color when Show subtitle background is "
-"enabled, or the shadow color when it is disabled. Enter a color as #RRGGBB, "
-"such as #000000 for black. A shadow is visible only when Shadow offset is "
-"greater than zero."
+"Colors the subtitle box when enabled, or the text shadow when the box is "
+"off. Enter a color code, such as #000000 for black."
 msgstr ""
 
 #. Translators: F1 help for the subtitle background-color picker button.
 #: UI/Preferences/Subtitles.cs:73
-msgid ""
-"Opens a color picker for the subtitle background box or shadow. Accepting a "
-"color fills the Background color field. Press OK in Preferences to apply it."
+msgid "Choose the subtitle background or shadow color from a palette."
 msgstr ""
 
 #. Translators: Color of the outline surrounding subtitle glyphs.
@@ -7978,16 +7940,13 @@ msgstr ""
 #. Translators: F1 help for entering the subtitle outline color.
 #: UI/Preferences/Subtitles.cs:77
 msgid ""
-"Sets the color around each plain-text subtitle letter. Enter a color as "
-"#RRGGBB, such as #000000 for black. The outline is visible only when Outline "
-"size is greater than zero. Embedded ASS/SSA outline colors are preserved."
+"Enter a color code such as #000000 for a black outline around subtitle "
+"letters. Outline size must be greater than zero for it to show."
 msgstr ""
 
 #. Translators: F1 help for the subtitle outline-color picker button.
 #: UI/Preferences/Subtitles.cs:79
-msgid ""
-"Opens a color picker for plain-text subtitle outlines. Accepting a color "
-"fills the Outline color field. Press OK in Preferences to apply it."
+msgid "Choose the subtitle outline color from a palette."
 msgstr ""
 
 #. Translators: Width of subtitle glyph outlines in scaled video pixels.
@@ -7998,10 +7957,8 @@ msgstr ""
 #. Translators: F1 help for the validated decimal subtitle outline-size field.
 #: UI/Preferences/Subtitles.cs:83
 msgid ""
-"Sets the thickness of the outline around plain-text subtitle letters. Enter "
-"a number from 0 to 10; decimal values are allowed. Zero removes the outline. "
-"The default is 1.65 scaled pixels, and the thickness scales with the video "
-"window."
+"The thickness of the border around subtitle letters, scaled with the video. "
+"Enter 0 to 10; decimals are allowed, and 0 removes the border."
 msgstr ""
 
 #. Translators: Subtitle shadow displacement; also background-box padding.
@@ -8012,10 +7969,9 @@ msgstr ""
 #. Translators: F1 help for the validated decimal subtitle shadow-offset field.
 #: UI/Preferences/Subtitles.cs:87
 msgid ""
-"Sets how far the plain-text subtitle shadow is displaced from the letters. "
-"Enter a number from 0 to 10; decimal values are allowed and zero removes the "
-"shadow. When Show subtitle background is enabled, this value instead "
-"controls the box padding. The distance scales with the video window."
+"The distance between subtitle letters and their shadow. Enter 0 to 10; "
+"decimals are allowed, and 0 removes the shadow. With a background box, this "
+"controls the space between the text and the box edges instead."
 msgstr ""
 
 #. Translators: Subtitle position, from 0 at the top to 100 at the bottom.
@@ -8026,20 +7982,18 @@ msgstr ""
 #. Translators: F1 help for the subtitle vertical-position spinner.
 #: UI/Preferences/Subtitles.cs:94
 msgid ""
-"Moves plain-text subtitles vertically within the video. Enter a whole number "
-"from 0 to 100: 0 places them at the top, 50 in the middle and 100 at the "
-"bottom. The default is 100. Embedded ASS/SSA subtitle positions are "
-"preserved."
+"Places subtitles vertically: 0 is the top, 50 the middle and 100 the bottom. "
+"Subtitles that specify their own position are left unchanged."
 msgstr ""
 
 #. Translators: Missing font-family validation error.
 #: UI/Preferences/Subtitles.cs:134
-msgid "Choose a subtitle font."
+msgid "Enter a font name or use Choose font."
 msgstr ""
 
 #. Translators: Invalid subtitle color validation error; preserve the example hex value.
 #: UI/Preferences/Subtitles.cs:141
-msgid "{name}: choose a color or enter a value such as #336699."
+msgid "{name}: enter a color code such as #336699."
 msgstr ""
 
 #. Translators: Invalid subtitle outline width; only finite numbers in this range are accepted.
