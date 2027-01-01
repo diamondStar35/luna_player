@@ -84,6 +84,8 @@ mpv*.7z
 mpv*.zip
 ffmpeg*.7z
 ffmpeg*.zip
+# Instrument banks are downloaded or selected by the user.
+*.sf2
 avcodec-*.dll
 avdevice-*.dll
 avfilter-*.dll

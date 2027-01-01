@@ -2026,7 +2026,7 @@ namespace MpvNet
             Native.mpv_get_sub_api(handle, (int)subApi);
     }
 
-    public sealed class MPV : DynamicObject, IDisposable, IEnumerable<string>
+    public sealed partial class MPV : DynamicObject, IDisposable, IEnumerable<string>
     {
         private IntPtr handle,
             eventHandle;
@@ -2251,6 +2251,9 @@ namespace MpvNet
             foreach (var stream in openStreams.Values)
                 stream.Dispose();
             openStreams.Clear();
+            foreach (var source in pcmSources.Values)
+                source.Dispose();
+            pcmSources.Clear();
         }
 
         public void Terminate() => Dispose();

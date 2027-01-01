@@ -41,6 +41,7 @@ internal sealed class AudioSettings
     public bool AudiobookMode { get; set; }
     public bool NormalizeAudio { get; set; } = true;
     public bool MonoAudio { get; set; }
+    public MidiSettings Midi { get; set; } = new();
     public bool SofaEnabled { get; set; }
     public string SofaFile { get; set; } = string.Empty;
     public double SofaGain { get; set; }
@@ -60,7 +61,12 @@ internal sealed class AudioSettings
     [JsonConverter(typeof(JsonStringEnumConverter<CrossfadeCurve>))]
     public CrossfadeCurve CrossfadeCurve { get; set; } = CrossfadeCurve.EqualPower;
     public bool CrossfadeManualNavigation { get; set; }
-    internal AudioSettings Copy() => (AudioSettings)MemberwiseClone();
+    internal AudioSettings Copy()
+    {
+        var copy = (AudioSettings)MemberwiseClone();
+        copy.Midi = Midi.Copy();
+        return copy;
+    }
     internal void Apply(AudioSettings source)
     {
         Volume = source.Volume;
@@ -80,6 +86,7 @@ internal sealed class AudioSettings
         AudiobookMode = source.AudiobookMode;
         NormalizeAudio = source.NormalizeAudio;
         MonoAudio = source.MonoAudio;
+        Midi.Apply(source.Midi);
         ApplySofa(source);
         FadeIntervalMilliseconds = source.FadeIntervalMilliseconds;
         FadeSeeking = source.FadeSeeking;

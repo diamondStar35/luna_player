@@ -35,6 +35,16 @@ internal sealed partial class Player
     }
     internal void SetMediaResolver(IMediaResolver resolver, Action<Action> post) { _mediaResolver = resolver; _postMedia = post; }
 
+    internal void RefreshMidiSoundFont()
+    {
+        _mediaNext?.Cancel();
+        _preparedInputs.Clear();
+        _engine.ClearQueuedNext();
+        if ((_loaded || _resolvingMedia) && Midi.Renderer.IsMidi(CurrentPath ?? string.Empty))
+            LoadCurrent(SourceElapsed, IsPaused);
+        else PrepareNext();
+    }
+
     internal int InsertMedia(IReadOnlyList<(string Address, MediaTags Tags)> items, bool play, double? position = null)
     {
         if (items.Count == 0) return 0;

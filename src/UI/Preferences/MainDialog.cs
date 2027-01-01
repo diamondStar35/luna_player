@@ -55,6 +55,8 @@ internal sealed class MainDialog : IDisposable
         var audioPlaybackLabel = Tr("Playback");
         // Translators: Name of the SOFA headphone spatialization settings page inside Audio.
         var sofaLabel = Tr("Headphone spatialization");
+        // Translators: Name of the MIDI instrument-bank settings page inside Audio. Keep MIDI unchanged.
+        var midiLabel = Tr("MIDI");
         // Translators: Name of the settings category for trimming the silent parts out of what is played.
         var silenceLabel = Tr("Silence removal");
         // Translators: Name of the expandable settings category containing the general and download pages for YouTube.
@@ -80,6 +82,7 @@ internal sealed class MainDialog : IDisposable
         AddPage(audioItem, audioGeneralLabel, () => new Audio.GeneralPreferences(_book, settings.Audio));
         AddPage(audioItem, audioPlaybackLabel, () => new Audio.PlaybackPreferences(_book, settings.Audio));
         AddPage(audioItem, sofaLabel, () => new Audio.SofaPreferences(_book, settings.Audio));
+        AddPage(audioItem, midiLabel, () => new Audio.MidiPreferences(_book, settings.Audio.Midi, dispatcher));
         AddPage(root, silenceLabel, () => new SilencePreferences(_book, settings.Silence));
         var youTubeItem = _tree.Add(root, youTubeLabel);
         AddPage(youTubeItem, youTubeGeneralLabel,
@@ -112,7 +115,7 @@ internal sealed class MainDialog : IDisposable
         _tree.Expand(youTubeItem, expand: false);
         _tree.Expand(shortcutsItem, expand: false);
         SizeTreeToLabels([
-            generalLabel, backupLabel, audioLabel, audioGeneralLabel, audioPlaybackLabel, sofaLabel, silenceLabel, youTubeLabel,
+            generalLabel, backupLabel, audioLabel, audioGeneralLabel, audioPlaybackLabel, sofaLabel, midiLabel, silenceLabel, youTubeLabel,
             youTubeGeneralLabel, youTubeDownloadLabel, spotifyLabel, discordLabel, recordingLabel, shortcutsLabel, globalsLabel,
             .. shortcutLabels]);
 

@@ -84,6 +84,7 @@ internal sealed class Settings
         Require(FiniteBetween(Audio.PitchStep, AudioSettings.MinimumPitchStep, AudioSettings.MaximumPitchStep),
             "audio.pitchStep");
         Require(Audio.Device is not null, "audio.device");
+        Require(Audio.Midi is not null && Audio.Midi.SoundFont is not null, "audio.midi.soundFont");
         Require(Audio.SofaFile is not null, "audio.sofaFile");
         Require(FiniteBetween(Audio.SofaGain, -20, 40), "audio.sofaGain");
         Require(FiniteBetween(Audio.SofaRotation, -360, 360), "audio.sofaRotation");
@@ -169,6 +170,8 @@ internal sealed class Settings
     /// on a worker so playback settings are ready before the window's menus are built.</summary>
     internal void NormalizeValues()
     {
+        Audio.Midi ??= new();
+        Audio.Midi.SoundFont = (Audio.Midi.SoundFont ?? string.Empty).Trim();
         // Repeated step-based changes accumulate binary floating-point error; round so the stored
         // value stays the one the user actually selected rather than 1.0000000000000009.
         Audio.Volume = Precision.Normalize(Math.Clamp(Audio.Volume, 0, AudioSettings.MaximumVolume));

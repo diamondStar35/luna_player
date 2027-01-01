@@ -95,10 +95,12 @@
     <!-- NAudio 3.0.1 marshalled its WAVEFORMATEX/WAVEHDR structures through [StructLayout] classes that
          NativeAOT laid out differently from the runtime, so WASAPI capture was refused as an unsupported
          format and WaveOut was silent. That is fixed upstream as of the official 3.1.0 "Native AOT"
-         release, so the player takes NAudio from NuGet rather than a source fork. NAudio.Core arrives
-         transitively through these two. -->
-    <PackageReference Include="NAudio.Wasapi" Version="3.1.0" />
-    <PackageReference Include="NAudio.Extras" Version="3.1.0" />
+         release, so the player takes NAudio from NuGet rather than a source fork. Keep its playback,
+         MIDI and sampler packages on the same version. NAudio.Core arrives transitively. -->
+    <PackageReference Include="NAudio.Wasapi" Version="3.4.0" />
+    <PackageReference Include="NAudio.Extras" Version="3.4.0" />
+    <PackageReference Include="NAudio.Midi" Version="3.4.0" />
+    <PackageReference Include="NAudio.Sampler" Version="3.4.0" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.1" />
     <ProjectReference Include="Speech\PrismSharp.csproj">
       <AdditionalProperties>Configuration=$(Configuration)</AdditionalProperties>

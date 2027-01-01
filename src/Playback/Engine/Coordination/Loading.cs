@@ -158,6 +158,7 @@ internal sealed partial class PlaybackCoordinator
 
     private bool LoadCore(LoadRequest request, bool paused, bool crossfade = false)
     {
+        if (!EnsureMidiProtocol(request.Path)) return false;
         request = request with { Boundaries = _boundaries };
         _playbackRange = request.Range;
         _chapterStopEnd = request.ChapterStop;
@@ -198,6 +199,7 @@ internal sealed partial class PlaybackCoordinator
     {
         if (_nextRequest is not LoadRequest request)
             return false;
+        if (!EnsureMidiProtocol(request.Path)) return false;
         var options = LoadOptions(request, paused: false);
         var command = RegisterNativeLoad(request, append: true);
         var appended = _session.TryDo(mpv =>
@@ -207,6 +209,14 @@ internal sealed partial class PlaybackCoordinator
         });
         _queuedNext = appended;
         return appended;
+    }
+
+    private bool _midiProtocolRegistered;
+    private bool EnsureMidiProtocol(string path)
+    {
+        if (!Midi.Renderer.IsAddress(path) || _midiProtocolRegistered) return true;
+        return _midiProtocolRegistered = _session.TryDo(mpv =>
+            mpv.RegisterPcmProtocol(Midi.Renderer.Protocol, Midi.Renderer.Open));
     }
 
     private Dictionary<string, object?> LoadOptions(LoadRequest request, bool paused)
@@ -220,6 +230,9 @@ internal sealed partial class PlaybackCoordinator
             // undecoded for that item without affecting the video choice on the items around it.
             ["vid"] = request.NoVideo ? "no" : "auto",
         };
+        // The virtual PCM container has no filename extension to guide seek policy.
+        // Discard demuxer preroll so MIDI resumes at the requested sample, not before it.
+        if (Midi.Renderer.IsAddress(request.Path)) options["hr-seek"] = "always";
         // Keep temporary controls separate from the input's chapter/item bounds. FinishReplacement
         // installs the latest loop and selection on the opened input before its audio is unpaused.
         foreach (var pair in BoundaryOptions(Boundaries.None, request.Range, request.ChapterStop))
