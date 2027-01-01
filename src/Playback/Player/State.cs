@@ -1,3 +1,5 @@
+using LunaPlayer.Configuration.Models;
+
 namespace LunaPlayer.Playback;
 
 internal sealed partial class Player
@@ -75,6 +77,8 @@ internal sealed partial class Player
     internal bool SetAudioTrack(int id) => _loaded && _engine.SetAudioTrack(id);
     internal IReadOnlyList<SubtitleTrack> GetSubtitleTracks() => _loaded ? _engine.GetSubtitleTracks() : [];
     internal bool SetSubtitleTrack(int id) => _loaded && _engine.SetSubtitleTrack(id);
+    internal void ConfigureSubtitles(SubtitleSettings settings) => _engine.ConfigureSubtitles(settings);
+    internal void ConfigureVideoScaling(VideoScaling scaling) => _engine.ConfigureVideoScaling(scaling);
     internal bool DisableSubtitles() => _loaded && _engine.DisableSubtitles();
     internal bool AddSubtitle(string source, string? title = null, string? language = null)
         => _loaded && _engine.AddSubtitle(source, title, language);

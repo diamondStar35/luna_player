@@ -107,6 +107,8 @@ internal interface IEngine : IDisposable
 
     /// <summary>Turns subtitle reading off, selecting no subtitle track.</summary>
     bool DisableSubtitles();
+    void ConfigureSubtitles(SubtitleSettings settings) { }
+    void ConfigureVideoScaling(VideoScaling scaling) { }
 
     /// <summary>Loads a subtitle from a local path or an http(s) URL (mpv reads both through ffmpeg) and
     /// selects it, so it joins the file's <see cref="GetSubtitleTracks"/> exactly as an embedded one does.

@@ -63,6 +63,8 @@ internal sealed class Engine : IEngine
     public bool SetAudioTrack(int id) => _coordinator.SetAudioTrack(id);
     public IReadOnlyList<SubtitleTrack> GetSubtitleTracks() => _coordinator.GetSubtitleTracks();
     public bool SetSubtitleTrack(int id) => _coordinator.SetSubtitleTrack(id);
+    public void ConfigureSubtitles(SubtitleSettings settings) => _coordinator.ConfigureSubtitles(settings);
+    public void ConfigureVideoScaling(VideoScaling scaling) => _coordinator.ConfigureVideoScaling(scaling);
     public bool DisableSubtitles() => _coordinator.DisableSubtitles();
     public bool AddSubtitle(string source, string? title, string? language) => _coordinator.AddSubtitle(source, title, language);
     public bool SetNormalization(bool enabled) => _coordinator.SetNormalization(enabled);

@@ -14,5 +14,19 @@ internal sealed partial class PlaybackCoordinator
     public IReadOnlyList<SubtitleTrack> GetSubtitleTracks() => _tracks.GetSubtitleTracks();
     public bool SetSubtitleTrack(int id) => _tracks.SetSubtitleTrack(id);
     public bool DisableSubtitles() => _tracks.DisableSubtitles();
+    public void ConfigureVideoScaling(VideoScaling scaling) => _session.TryDo(mpv =>
+    {
+        mpv.SetProperty("video-aspect-override", -1);
+        mpv.SetProperty("keepaspect", scaling != VideoScaling.Stretch);
+        mpv.SetProperty("panscan", scaling == VideoScaling.Fill ? 1d : 0d);
+    });
+    public void ConfigureSubtitles(SubtitleSettings settings)
+    {
+        var values = SubtitleStyle.Options(settings);
+        _session.TryDo(mpv =>
+        {
+            foreach (var (name, value) in values) mpv.SetProperty(name, value);
+        });
+    }
     public bool AddSubtitle(string source, string? title, string? language) => _tracks.AddSubtitle(source, title, language);
 }

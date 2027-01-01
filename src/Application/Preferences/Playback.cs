@@ -11,6 +11,8 @@ internal static class Playback
         var previousAudio = settings.Audio.Copy();
         var previousSilence = settings.Silence.Copy();
         if (!changes.ApplyTo(settings)) return false;
+        if (changes.Contains("subtitles")) player.ConfigureSubtitles(settings.Subtitles);
+        if (changes.Contains("appearance.videoScaling")) player.ConfigureVideoScaling(settings.Appearance.VideoScaling);
         if (changes.Contains("audio.midi")) player.RefreshMidiSoundFont();
         if (changes.Contains("audio.saveFilePositions")) player.TrackPositions(settings.Audio.SaveFilePositions);
         if (changes.Contains("audio.audiobookMode")) player.SetAudiobookMode(settings.Audio.AudiobookMode);

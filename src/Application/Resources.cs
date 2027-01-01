@@ -187,6 +187,8 @@ internal static class Resources
         player.SetVolume(settings.Audio.Volume);
         settings.Audio.Pitch = player.SetPitch(settings.Audio.Pitch);
         player.SetSpeed(settings.Audio.Speed);
+        player.ConfigureSubtitles(settings.Subtitles);
+        player.ConfigureVideoScaling(settings.Appearance.VideoScaling);
         player.TrackPositions(settings.Audio.SaveFilePositions);
         player.SetAudiobookMode(settings.Audio.AudiobookMode);
         player.SetEndBehavior(settings.Audio.EndBehavior);
