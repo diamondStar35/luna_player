@@ -143,11 +143,12 @@ other languages are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Building from source
 
-Requires the .NET 11 SDK and Visual Studio Build Tools with the MSVC x64 toolchain.
+Requires the .NET 11 SDK, Visual Studio Build Tools with the MSVC x64 toolchain, Python 3, and 7-Zip.
 
 ```
 git clone --recurse-submodules https://github.com/diamondStar35/luna_player
 cd luna_player
+python scripts/download-media-components.py
 dotnet build src/LunaPlayer.csproj
 ```
 
@@ -160,6 +161,7 @@ submodules, and install the documentation packages before running the MSTest sui
 
 ```powershell
 python -m pip install --requirement docs/requirements.txt
+python scripts/download-media-components.py
 dotnet test --project tests/LunaPlayer.Tests.csproj -c Release --report-trx --results-directory tests/TestResults/current
 ```
 

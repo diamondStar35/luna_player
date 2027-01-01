@@ -16,3 +16,6 @@ runs:
         choco install gettext --yes --no-progress
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio/Installer" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+    - name: Download pinned media components
+      shell: pwsh
+      run: python scripts/download-media-components.py

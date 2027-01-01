@@ -67,3 +67,25 @@ dist/
 
 # Generated documentation; the Markdown sources under docs/ are authoritative.
 docs/**/*.html
+
+# Native media components installed by scripts/download-media-components.py.
+/third-party/mpv.dll
+/third-party/libmpv.dll.a
+/third-party/include/
+/third-party/ffmpeg.exe
+/third-party/avcodec-*.dll
+/third-party/avdevice-*.dll
+/third-party/avfilter-*.dll
+/third-party/avformat-*.dll
+/third-party/avutil-*.dll
+/third-party/swresample-*.dll
+/third-party/swscale-*.dll
+/third-party/postproc-*.dll
+/third-party/libavcodec-*.dll
+/third-party/libavdevice-*.dll
+/third-party/libavfilter-*.dll
+/third-party/libavformat-*.dll
+/third-party/libavutil-*.dll
+/third-party/libswresample-*.dll
+/third-party/libswscale-*.dll
+/third-party/libpostproc-*.dll

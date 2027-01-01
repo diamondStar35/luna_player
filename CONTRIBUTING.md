@@ -11,6 +11,7 @@ fix, open an issue first to discuss the approach before writing code.
 - Visual Studio 2022 Build Tools or later, with the MSVC v143 x64 build tools
 - Python 3, with the documentation packages in `docs/requirements.txt`
 - GNU gettext tools
+- 7-Zip, for extracting the pinned mpv and FFmpeg release archives
 - CMake, only if you modify the native windowing wrapper
 
 ## Building
@@ -19,10 +20,15 @@ fix, open an issue first to discuss the approach before writing code.
 git clone --recurse-submodules https://github.com/diamondStar35/luna_player
 cd luna_player
 python -m pip install --requirement docs/requirements.txt
+python scripts/download-media-components.py
 dotnet build src/LunaPlayer.csproj
 ```
 
 The build output is written to `src/bin/<Configuration>/net11.0-windows10.0.19041.0/win-x64/`.
+
+The release tag is pinned directly in `scripts/download-media-components.py`.
+The script extracts the complete shared mpv package into `third-party`, including
+FFmpeg and the `include` folder, and renames `libmpv-2.dll` to `mpv.dll`.
 
 If the repository was cloned without submodules, run:
 
