@@ -34,7 +34,7 @@ internal sealed class AppearancePreferences : PreferencesPage
         _theme.Add(Tr("Dark"));
         sizer.Add(_theme, flags: SizerFlags.All | SizerFlags.Expand, border: 8);
         // Translators: F1 help for the application theme selector.
-        Help(_theme, Tr("Chooses a light or dark appearance for Luna. System default follows the Windows theme. Windows high-contrast colors always take priority. Restart Luna after changing this setting."));
+        Help(_theme, Tr("Choose a light or dark theme, or follow Windows with System default. Windows high-contrast colors take priority. Restart Luna to use the new theme."));
         // Translators: Opens the main window maximized on the next launch.
         _startMaximized = new CheckBox(panel, label: Tr("Start maximized"));
         // Translators: Shows the active track in the title bar.
@@ -46,9 +46,9 @@ internal sealed class AppearancePreferences : PreferencesPage
         foreach (var control in new[] { _startMaximized, _trackTitle, _toolbar, _status })
             sizer.Add(control, flags: SizerFlags.All, border: 8);
         // Translators: F1 help for showing the main toolbar.
-        Help(_toolbar, Tr("Shows the Open file, Open folder and Preferences toolbar above the playback buttons. Clear this to hide it; the same commands remain available through menus and shortcuts. The toolbar is always hidden in full-screen mode."));
+        Help(_toolbar, Tr("Shows Open file, Open folder and Preferences above the playback buttons. These commands are also available in the menus. The toolbar stays hidden in full-screen mode."));
         // Translators: F1 help for showing playback status.
-        Help(_status, Tr("Shows the track title, playback state, elapsed and remaining time, duration, file count, volume and speed in the status bar. Clear this to hide the bar. It is always hidden in full-screen mode."));
+        Help(_status, Tr("Shows playback details at the bottom of the window: track title, state, times, file count, volume and speed. The status bar stays hidden in full-screen mode."));
         // Translators: Selects which part of the main window hosts video playback.
         var layoutLabel = new StaticText(panel, label: Tr("Video layout"));
         sizer.Add(layoutLabel, flags: SizerFlags.All, border: 8);
@@ -59,7 +59,7 @@ internal sealed class AppearancePreferences : PreferencesPage
         _videoLayout.Add(Tr("Dedicated video area"));
         sizer.Add(_videoLayout, flags: SizerFlags.All | SizerFlags.Expand, border: 8);
         // Translators: F1 help for the video host layout; this choice is applied only at startup.
-        Help(_videoLayout, Tr("Current layout uses the main window for video. Dedicated video area keeps video above the playback buttons. Restart Luna after changing this setting."));
+        Help(_videoLayout, Tr("Current layout lets video use the main window. Dedicated video area places it above the playback buttons. Restart Luna to use the new layout."));
         // Translators: Controls video scaling within its display area.
         var scalingLabel = new StaticText(panel, label: Tr("Video scaling"));
         sizer.Add(scalingLabel, flags: SizerFlags.All, border: 8);
@@ -72,7 +72,7 @@ internal sealed class AppearancePreferences : PreferencesPage
         _videoScaling.Add(Tr("Stretch"));
         sizer.Add(_videoScaling, flags: SizerFlags.All | SizerFlags.Expand, border: 8);
         // Translators: F1 help describing the video scaling choices.
-        Help(_videoScaling, Tr("Fit shows the complete picture with its original proportions. Fill crops the edges to fill the area. Stretch fills the area by changing the picture's proportions. Changes apply immediately after pressing OK."));
+        Help(_videoScaling, Tr("Fit shows the whole picture without distortion. Fill crops the edges to cover the video area. Stretch covers the area but can make the picture look wider or taller."));
         // Translators: Interface font size in points.
         var textSizeLabel = new StaticText(panel, label: Tr("Interface text size"));
         sizer.Add(textSizeLabel, flags: SizerFlags.All, border: 8);
@@ -82,12 +82,12 @@ internal sealed class AppearancePreferences : PreferencesPage
         for (var size = 8; size <= 48; size++) _textSize.Add(size.ToString());
         sizer.Add(_textSize, flags: SizerFlags.All | SizerFlags.Expand, border: 8);
         // Translators: F1 help for the interface text-size selector.
-        Help(_textSize, Tr("Sets the text size in Luna's main window and dialogs, from 8 to 48 points. System default uses the Windows text size. This does not change subtitle size or the text in native Windows menus and system dialogs. Changes apply when you press OK."));
+        Help(_textSize, Tr("Sets text in Luna's own windows and dialogs to a size from 8 to 48 points. System default follows the Windows font size. Subtitle size is controlled on the Subtitles page."));
         // Translators: Enables the background, text and accent color overrides below.
         _customColors = new CheckBox(panel, label: Tr("Use custom colors"));
         sizer.Add(_customColors, flags: SizerFlags.All, border: 8);
         // Translators: F1 help for enabling the shared custom color palette.
-        Help(_customColors, Tr("Enables the Background color, Text color and Accent color fields for Luna's own windows and dialogs. Clear this to use the current theme's colors. Native Windows menus and system dialogs keep their own appearance. Windows high-contrast colors take priority over custom colors. Changes apply when you press OK."));
+        Help(_customColors, Tr("Uses the colors below for Luna's own windows and dialogs instead of the theme's colors. Windows high-contrast colors take priority."));
         // Translators: Background color shared by application windows and dialogs.
         _background = new(panel, sizer, Tr("Background color"), settings.BackgroundColor, SystemSettings.GetColour(SystemColour.Window));
         // Translators: Foreground text color shared by application windows and dialogs.
@@ -95,23 +95,23 @@ internal sealed class AppearancePreferences : PreferencesPage
         // Translators: Accent color used for command controls.
         _accent = new(panel, sizer, Tr("Accent color"), settings.AccentColor, SystemSettings.GetColour(SystemColour.Highlight));
         // Translators: F1 help for entering the shared window background color.
-        Help(_background.Input, Tr("Sets the background color of Luna's main window and dialogs. Enter a color as #RRGGBB, such as #182235, or leave this field empty to use the current theme's background."));
+        Help(_background.Input, Tr("The background color of Luna's windows and dialogs. Enter a color code such as #182235, or leave blank to follow the theme."));
         // Translators: F1 help for choosing the shared window background color.
-        Help(_background.ChooseButton, Tr("Opens a color picker for window and dialog backgrounds. Accepting a color puts its code in the Background color field. Press OK in Preferences to apply it."));
+        Help(_background.ChooseButton, Tr("Choose the window background color from a palette."));
         // Translators: F1 help for entering the shared foreground text color.
-        Help(_text.Input, Tr("Sets the text color in Luna's main window and dialogs. Enter a color as #RRGGBB, such as #F2F4F8, or leave this field empty to use the current theme's text color. Choose a color that is easy to read against your background."));
+        Help(_text.Input, Tr("The color of text in Luna's windows and dialogs. Enter a color code such as #F2F4F8, or leave blank to follow the theme."));
         // Translators: F1 help for choosing the shared foreground text color.
-        Help(_text.ChooseButton, Tr("Opens a color picker for window and dialog text. Accepting a color puts its code in the Text color field. Press OK in Preferences to apply it."));
+        Help(_text.ChooseButton, Tr("Choose the window text color from a palette."));
         // Translators: F1 help for entering the shared accent color.
-        Help(_accent.Input, Tr("Sets the background color of buttons and the toolbar. Luna chooses light or dark button text to keep it readable. Enter a color as #RRGGBB, such as #264066, or leave this field empty to use the current theme's accent."));
+        Help(_accent.Input, Tr("The color used for buttons and the toolbar. Button text adjusts for contrast. Enter a color code such as #264066, or leave blank to follow the theme."));
         // Translators: F1 help for choosing the shared accent color.
-        Help(_accent.ChooseButton, Tr("Opens a color picker for buttons and the toolbar. Accepting a color puts its code in the Accent color field. Press OK in Preferences to apply it."));
+        Help(_accent.ChooseButton, Tr("Choose the button and toolbar color from a palette."));
         _customColors.Toggled += (_, _) => EnableColors();
         panel.SetSizer(sizer);
         // Translators: F1 help for showing the track in the title bar.
-        Help(_trackTitle, Tr("Shows the current track and pause state in Luna's window title. Screen readers may announce each title change. Leave this off, the default, to keep the title as Luna Player."));
+        Help(_trackTitle, Tr("Adds the track name and pause state to the window title. Screen readers may announce these title changes."));
         // Translators: F1 help for starting maximized.
-        Help(_startMaximized, Tr("Opens Luna's main window maximized. Leave this off to use the normal window size. Changes take effect the next time Luna starts."));
+        Help(_startMaximized, Tr("Opens Luna with its main window maximized on the next launch."));
         Refresh();
         panel.FitInside();
     }
@@ -132,11 +132,11 @@ internal sealed class AppearancePreferences : PreferencesPage
                 {
                     _customColors.Focus();
                     // Translators: An invalid saved color field is disabled until custom colors are enabled.
-                    return TrFormat("{name} is invalid. Enable Use custom colors, then choose a color, enter a value such as #336699, or clear the field to follow the theme.", field.Input.Name);
+                    return TrFormat("{name} has an invalid color code. Enable Use custom colors to edit it.", field.Input.Name);
                 }
                 field.Focus();
                 // Translators: Invalid hexadecimal color in Appearance preferences; {name} identifies the field.
-                return TrFormat("{name}: choose a color or enter a value such as #336699. Leave the field empty to follow the theme.", field.Input.Name);
+                return TrFormat("{name}: enter a color code such as #336699, or leave blank to follow the theme.", field.Input.Name);
             }
         return null;
     }

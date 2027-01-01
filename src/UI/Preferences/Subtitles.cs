@@ -26,20 +26,20 @@ internal sealed class SubtitlePreferences : PreferencesPage
         _interrupt = new CheckBox(panel, label: Tr("Interrupt the current line when a new subtitle appears"));
         sizer.Add(_interrupt, flags: SizerFlags.All, border: 8);
         // Translators: F1 help for interrupting subtitle speech.
-        Help(_interrupt, Tr("When reading subtitles aloud, lets a new line stop the one still being spoken so the speech keeps pace with the picture. Leave it off, the default, to hear each line to the end before the next begins."));
+        Help(_interrupt, Tr("Stops the subtitle being spoken when a new line appears. When disabled, finishes the current line before reading the next."));
         // Translators: Subtitle font-family label.
         var fontLabel = new StaticText(panel, label: Tr("Font"));
         sizer.Add(fontLabel, flags: SizerFlags.All, border: 8);
         _font = new TextCtrl(panel, value: settings.Font) { Name = fontLabel.Label };
         // Translators: F1 help for the subtitle font-family edit field.
-        Help(_font, Tr("Sets the font family used to display plain-text subtitles. Enter an installed font name or use Choose font. The default, sans-serif, lets the renderer choose a suitable sans-serif font. Embedded ASS/SSA subtitle fonts are preserved."));
+        Help(_font, Tr("Enter an installed font name, such as Arial, or use Choose font to browse. The default, sans-serif, chooses a suitable font automatically. Subtitles with their own fonts keep them."));
         var fontRow = new BoxSizer(Orientation.Horizontal);
         fontRow.Add(_font, proportion: 1, flags: SizerFlags.Expand | SizerFlags.BorderRight, border: 8);
         // Translators: Opens a font-family picker for subtitles.
         var chooseFont = new Button(panel, label: Tr("Choose font..."));
         chooseFont.Click += (_, _) => ChooseFont(panel);
         // Translators: F1 help for the subtitle font-picker button.
-        Help(chooseFont, Tr("Opens the Windows font dialog. Accepting a font updates the Font, Font size and Bold controls on this page. Press OK in Preferences to apply those choices to plain-text subtitles."));
+        Help(chooseFont, Tr("Browse installed fonts. Your selection also updates Font size and Bold."));
         fontRow.Add(chooseFont);
         sizer.Add(fontRow, flags: SizerFlags.All | SizerFlags.Expand, border: 8);
         // Translators: Subtitle font size in scaled video pixels.
@@ -48,50 +48,50 @@ internal sealed class SubtitlePreferences : PreferencesPage
         _size = new SpinCtrl(panel, (int)Math.Round(settings.FontSize), 8, 160) { Name = sizeLabel.Label };
         sizer.Add(_size, flags: SizerFlags.All | SizerFlags.Expand, border: 8);
         // Translators: F1 help for the integer subtitle font-size spinner; the unit is scaled video pixels.
-        Help(_size, Tr("Sets the size of plain-text subtitles. Enter a whole number from 8 to 160 or use the arrow keys. The default is 38 scaled pixels at a window height of 720 pixels; the displayed size scales with the video window. Embedded ASS/SSA subtitle sizes are preserved."));
+        Help(_size, Tr("Controls how large subtitles appear, from 8 to 160. The default, 38, means 38 pixels at a window height of 720 pixels and scales with the window. Subtitles with their own styling keep their size."));
         // Translators: Uses bold subtitle text.
         _bold = new CheckBox(panel, label: Tr("Bold"));
         sizer.Add(_bold, flags: SizerFlags.All, border: 8);
         // Translators: F1 help for bold subtitle text.
-        Help(_bold, Tr("Displays plain-text subtitles in bold to make their letters thicker. Clear this to use regular text. Embedded ASS/SSA subtitle styling is preserved."));
+        Help(_bold, Tr("Uses thicker letters to make subtitles stand out against the video."));
         // Translators: Subtitle text color.
         _text = new(panel, sizer, Tr("Text color"), settings.TextColor, Colour.White);
         // Translators: F1 help for entering the subtitle text color.
-        Help(_text.Input, Tr("Sets the color of plain-text subtitle letters. Enter a color as #RRGGBB, such as #FFFFFF for white. Choose a color that remains readable over the video or your subtitle background. Embedded ASS/SSA text colors are preserved."));
+        Help(_text.Input, Tr("The color of subtitle letters. Enter a color code, such as #FFFFFF for white."));
         // Translators: F1 help for the subtitle text-color picker button.
-        Help(_text.ChooseButton, Tr("Opens a color picker for plain-text subtitle letters. Accepting a color fills the Text color field. Press OK in Preferences to apply it."));
+        Help(_text.ChooseButton, Tr("Choose the subtitle text color from a palette."));
         // Translators: Adds a solid background behind subtitle text.
         _backgroundEnabled = new CheckBox(panel, label: Tr("Show subtitle background"));
         sizer.Add(_backgroundEnabled, flags: SizerFlags.All, border: 8);
         // Translators: F1 help for drawing a box behind subtitle text.
-        Help(_backgroundEnabled, Tr("Draws a background box around all lines of plain-text subtitles. Background color sets the box color, and Shadow offset sets its padding. Clear this to use an outline and optional shadow without a box. Embedded ASS/SSA styling is preserved."));
+        Help(_backgroundEnabled, Tr("Adds a solid box behind the subtitles to separate them from the picture. Background color sets its color; Shadow offset sets the space around the text."));
         // Translators: Subtitle background or shadow color.
         _background = new(panel, sizer, Tr("Background color"), settings.BackgroundColor, Colour.Black);
         // Translators: F1 help for entering the subtitle background and shadow color.
-        Help(_background.Input, Tr("Sets the plain-text subtitle box color when Show subtitle background is enabled, or the shadow color when it is disabled. Enter a color as #RRGGBB, such as #000000 for black. A shadow is visible only when Shadow offset is greater than zero."));
+        Help(_background.Input, Tr("Colors the subtitle box when enabled, or the text shadow when the box is off. Enter a color code, such as #000000 for black."));
         // Translators: F1 help for the subtitle background-color picker button.
-        Help(_background.ChooseButton, Tr("Opens a color picker for the subtitle background box or shadow. Accepting a color fills the Background color field. Press OK in Preferences to apply it."));
+        Help(_background.ChooseButton, Tr("Choose the subtitle background or shadow color from a palette."));
         // Translators: Color of the outline surrounding subtitle glyphs.
         _outline = new(panel, sizer, Tr("Outline color"), settings.OutlineColor, Colour.Black);
         // Translators: F1 help for entering the subtitle outline color.
-        Help(_outline.Input, Tr("Sets the color around each plain-text subtitle letter. Enter a color as #RRGGBB, such as #000000 for black. The outline is visible only when Outline size is greater than zero. Embedded ASS/SSA outline colors are preserved."));
+        Help(_outline.Input, Tr("Enter a color code such as #000000 for a black outline around subtitle letters. Outline size must be greater than zero for it to show."));
         // Translators: F1 help for the subtitle outline-color picker button.
-        Help(_outline.ChooseButton, Tr("Opens a color picker for plain-text subtitle outlines. Accepting a color fills the Outline color field. Press OK in Preferences to apply it."));
+        Help(_outline.ChooseButton, Tr("Choose the subtitle outline color from a palette."));
         // Translators: Width of subtitle glyph outlines in scaled video pixels.
         _outlineSize = Number(panel, sizer, Tr("Outline size"), settings.OutlineSize);
         // Translators: F1 help for the validated decimal subtitle outline-size field.
-        Help(_outlineSize, Tr("Sets the thickness of the outline around plain-text subtitle letters. Enter a number from 0 to 10; decimal values are allowed. Zero removes the outline. The default is 1.65 scaled pixels, and the thickness scales with the video window."));
+        Help(_outlineSize, Tr("The thickness of the border around subtitle letters, scaled with the video. Enter 0 to 10; decimals are allowed, and 0 removes the border."));
         // Translators: Subtitle shadow displacement; also background-box padding.
         _shadow = Number(panel, sizer, Tr("Shadow offset"), settings.ShadowOffset);
         // Translators: F1 help for the validated decimal subtitle shadow-offset field.
-        Help(_shadow, Tr("Sets how far the plain-text subtitle shadow is displaced from the letters. Enter a number from 0 to 10; decimal values are allowed and zero removes the shadow. When Show subtitle background is enabled, this value instead controls the box padding. The distance scales with the video window."));
+        Help(_shadow, Tr("The distance between subtitle letters and their shadow. Enter 0 to 10; decimals are allowed, and 0 removes the shadow. With a background box, this controls the space between the text and the box edges instead."));
         // Translators: Subtitle position, from 0 at the top to 100 at the bottom.
         var positionLabel = new StaticText(panel, label: Tr("Vertical position (%)"));
         sizer.Add(positionLabel, flags: SizerFlags.All, border: 8);
         _position = new SpinCtrl(panel, settings.Position, 0, 100) { Name = positionLabel.Label };
         sizer.Add(_position, flags: SizerFlags.All | SizerFlags.Expand, border: 8);
         // Translators: F1 help for the subtitle vertical-position spinner.
-        Help(_position, Tr("Moves plain-text subtitles vertically within the video. Enter a whole number from 0 to 100: 0 places them at the top, 50 in the middle and 100 at the bottom. The default is 100. Embedded ASS/SSA subtitle positions are preserved."));
+        Help(_position, Tr("Places subtitles vertically: 0 is the top, 50 the middle and 100 the bottom. Subtitles that specify their own position are left unchanged."));
         panel.SetSizer(sizer);
         Refresh();
         panel.FitInside();
@@ -131,14 +131,14 @@ internal sealed class SubtitlePreferences : PreferencesPage
         {
             _font.Focus();
             // Translators: Missing font-family validation error.
-            return Tr("Choose a subtitle font.");
+            return Tr("Enter a font name or use Choose font.");
         }
         foreach (var field in new[] { _text, _background, _outline })
             if (!field.Valid())
             {
                 field.Focus();
                 // Translators: Invalid subtitle color validation error; preserve the example hex value.
-                return TrFormat("{name}: choose a color or enter a value such as #336699.", field.Input.Name);
+                return TrFormat("{name}: enter a color code such as #336699.", field.Input.Name);
             }
         if (!ValidNumber(_outlineSize))
         {
