@@ -1305,31 +1305,21 @@ Import replaces the corresponding collection; it does not merge entries. Keep ex
 
 #### MIDI
 
-Open `.mid` and `.midi` files through the normal Open dialog, Explorer association,
-or a playlist. MIDI contains musical events and needs an SF2 instrument bank to
-produce audio. Under **Preferences > Audio > MIDI**, browse for an SF2 file or
-leave the path empty to use GeneralUser GS. Clear the path to remove a custom
-selection.
+Open `.mid` and `.midi` files through the Open dialog, Explorer, or a playlist.
+MIDI files need an SF2 soundfont to produce audio. In **Preferences > Audio > MIDI**,
+choose an **SF2 soundfont file**, or leave the path empty to use Luna's default
+soundfont, GeneralUser GS.
 
-If the default bank is missing when you open a MIDI file, Luna asks whether to
-download GeneralUser GS 2.0.3 and its licence to the `soundfonts` folder in Luna's
-settings directory. Nothing is downloaded without your approval.
-**Download GeneralUser GS soundfont** starts the same download from preferences.
-Both paths show total size, downloaded and remaining bytes, percentage, speed,
-estimated time remaining, and a Cancel button. The bank is verified before
-installation. Press **OK** to save the preference.
+If the default soundfont is missing, opening a MIDI file offers to download it.
+You can also select **Download default soundfont** in preferences. Downloads
+require your approval and show total size, downloaded and remaining bytes,
+percentage, speed, estimated time left, and a **Cancel** button.
 
-MIDI audio is generated in memory in small blocks and passed through the normal
-playback engine. Seeking, saved file positions, pause/resume, repeat, selection
-loops, speed, pitch, normalization, equalizer, gapless playback and cross-fades use
-the normal playback controls. Changing the bank reloads an active MIDI track at
-its current position and preserves its pause state; stopped playback stays
-stopped. Seeking restores MIDI controllers, instrument selections and held or
-pedalled notes directly, with at most 250 milliseconds of audio pre-roll. Held
-notes restart their envelopes, and old effect tails are cleared when seeking.
-The player reuses decoded soundfont samples when moving between tracks. No
-full-recording audio cache or temporary WAV is created. A two-second release
-tail follows the file's final event.
+Press **OK** to save your soundfont selection. Changing it preserves the current
+track's position and pause state; stopped playback stays stopped. MIDI supports
+the normal playback controls, including seeking, saved positions, effects,
+repeat, gapless playback and cross-fades. Seeking restarts held notes and clears
+previous effect tails.
 
 Local Standard MIDI Files in formats 0 and 1 with PPQN timing are supported.
 Format 2 and SMPTE-timed files currently report an unsupported-format error.
