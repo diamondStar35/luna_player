@@ -68,22 +68,35 @@ dist/
 # Generated documentation; the Markdown sources under docs/ are authoritative.
 docs/**/*.html
 
-# Native media components installed by scripts/download-media-components.py.
-/third-party/mpv.dll
-/third-party/ffmpeg.exe
-/third-party/avcodec-*.dll
-/third-party/avdevice-*.dll
-/third-party/avfilter-*.dll
-/third-party/avformat-*.dll
-/third-party/avutil-*.dll
-/third-party/swresample-*.dll
-/third-party/swscale-*.dll
-/third-party/postproc-*.dll
-/third-party/libavcodec-*.dll
-/third-party/libavdevice-*.dll
-/third-party/libavfilter-*.dll
-/third-party/libavformat-*.dll
-/third-party/libavutil-*.dll
-/third-party/libswresample-*.dll
-/third-party/libswscale-*.dll
-/third-party/libpostproc-*.dll
+# Downloaded MPV and FFmpeg runtimes, SDK import libraries and release archives.
+mpv*.dll
+libmpv*.dll
+libmpv*.dll.a
+libmpv*.lib
+mpv*.exe
+mpv.com
+mpv*.pdb
+libmpv*.pdb
+ffmpeg*.exe
+ffplay*.exe
+ffprobe*.exe
+mpv*.7z
+mpv*.zip
+ffmpeg*.7z
+ffmpeg*.zip
+avcodec-*.dll
+avdevice-*.dll
+avfilter-*.dll
+avformat-*.dll
+avutil-*.dll
+swresample-*.dll
+swscale-*.dll
+postproc-*.dll
+libavcodec-*.dll
+libavdevice-*.dll
+libavfilter-*.dll
+libavformat-*.dll
+libavutil-*.dll
+libswresample-*.dll
+libswscale-*.dll
+libpostproc-*.dll
