@@ -27,8 +27,8 @@ dotnet build src/LunaPlayer.csproj
 The build output is written to `src/bin/<Configuration>/net11.0-windows10.0.19041.0/win-x64/`.
 
 The release tag is pinned directly in `scripts/download-media-components.py`.
-The script extracts the complete shared mpv package into `third-party`, including
-FFmpeg and the `include` folder, and renames `libmpv-2.dll` to `mpv.dll`.
+The script extracts the runtime DLLs and `ffmpeg.exe` into `third-party`, then
+renames `libmpv-2.dll` to `mpv.dll`.
 
 If the repository was cloned without submodules, run:
 

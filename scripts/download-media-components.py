@@ -18,7 +18,7 @@ def main():
     seven_zip = shutil.which("7z") or str(
         Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "7-Zip/7z.exe"
     )
-    # The shared mpv SDK package also contains ffmpeg.exe and the FFmpeg DLLs.
+    # Install runtime files from the shared package.
     with tempfile.TemporaryDirectory(prefix="luna-media-") as temporary:
         workspace = Path(temporary)
         archive = workspace / PACKAGE
@@ -27,9 +27,10 @@ def main():
             f"https://github.com/diamondStar35/mpv-winbuild/releases/download/{RELEASE}/{PACKAGE}",
             archive,
         )
-        extracted = workspace / "extracted"
-        subprocess.run([seven_zip, "x", "-y", f"-o{extracted}", str(archive)], check=True)
-        shutil.copytree(extracted, DESTINATION, dirs_exist_ok=True)
+        subprocess.run(
+            [seven_zip, "e", "-y", f"-o{DESTINATION}", str(archive), "*.dll", "ffmpeg.exe"],
+            check=True,
+        )
 
     for name in ("libmpv-2.dll", "libmpv2.dll"):
         library = DESTINATION / name

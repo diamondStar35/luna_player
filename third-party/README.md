@@ -35,9 +35,9 @@ output without discarding queued samples. Upstream mpv is GPL-2.0-or-later;
 this build links against GPL-3.0-or-later FFmpeg.
 
 Run `python scripts/download-media-components.py` from the repository root to
-install the pinned release. Media binaries and SDK headers are downloaded into
-`third-party` and are not tracked in Git. The SDK includes the PCM callback API
-for applications to supply generated audio samples from memory.
+install the pinned release. Runtime DLLs and `ffmpeg.exe` are downloaded into
+`third-party` and are not tracked in Git. The mpv library includes the PCM callback
+API for applications to supply generated audio samples from memory.
 
 ## FFmpeg
 

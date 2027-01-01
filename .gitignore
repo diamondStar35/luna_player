@@ -70,8 +70,6 @@ docs/**/*.html
 
 # Native media components installed by scripts/download-media-components.py.
 /third-party/mpv.dll
-/third-party/libmpv.dll.a
-/third-party/include/
 /third-party/ffmpeg.exe
 /third-party/avcodec-*.dll
 /third-party/avdevice-*.dll
