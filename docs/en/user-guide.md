@@ -1310,6 +1310,8 @@ runs from 0 at the top to 100 at the bottom; sizes scale with the video window.
 Font size uses a whole-number spinner and defaults to MPV's 38 scaled pixels at
 a window height of 720 pixels. Outline size and shadow offset use text fields
 that accept decimal values from 0 to 10.
+The **Background color** field also sets the shadow color when the background
+box is off, so it remains available in either mode.
 
 These appearance settings apply to plain-text subtitles. Embedded ASS/SSA
 styling and bitmap subtitles keep their own appearance. Changing appearance
