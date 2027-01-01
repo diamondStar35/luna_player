@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Luna Player\n"
 "Report-Msgid-Bugs-To: https://github.com/diamondStar35/luna_player/issues\n"
-"POT-Creation-Date: 2027-01-01 19:35+0200\n"
+"POT-Creation-Date: 2027-01-01 21:13+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -986,12 +986,12 @@ msgid "Could not apply the silence removal filter."
 msgstr ""
 
 #. Translators: Shown when the settings the user accepted could not be written to disk.
-#: Application/Commands/App/Preferences.cs:126
+#: Application/Commands/App/Preferences.cs:127
 msgid "Could not save settings."
 msgstr ""
 
 #. Translators: Shown after the user picks a different language, because the player only reads it when it starts.
-#: Application/Commands/App/Preferences.cs:133
+#: Application/Commands/App/Preferences.cs:134
 msgid "Please restart the app for language changes to take effect."
 msgstr ""
 
@@ -2286,7 +2286,7 @@ msgstr ""
 #: Application/Commands/Playback/Playback.cs:124
 #: Application/Commands/Playback/Playback.cs:143
 #: Application/Commands/Playback/Playback.cs:152
-#: UI/Iptv/ChannelBrowserDialog.cs:118 UI/MainFrame.cs:101 UI/MainFrame.cs:193
+#: UI/Iptv/ChannelBrowserDialog.cs:118 UI/MainFrame.cs:149 UI/MainFrame.cs:243
 #: UI/Radio/BrowserDialog.cs:120 UI/Radio/BrowserDialog.cs:148
 #: UI/Spotify/TracksDialog.cs:50 UI/Subsonic/Text/Shared.cs:22
 #: UI/YouTube/ResultsDialog.cs:198
@@ -2302,7 +2302,7 @@ msgstr ""
 #. Translators: Button that holds a recording where it is, and starts it again when pressed a second time.
 #. Translators: Button that holds a recording where it is.
 #: Application/Commands/Playback/Playback.cs:126
-#: Application/Commands/Playback/Playback.cs:154 UI/MainFrame.cs:191
+#: Application/Commands/Playback/Playback.cs:154 UI/MainFrame.cs:241
 #: UI/MenuController.cs:349 UI/Menus/RecordingMenu.cs:23
 #: UI/Playback/SleepTimerDialog.cs:80 UI/Recording/MainDialog.cs:175
 #: UI/Recording/Transport.cs:115
@@ -3082,12 +3082,12 @@ msgid "No YouTube video."
 msgstr ""
 
 #. Translators: Spoken when the one-time chapter-end stop pauses playback.
-#: Application/Controller.cs:290
+#: Application/Controller.cs:295
 msgid "Playback paused at the end of the chapter."
 msgstr ""
 
 #. Translators: Brief announcement after pausing at a chapter boundary.
-#: Application/Controller.cs:292
+#: Application/Controller.cs:297
 msgid "Chapter ended. Paused."
 msgstr ""
 
@@ -3216,6 +3216,26 @@ msgid ""
 "The music-server item could not be opened.\n"
 "\n"
 "{details}"
+msgstr ""
+
+#. Translators: Media is being prepared before playback can begin.
+#: Application/Presentation/StatusBarPresenter.cs:20
+msgid "Loading"
+msgstr ""
+
+#. Translators: The current track is playing.
+#: Application/Presentation/StatusBarPresenter.cs:23
+msgid "Playing"
+msgstr ""
+
+#. Translators: Playback is paused.
+#: Application/Presentation/StatusBarPresenter.cs:26
+msgid "Paused"
+msgstr ""
+
+#. Translators: Playback is stopped.
+#: Application/Presentation/StatusBarPresenter.cs:29
+msgid "Stopped"
 msgstr ""
 
 #. Translators: Main window title during Spotify playback. {title} is the artist and track; {app} is the program name.
@@ -4013,7 +4033,7 @@ msgstr ""
 #. Translators: Spoken description of the YouTube download settings page, read when the page is open.
 #. Translators: Spoken description of the general YouTube settings page, read when the page is open.
 #: UI/Audio/GeneralPreferences.cs:22 UI/Audio/PlaybackPreferences.cs:28
-#: UI/Preferences/General.cs:28 UI/Preferences/Recording.cs:44
+#: UI/Preferences/General.cs:24 UI/Preferences/Recording.cs:44
 #: UI/YouTube/DownloadPreferences.cs:56 UI/YouTube/GeneralPreferences.cs:50
 msgid ""
 "Move through this page with Tab or Shift+Tab. Press F1 while a control is "
@@ -4633,6 +4653,11 @@ msgstr ""
 #: UI/YouTube/FavoritesDialog.cs:47 UI/YouTube/ResultsDialog.cs:110
 #: UI/YouTube/SearchDialog.cs:85
 msgid "Close"
+msgstr ""
+
+#. Translators: Opens a color picker for the setting named by {name}.
+#: UI/Controls/ColourField.cs:19
+msgid "Choose {name}"
 msgstr ""
 
 #. Translators: The button that stops a job that is running behind a progress window.
@@ -5604,30 +5629,96 @@ msgstr ""
 msgid "Remove..."
 msgstr ""
 
+#. Translators: Main-window toolbar command for opening a file.
+#: UI/MainFrame.cs:101
+msgid "Open file"
+msgstr ""
+
+#. Translators: Tooltip for the Open file toolbar command.
+#: UI/MainFrame.cs:103
+msgid "Open a media file"
+msgstr ""
+
+#. Translators: Main-window toolbar command for opening a folder.
+#: UI/MainFrame.cs:106
+msgid "Open folder"
+msgstr ""
+
+#. Translators: Tooltip for the Open folder toolbar command.
+#: UI/MainFrame.cs:108
+msgid "Open a folder of media files"
+msgstr ""
+
+#. Translators: Main-window toolbar command for Preferences.
+#. Translators: Title of the window holding every setting of the player.
+#: UI/MainFrame.cs:112 UI/Preferences/MainDialog.cs:40
+msgid "Preferences"
+msgstr ""
+
+#. Translators: Tooltip for the Preferences toolbar command.
+#: UI/MainFrame.cs:114
+msgid "Change player settings"
+msgstr ""
+
 #. Translators: Spoken name of the main-window button that plays the previous track. The button shows an icon, not this text.
 #. Translators: Player menu item that plays the file before the current one.
 #. Translators: Item in the Audio track submenu that switches to the previous audio track in the file.
-#: UI/MainFrame.cs:97 UI/Menus/PlayerMenu.cs:100 UI/Menus/PlayerMenu.cs:172
+#: UI/MainFrame.cs:145 UI/Menus/PlayerMenu.cs:100 UI/Menus/PlayerMenu.cs:172
 msgid "Previous"
 msgstr ""
 
 #. Translators: Spoken name of the main-window button that steps playback backward. The button shows an icon, not this text.
 #. Translators: Player menu item that moves back in the file by one seek step.
-#: UI/MainFrame.cs:99 UI/Menus/PlayerMenu.cs:141
+#: UI/MainFrame.cs:147 UI/Menus/PlayerMenu.cs:141
 msgid "Rewind"
 msgstr ""
 
 #. Translators: Spoken name of the main-window button that steps playback forward. The button shows an icon, not this text.
 #. Translators: Player menu item that moves forward in the file by one seek step.
-#: UI/MainFrame.cs:104 UI/Menus/PlayerMenu.cs:143
+#: UI/MainFrame.cs:152 UI/Menus/PlayerMenu.cs:143
 msgid "Forward"
 msgstr ""
 
 #. Translators: Spoken name of the main-window button that plays the next track. The button shows an icon, not this text.
 #. Translators: Player menu item that plays the file after the current one.
 #. Translators: Item in the Audio track submenu that switches to the next audio track in the file.
-#: UI/MainFrame.cs:106 UI/Menus/PlayerMenu.cs:102 UI/Menus/PlayerMenu.cs:170
+#: UI/MainFrame.cs:154 UI/Menus/PlayerMenu.cs:102 UI/Menus/PlayerMenu.cs:170
 msgid "Next"
+msgstr ""
+
+#. Translators: Status-bar title when no media has been opened.
+#: UI/MainFrame.cs:274
+msgid "No file open"
+msgstr ""
+
+#. Translators: Playback times in the status bar, formatted as minutes:seconds or hours:minutes:seconds.
+#: UI/MainFrame.cs:277
+msgid "Elapsed: {time}"
+msgstr ""
+
+#. Translators: Time remaining in the current track.
+#: UI/MainFrame.cs:279
+msgid "Remaining: {time}"
+msgstr ""
+
+#. Translators: Total duration of the current track.
+#: UI/MainFrame.cs:281
+msgid "Duration: {time}"
+msgstr ""
+
+#. Translators: Current file number and the number of entries in the playlist.
+#: UI/MainFrame.cs:283
+msgid "Files: {current}/{total}"
+msgstr ""
+
+#. Translators: Current playback volume as a percentage.
+#: UI/MainFrame.cs:285
+msgid "Volume: {value}%"
+msgstr ""
+
+#. Translators: Current playback speed as a multiplier.
+#: UI/MainFrame.cs:287
+msgid "Speed: {value}×"
 msgstr ""
 
 #. Translators: Recording menu item that starts a paused recording again.
@@ -6123,8 +6214,10 @@ msgid "Audio track"
 msgstr ""
 
 #. Translators: Player submenu listing the file's subtitles to read aloud, with Off at the top.
+#. Translators: Preferences category for subtitle appearance and spoken interruptions.
 #. Translators: Shortcut category for reading and loading subtitles.
-#: UI/Menus/PlayerMenu.cs:190 UI/Preferences/Shortcut.cs:42
+#: UI/Menus/PlayerMenu.cs:190 UI/Preferences/MainDialog.cs:83
+#: UI/Preferences/Shortcut.cs:42
 msgid "Subtitles"
 msgstr ""
 
@@ -6503,6 +6596,154 @@ msgstr ""
 msgid "Select file to jump to."
 msgstr ""
 
+#. Translators: F1 help for Appearance preferences.
+#: UI/Preferences/Appearance.cs:19
+msgid ""
+"Customize the window, toolbar, status bar, text size and colors. Leave color "
+"fields empty to follow the theme. Windows high-contrast colors take "
+"priority. Theme changes take effect after restarting Luna."
+msgstr ""
+
+#. Translators: The light/dark appearance selector.
+#: UI/Preferences/Appearance.cs:26
+msgid "Theme"
+msgstr ""
+
+#. Translators: Theme choice following Windows.
+#. Translators: Interface font size following Windows.
+#. Translators: First entry in the language list: use whatever language Windows itself is set to.
+#: UI/Preferences/Appearance.cs:29 UI/Preferences/Appearance.cs:71
+#: UI/Preferences/General.cs:37
+msgid "System default"
+msgstr ""
+
+#. Translators: Light application theme.
+#: UI/Preferences/Appearance.cs:31
+msgid "Light"
+msgstr ""
+
+#. Translators: Dark application theme.
+#: UI/Preferences/Appearance.cs:33
+msgid "Dark"
+msgstr ""
+
+#. Translators: Opens the main window maximized on the next launch.
+#: UI/Preferences/Appearance.cs:36
+msgid "Start maximized"
+msgstr ""
+
+#. Translators: Shows the active track in the title bar.
+#: UI/Preferences/Appearance.cs:38
+msgid "Show the playing track in the window title"
+msgstr ""
+
+#. Translators: Shows the main-window command toolbar.
+#: UI/Preferences/Appearance.cs:40
+msgid "Show toolbar"
+msgstr ""
+
+#. Translators: Shows playback information at the bottom of the main window.
+#: UI/Preferences/Appearance.cs:42
+msgid "Show status bar"
+msgstr ""
+
+#. Translators: Selects which part of the main window hosts video playback.
+#: UI/Preferences/Appearance.cs:46
+msgid "Video layout"
+msgstr ""
+
+#. Translators: Existing layout, with video hosted by the main window.
+#: UI/Preferences/Appearance.cs:49
+msgid "Current layout"
+msgstr ""
+
+#. Translators: Video is confined to an area above the playback buttons.
+#: UI/Preferences/Appearance.cs:51
+msgid "Dedicated video area"
+msgstr ""
+
+#. Translators: F1 help for the video host layout; this choice is applied only at startup.
+#: UI/Preferences/Appearance.cs:54
+msgid ""
+"Current layout uses the main window for video. Dedicated video area keeps "
+"video above the playback buttons. Restart Luna after changing this setting."
+msgstr ""
+
+#. Translators: Controls video scaling within its display area.
+#: UI/Preferences/Appearance.cs:56
+msgid "Video scaling"
+msgstr ""
+
+#. Translators: Preserves aspect ratio, adding empty borders if necessary.
+#: UI/Preferences/Appearance.cs:59
+msgid "Fit"
+msgstr ""
+
+#. Translators: Preserves aspect ratio and crops edges to fill the available area.
+#: UI/Preferences/Appearance.cs:61
+msgid "Fill"
+msgstr ""
+
+#. Translators: Fills the area without preserving aspect ratio.
+#: UI/Preferences/Appearance.cs:63
+msgid "Stretch"
+msgstr ""
+
+#. Translators: F1 help describing the video scaling choices.
+#: UI/Preferences/Appearance.cs:66
+msgid ""
+"Fit shows the complete picture with its original proportions. Fill crops the "
+"edges to fill the area. Stretch fills the area by changing the picture's "
+"proportions. Changes apply immediately after pressing OK."
+msgstr ""
+
+#. Translators: Interface font size in points.
+#: UI/Preferences/Appearance.cs:68
+msgid "Interface text size"
+msgstr ""
+
+#. Translators: Enables the background, text and accent color overrides below.
+#: UI/Preferences/Appearance.cs:75
+msgid "Use custom colors"
+msgstr ""
+
+#. Translators: Background color shared by application windows and dialogs.
+#. Translators: Subtitle background or shadow color.
+#: UI/Preferences/Appearance.cs:78 UI/Preferences/Subtitles.cs:53
+msgid "Background color"
+msgstr ""
+
+#. Translators: Foreground text color shared by application windows and dialogs.
+#. Translators: Subtitle text color.
+#: UI/Preferences/Appearance.cs:80 UI/Preferences/Subtitles.cs:48
+msgid "Text color"
+msgstr ""
+
+#. Translators: Accent color used for command controls.
+#: UI/Preferences/Appearance.cs:82
+msgid "Accent color"
+msgstr ""
+
+#. Translators: F1 help for showing the track in the title bar.
+#: UI/Preferences/Appearance.cs:86
+msgid ""
+"Shows the playing track in the window title, marked as paused when it is."
+msgstr ""
+
+#. Translators: F1 help for starting maximized.
+#: UI/Preferences/Appearance.cs:88
+msgid ""
+"Opens Luna's main window maximized. Leave this off to use the normal window "
+"size. Changes take effect the next time Luna starts."
+msgstr ""
+
+#. Translators: Invalid hexadecimal color in Appearance preferences.
+#: UI/Preferences/Appearance.cs:107
+msgid ""
+"Choose a color or enter a value such as #336699. Leave the field empty to "
+"follow the theme."
+msgstr ""
+
 #. Translators: Spoken description of the backup and restore settings page, read when the page is opened.
 #: UI/Preferences/Backup.cs:16
 msgid ""
@@ -6735,162 +6976,117 @@ msgstr ""
 #. Translators: Label of the list for choosing the language the player speaks and shows its windows in.
 #. Translators: Column heading for the languages spoken by a radio station.
 #. Translators: Label for the language spoken by radio stations in Radio filters.
-#: UI/Preferences/General.cs:33 UI/Radio/BrowserDialog.cs:112
+#: UI/Preferences/General.cs:30 UI/Radio/BrowserDialog.cs:112
 #: UI/Radio/FiltersDialog.cs:51
 msgid "Language"
 msgstr ""
 
-#. Translators: First entry in the language list: use whatever language Windows itself is set to.
-#. Translators: Theme choice: follow whatever light or dark appearance Windows itself is set to.
-#: UI/Preferences/General.cs:40 UI/Preferences/General.cs:46
-msgid "System default"
-msgstr ""
-
-#. Translators: Label of the list for choosing the player's light or dark appearance.
-#: UI/Preferences/General.cs:43
-msgid "Theme"
-msgstr ""
-
-#. Translators: Theme choice: always use a light appearance.
-#: UI/Preferences/General.cs:48
-msgid "Light"
-msgstr ""
-
-#. Translators: Theme choice: always use a dark appearance.
-#: UI/Preferences/General.cs:50
-msgid "Dark"
-msgstr ""
-
 #. Translators: Tick box on the General settings page: start again where playing stopped last time.
-#: UI/Preferences/General.cs:52
+#: UI/Preferences/General.cs:40
 msgid "Remember last file position"
 msgstr ""
 
 #. Translators: Tick box on the General settings page: say the name of each file as the user moves through the list.
-#: UI/Preferences/General.cs:54
+#: UI/Preferences/General.cs:42
 msgid "Speak file name when navigating (Previous/Next)"
 msgstr ""
 
 #. Translators: Tick box on the General settings page: look for a newer version of the player when it starts.
-#: UI/Preferences/General.cs:56
+#: UI/Preferences/General.cs:44
 msgid "Check for app updates on startup"
 msgstr ""
 
-#. Translators: Tick box on the General settings page: open the main window maximized on the next launch.
-#: UI/Preferences/General.cs:58
-msgid "Start maximized"
-msgstr ""
-
 #. Translators: Tick box on the General settings page: keep changes such as volume and speed when the player closes.
-#: UI/Preferences/General.cs:60
+#: UI/Preferences/General.cs:46
 msgid "Save settings on close"
 msgstr ""
 
 #. Translators: Tick box on the General settings page: send a file opened from Windows to the Luna window that is already running.
-#: UI/Preferences/General.cs:62
+#: UI/Preferences/General.cs:48
 msgid "Open files in the existing window when Luna is already running"
 msgstr ""
 
 #. Translators: Tick box on the General settings page: keep the player out of the system's media controls entirely.
-#: UI/Preferences/General.cs:67
+#: UI/Preferences/General.cs:53
 msgid "Disable system media controls"
 msgstr ""
 
-#. Translators: Tick box on the General settings page: show the playing track in the window title.
-#: UI/Preferences/General.cs:69
-msgid "Show the playing track in the window title"
-msgstr ""
-
-#. Translators: Tick box on the General settings page: let a new subtitle line cut off the one still being read.
-#: UI/Preferences/General.cs:71
-msgid "Interrupt the current line when a new subtitle appears"
-msgstr ""
-
 #. Translators: Label of the list that chooses how much detail the player speaks.
-#: UI/Preferences/General.cs:73
+#: UI/Preferences/General.cs:55
 msgid "Verbosity"
 msgstr ""
 
 #. Translators: One of the two amounts of spoken detail: whole, clearly worded messages.
-#: UI/Preferences/General.cs:76
+#: UI/Preferences/General.cs:58
 msgid "Beginner"
 msgstr ""
 
 #. Translators: One of the two amounts of spoken detail: short messages for users who know the player well.
 #. Translators: Tab containing custom HTTP headers for a music-server connection.
-#: UI/Preferences/General.cs:78 UI/Subsonic/Text/Connections.cs:46
+#: UI/Preferences/General.cs:60 UI/Subsonic/Text/Connections.cs:46
 msgid "Advanced"
 msgstr ""
 
 #. Translators: Label of the list that chooses how much of a folder is loaded when one file is opened.
-#: UI/Preferences/General.cs:80
+#: UI/Preferences/General.cs:62
 msgid "What would you like to open with files?"
 msgstr ""
 
 #. Translators: One way of opening a file: load nothing but that one file.
-#: UI/Preferences/General.cs:84
+#: UI/Preferences/General.cs:66
 msgid "Open the file only"
 msgstr ""
 
 #. Translators: One way of opening a file: load every media file sitting in the same folder as well.
-#: UI/Preferences/General.cs:86
+#: UI/Preferences/General.cs:68
 msgid "Open the file and the main folder files"
 msgstr ""
 
 #. Translators: One way of opening a file: load the media files in its folder and in the folders inside it too.
-#: UI/Preferences/General.cs:88
+#: UI/Preferences/General.cs:70
 msgid "Open the file with the main and subfolder files"
 msgstr ""
 
 #. Translators: Button on the General settings page that tells Windows this player can open media files.
-#: UI/Preferences/General.cs:91
+#: UI/Preferences/General.cs:73
 msgid "Register file extensions"
 msgstr ""
 
 #. Translators: Button on the General settings page that undoes telling Windows this player can open media files.
-#: UI/Preferences/General.cs:93
+#: UI/Preferences/General.cs:75
 msgid "Unregister file extensions"
 msgstr ""
 
 #. Translators: Message shown once Windows has been told this player can open media files.
-#: UI/Preferences/General.cs:96
+#: UI/Preferences/General.cs:78
 msgid "File extensions registered successfully."
 msgstr ""
 
 #. Translators: Message shown when Windows could not be told this player can open media files.
-#: UI/Preferences/General.cs:98
+#: UI/Preferences/General.cs:80
 msgid "Could not register file extensions."
 msgstr ""
 
 #. Translators: Message shown once this player has stopped being offered for media files.
-#: UI/Preferences/General.cs:101
+#: UI/Preferences/General.cs:83
 msgid "File extensions unregistered successfully."
 msgstr ""
 
 #. Translators: Message shown when this player could not stop being offered for media files.
-#: UI/Preferences/General.cs:103
+#: UI/Preferences/General.cs:85
 msgid "Could not unregister file extensions."
 msgstr ""
 
 #. Translators: Help text for the language list, spoken when the user asks for help on it.
-#: UI/Preferences/General.cs:129
+#: UI/Preferences/General.cs:108
 msgid ""
 "Choose System default to follow the Windows display language, or select a "
 "language included with Luna. A different choice takes effect after Luna "
 "restarts."
 msgstr ""
 
-#. Translators: Help text for the theme list, spoken when the user asks for help on it.
-#: UI/Preferences/General.cs:133
-msgid ""
-"Chooses whether Luna uses a light or dark appearance. System default follows "
-"the light or dark setting in Windows. A Windows high-contrast theme is "
-"always followed whatever is chosen here. A different choice takes effect "
-"after Luna restarts."
-msgstr ""
-
 #. Translators: Help text for the tick box that starts again where playing stopped last time.
-#: UI/Preferences/General.cs:138
+#: UI/Preferences/General.cs:112
 msgid ""
 "Saves the active item and its playback time when Luna exits, then resumes "
 "there on the next launch. Clear this option to start without restoring the "
@@ -6898,28 +7094,21 @@ msgid ""
 msgstr ""
 
 #. Translators: Help text for the tick box that says the name of each file as the user moves through the list.
-#: UI/Preferences/General.cs:142
+#: UI/Preferences/General.cs:116
 msgid ""
 "Announces each newly selected item when you use Previous or Next, so you do "
 "not need to request its name separately."
 msgstr ""
 
 #. Translators: Help text for the tick box that looks for a newer version of the player when it starts.
-#: UI/Preferences/General.cs:145
+#: UI/Preferences/General.cs:119
 msgid ""
 "Checks for a newer Luna release in the background after startup. A prompt "
 "appears only when a newer package is ready to download."
 msgstr ""
 
-#. Translators: Help text for the tick box that opens the main window maximized.
-#: UI/Preferences/General.cs:148
-msgid ""
-"Opens Luna's main window maximized. Leave this off to use the normal window "
-"size. Changes take effect the next time Luna starts."
-msgstr ""
-
 #. Translators: Help text for the tick box that keeps changes such as volume and speed when the player closes.
-#: UI/Preferences/General.cs:152
+#: UI/Preferences/General.cs:122
 msgid ""
 "Writes changes made during the session when Luna exits, including volume and "
 "speed. Clear this option if those changes should last only until the window "
@@ -6927,7 +7116,7 @@ msgid ""
 msgstr ""
 
 #. Translators: Help text for the tick box that chooses whether a file opened from Windows uses the running Luna window.
-#: UI/Preferences/General.cs:156
+#: UI/Preferences/General.cs:126
 msgid ""
 "When selected, opening a media file from Windows sends it to the Luna window "
 "that is already open. Clear this option to open the file in a separate Luna "
@@ -6935,36 +7124,22 @@ msgid ""
 msgstr ""
 
 #. Translators: Help text for the tick box that keeps the player out of the system's media controls.
-#: UI/Preferences/General.cs:160
+#: UI/Preferences/General.cs:130
 msgid ""
 "Keeps Luna out of the system media controls and the play, pause and track "
 "keys on a keyboard or headset. Enable this if those keys misbehave with your "
 "headphones."
 msgstr ""
 
-#. Translators: Help text for the tick box that shows the playing track in the window title.
-#: UI/Preferences/General.cs:164
-msgid ""
-"Shows the playing track in the window title, marked as paused when it is."
-msgstr ""
-
-#. Translators: Help text for the tick box that lets a new subtitle line cut off the one still being read.
-#: UI/Preferences/General.cs:167
-msgid ""
-"When reading subtitles aloud, lets a new line stop the one still being "
-"spoken so the speech keeps pace with the picture. Leave it off, the default, "
-"to hear each line to the end before the next begins."
-msgstr ""
-
 #. Translators: Help text for the list that chooses how much detail the player speaks.
-#: UI/Preferences/General.cs:171
+#: UI/Preferences/General.cs:134
 msgid ""
 "Beginner uses complete, explanatory announcements. Advanced keeps "
 "confirmations brief for experienced users."
 msgstr ""
 
 #. Translators: Help text for the list that chooses how much of a folder is loaded when one file is opened.
-#: UI/Preferences/General.cs:174
+#: UI/Preferences/General.cs:137
 msgid ""
 "Chooses the playlist Luna builds when Windows opens one media file: only the "
 "selected file, all supported media in its folder, or supported media in that "
@@ -6972,7 +7147,7 @@ msgid ""
 msgstr ""
 
 #. Translators: Help text for the button that tells Windows this player can open media files.
-#: UI/Preferences/General.cs:178
+#: UI/Preferences/General.cs:141
 msgid ""
 "Adds Luna to the Windows list of applications that can open supported media "
 "files. Windows may still ask you to choose Luna in Default apps before it "
@@ -6980,15 +7155,10 @@ msgid ""
 msgstr ""
 
 #. Translators: Help text for the button that undoes telling Windows this player can open media files.
-#: UI/Preferences/General.cs:182
+#: UI/Preferences/General.cs:145
 msgid ""
 "Removes the media-file associations registered by Luna. It does not delete "
 "any media or change default-app choices managed separately by Windows."
-msgstr ""
-
-#. Translators: Title of the window holding every setting of the player.
-#: UI/Preferences/MainDialog.cs:40
-msgid "Preferences"
 msgstr ""
 
 #. Translators: Name of the settings category holding the language, speech and file-opening settings.
@@ -7059,22 +7229,27 @@ msgstr ""
 msgid "Keyboard Shortcuts"
 msgstr ""
 
+#. Translators: Preferences categories for the application appearance and subtitles.
+#: UI/Preferences/MainDialog.cs:81
+msgid "Appearance"
+msgstr ""
+
 #. Translators: Name of the Spotify credentials and audio-quality category in Preferences. Keep Spotify unchanged.
 #. Translators: Title of the Spotify home, search and library browser. Keep Spotify unchanged.
 #. Translators: Heading on the Spotify preferences page. Keep Spotify unchanged.
 #. Translators: Title of the dialog offering to configure Spotify credentials. Keep Spotify unchanged.
-#: UI/Preferences/MainDialog.cs:93 UI/Spotify/BrowserDialog.cs:59
+#: UI/Preferences/MainDialog.cs:99 UI/Spotify/BrowserDialog.cs:59
 #: UI/Spotify/CredentialsPreferences.cs:21 UI/Spotify/CredentialsPrompt.cs:12
 msgid "Spotify"
 msgstr ""
 
 #. Translators: Name of the Discord Rich Presence category in Preferences.
-#: UI/Preferences/MainDialog.cs:96
+#: UI/Preferences/MainDialog.cs:102
 msgid "Discord"
 msgstr ""
 
 #. Translators: Help text for the settings tree down the left of the Preferences window.
-#: UI/Preferences/MainDialog.cs:228
+#: UI/Preferences/MainDialog.cs:234
 msgid ""
 "Use the Arrow keys to move through settings pages. Press the Right Arrow key "
 "on a category to show its pages and the Left Arrow key to hide them. The "
@@ -7082,7 +7257,7 @@ msgid ""
 msgstr ""
 
 #. Translators: Spoken when the user asks for help on a control that has none.
-#: UI/Preferences/MainDialog.cs:235
+#: UI/Preferences/MainDialog.cs:241
 msgid "No detailed help is available for this control."
 msgstr ""
 
@@ -7572,6 +7747,93 @@ msgstr ""
 #. Translators: Help text used for any silence removal setting with no help text of its own.
 #: UI/Preferences/Silence.cs:286
 msgid "Enter a numeric value, then press OK to apply it."
+msgstr ""
+
+#. Translators: F1 help for subtitle preferences. ASS and SSA are subtitle formats.
+#: UI/Preferences/Subtitles.cs:19
+msgid ""
+"Customize the appearance of plain-text subtitles. Embedded ASS/SSA styling "
+"is preserved. Vertical position runs from 0 at the top to 100 at the bottom. "
+"Font size, outline and shadow scale with the video. Subtitle speech "
+"interruption is controlled separately."
+msgstr ""
+
+#. Translators: Allows a new spoken subtitle to interrupt the preceding line.
+#: UI/Preferences/Subtitles.cs:26
+msgid "Interrupt the current line when a new subtitle appears"
+msgstr ""
+
+#. Translators: F1 help for interrupting subtitle speech.
+#: UI/Preferences/Subtitles.cs:29
+msgid ""
+"When reading subtitles aloud, lets a new line stop the one still being "
+"spoken so the speech keeps pace with the picture. Leave it off, the default, "
+"to hear each line to the end before the next begins."
+msgstr ""
+
+#. Translators: Subtitle font-family label.
+#: UI/Preferences/Subtitles.cs:31
+msgid "Font"
+msgstr ""
+
+#. Translators: Opens a font-family picker for subtitles.
+#: UI/Preferences/Subtitles.cs:36
+msgid "Choose font..."
+msgstr ""
+
+#. Translators: Subtitle font size in scaled video pixels.
+#: UI/Preferences/Subtitles.cs:41
+msgid "Font size"
+msgstr ""
+
+#. Translators: Uses bold subtitle text.
+#: UI/Preferences/Subtitles.cs:45
+msgid "Bold"
+msgstr ""
+
+#. Translators: Adds a solid background behind subtitle text.
+#: UI/Preferences/Subtitles.cs:50
+msgid "Show subtitle background"
+msgstr ""
+
+#. Translators: Color of the outline surrounding subtitle glyphs.
+#: UI/Preferences/Subtitles.cs:55
+msgid "Outline color"
+msgstr ""
+
+#. Translators: Width of subtitle glyph outlines in scaled video pixels.
+#: UI/Preferences/Subtitles.cs:57
+msgid "Outline size"
+msgstr ""
+
+#. Translators: Subtitle shadow displacement; also background-box padding.
+#: UI/Preferences/Subtitles.cs:59
+msgid "Shadow offset"
+msgstr ""
+
+#. Translators: Subtitle position, from 0 at the top to 100 at the bottom.
+#: UI/Preferences/Subtitles.cs:61
+msgid "Vertical position (%)"
+msgstr ""
+
+#. Translators: Missing font-family validation error.
+#: UI/Preferences/Subtitles.cs:104
+msgid "Choose a subtitle font."
+msgstr ""
+
+#. Translators: Invalid subtitle color validation error; preserve the example hex value.
+#: UI/Preferences/Subtitles.cs:111
+msgid "Choose a color or enter a value such as #336699."
+msgstr ""
+
+#. Translators: Invalid subtitle outline width; only finite numbers in this range are accepted.
+#: UI/Preferences/Subtitles.cs:117
+msgid "Outline size must be a number between 0 and 10."
+msgstr ""
+
+#. Translators: Invalid subtitle shadow displacement; only finite numbers in this range are accepted.
+#: UI/Preferences/Subtitles.cs:123
+msgid "Shadow offset must be a number between 0 and 10."
 msgstr ""
 
 #. Translators: Spoken after saving the selected radio station to favorites.
