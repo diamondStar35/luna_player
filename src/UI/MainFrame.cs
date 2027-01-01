@@ -81,6 +81,9 @@ internal sealed partial class MainFrame : IMainView
         _catalog = catalog;
         var visual = appearance ?? new AppearanceSettings();
         _appearance = new Services.AppearanceService(App.Current!, dispatcher, visual);
+        if (_videoSurface is not null)
+            // Translators: Accessible name of the dedicated video display area.
+            _videoSurface.Name = Tr("Video area");
         // The window and taskbar icon, the same V2 moon-and-play mark embedded in the executable. Guarded so
         // a missing or unreadable asset file can never stop the window from opening.
         try
@@ -96,6 +99,8 @@ internal sealed partial class MainFrame : IMainView
         var input = new WindowInput(_frame, menus, shortcuts);
         _input = input;
         _toolbar = _frame.CreateToolBar(ToolBarStyle.Horizontal | ToolBarStyle.Text | ToolBarStyle.NoIcons);
+        // Translators: Accessible name of the main-window toolbar.
+        _toolbar.Name = Tr("Main toolbar");
         _toolbar.AddTool(menus.CommandIds[ActionId.OpenFile],
             // Translators: Main-window toolbar command for opening a file.
             Tr("Open file"),
@@ -113,6 +118,8 @@ internal sealed partial class MainFrame : IMainView
             // Translators: Tooltip for the Preferences toolbar command.
             Tr("Change player settings"));
         _statusBar = _frame.CreateStatusBar(8);
+        // Translators: Accessible name of the status bar containing playback details.
+        _statusBar.Name = Tr("Playback status");
         _statusVisual = new Controls.StatusBarVisual(_statusBar);
         _statusBar.Bind(WxEvents.SizeChanged, (_, args) =>
         {

@@ -1,4 +1,5 @@
 using LunaPlayer.Configuration.Models;
+using LunaPlayer.UI.Services;
 using WxSharp;
 
 namespace LunaPlayer.UI.Controls;
@@ -14,7 +15,7 @@ internal sealed class ColourField
     {
         _fallback = fallback;
         _label = new StaticText(parent, label: label);
-        _text = new TextCtrl(parent, value: value);
+        _text = new TextCtrl(parent, value: value) { Name = label };
         // Translators: Opens a color picker for the setting named by {name}.
         _choose = new Button(parent, label: TrFormat("Choose {name}", label));
         _choose.Click += (_, _) =>
@@ -37,15 +38,19 @@ internal sealed class ColourField
     }
 
     internal string Value { get => _text.Value.Trim(); set { _text.Value = value; Preview(); } }
+    internal TextCtrl Input => _text;
+    internal Button ChooseButton => _choose;
     internal bool Valid(bool allowEmpty = false) => Settings.Color(Value, allowEmpty);
     internal void Focus() => _text.Focus();
     internal void Enable(bool enabled) => _label.Enabled = _text.Enabled = _choose.Enabled = enabled;
     private Colour Selected => Settings.Color(Value) ? Colour.Parse(Value) : _fallback;
     private void Preview()
     {
-        var color = Selected;
+        var highContrast = ThemeService.IsHighContrast();
+        var color = highContrast ? SystemSettings.GetColour(SystemColour.ButtonFace) : Selected;
         _choose.BackgroundColour = color;
-        _choose.ForegroundColour = color.R * .299 + color.G * .587 + color.B * .114 > 150 ? Colour.Black : Colour.White;
+        _choose.ForegroundColour = highContrast
+            ? SystemSettings.GetColour(SystemColour.ButtonText) : AppearanceService.Contrast(color);
         _choose.Refresh();
     }
 }

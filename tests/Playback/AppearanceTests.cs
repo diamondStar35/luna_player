@@ -55,6 +55,22 @@ public sealed class AppearanceTests
                 var appearance = new LunaPlayer.UI.Preferences.AppearancePreferences(dialog, settings);
                 var subtitleSettings = new SubtitleSettings();
                 var subtitles = new LunaPlayer.UI.Preferences.SubtitlePreferences(dialog, subtitleSettings);
+                foreach (var page in new LunaPlayer.UI.Preferences.PreferencesPage[] { appearance, subtitles })
+                {
+                    var fallback = page.GetContextHelp(null);
+                    var helpTexts = new HashSet<string>();
+                    foreach (var control in page.Window.GetChildren().OfType<Window>().Where(child => child is
+                        TextCtrl or Choice or CheckBox or Button or SpinCtrl))
+                    {
+                        var help = page.GetContextHelp(control);
+                        Assert.AreNotEqual(fallback, help, $"Missing individual help for {control.Name}.");
+                        Assert.IsTrue(helpTexts.Add(help), $"Repeated help for {control.Name}.");
+                    }
+                    Assert.IsTrue(helpTexts.Count > 0);
+                }
+                var background = subtitles.Window.GetChildren().OfType<TextCtrl>()
+                    .Single(control => control.Name == "Background color");
+                Assert.IsTrue(background.Enabled, "Shadow color must remain editable without a background box.");
                 Assert.IsNull(appearance.Validate());
                 Assert.IsNull(subtitles.Validate());
                 subtitles.Apply();
