@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Luna Player\n"
 "Report-Msgid-Bugs-To: https://github.com/diamondStar35/luna_player/issues\n"
-"POT-Creation-Date: 2027-01-01 17:50+0200\n"
+"POT-Creation-Date: 2027-01-01 18:36+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4144,7 +4144,7 @@ msgstr ""
 
 #. Translators: Label for the instrument-bank path on the MIDI preferences page.
 #: UI/Audio/MidiPreferences.cs:27
-msgid "SF2 soundfont file (empty uses GeneralUser GS)"
+msgid "SF2 soundfont file"
 msgstr ""
 
 #. Translators: Opens a file picker for a MIDI soundfont.
