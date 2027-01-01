@@ -1303,6 +1303,33 @@ Import replaces the corresponding collection; it does not merge entries. Keep ex
 | Enable dynamic normalize and limiter | Evens loudness and restrains peaks. |
 | Play audio as Mono | Mixes left and right channels into mono. |
 
+#### MIDI
+
+Open `.mid` and `.midi` files through the normal Open dialog, Explorer association,
+or a playlist. MIDI contains musical events and needs an SF2 instrument bank to
+produce audio. Under **Preferences > Audio > MIDI**, browse for an SF2 file or
+leave the path empty to use GeneralUser GS. **Use default soundfont** clears a
+custom selection.
+
+The first MIDI playback with the default bank downloads GeneralUser GS 2.0.3 and
+its licence to the `soundfonts` folder in Luna's settings directory. The bank is
+verified before installation. **Download GeneralUser GS soundfont** performs the
+same download from preferences, with progress and cancellation. Choosing a custom
+bank avoids the automatic download. Press **OK** to save the preference.
+
+MIDI audio is generated in memory in small blocks and passed through the normal
+playback engine. Seeking, saved file positions, pause/resume, repeat, selection
+loops, speed, pitch, normalization, equalizer, gapless playback and cross-fades use
+the normal playback controls. Changing the bank reloads an active MIDI track at
+its current position and preserves its pause state; stopped playback stays
+stopped. Backward seeking reconstructs the synthesizer's state, so a long seek
+can require additional processing. No full-recording audio cache or temporary
+WAV is created. A two-second release tail follows the file's final event.
+
+Local Standard MIDI Files in formats 0 and 1 with PPQN timing are supported.
+Format 2 and SMPTE-timed files currently report an unsupported-format error.
+SF2 files are instrument banks selected in preferences, not playlist recordings.
+
 #### Headphone spatialization defaults
 
 This page selects the SOFA dataset and the default enabled state, gain, rotation, elevation and direction steps. Luna does not include a dataset. See [Headphone spatialization](#headphone-spatialization) in the audio-processing section for direct downloads, setup instructions and playback shortcuts.

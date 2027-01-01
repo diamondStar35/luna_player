@@ -83,12 +83,23 @@ Speech output, and the screen readers behind it.
 
 ## NAudio
 
-Audio capture, recording and device support. Built from the source submodule
-with Luna's Native AOT fixes.
+Audio capture, recording, device support, MIDI parsing/sequencing and SF2
+synthesis. The matching NAudio.Wasapi, NAudio.Extras, NAudio.Midi and
+NAudio.Sampler NuGet packages are compiled into Luna's Native AOT executable.
 
-- Source: https://github.com/diamondStar35/NAudio
-- Version: 3.1.0
+- Source: https://github.com/naudio/NAudio/tree/v3.4.0
+- Version: 3.4.0
 - Licence: MIT
+
+## GeneralUser GS (optional download)
+
+Default MIDI instrument bank. No SoundFont is bundled in the application or
+installer. Luna downloads GeneralUser GS 2.0.3 only when needed or requested in
+Audio > MIDI preferences. A custom SF2 bank can be selected instead.
+
+- Source: https://github.com/mrbumpy409/GeneralUser-GS/tree/684543d5e5efaef08d02be50dcda8d552478fa60
+- SHA-256: `9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe`
+- Licence: the author's `documentation/LICENSE.txt`, downloaded beside the bank
 
 ## PyYt
 

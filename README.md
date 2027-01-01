@@ -126,7 +126,7 @@ The complete list is in **Settings → Keyboard Shortcuts**, where any shortcut 
 
 ## Supported formats
 
-Audio: AAC, AC-3, AIFF, ALAC, APE, AU, DTS, E-AC-3, FLAC, M4A, MKA, MP1, MP2,
+Audio: AAC, AC-3, AIFF, ALAC, APE, AU, DTS, E-AC-3, FLAC, M4A, MIDI (.mid, .midi), MKA, MP1, MP2,
 MP3, MPC, OGA, OGG, OGM, Opus, TAK, TrueHD, TTA, WAV, WMA, WavPack
 
 Video: 3G2, 3GP, AVI, FLV, IVF, M2TS, M4V, MJ2, MKV, MOV, MP4, MPEG, MPG, MXF,
@@ -135,6 +135,11 @@ OGV, RMVB, TS, WebM, WMV, Y4M
 Playlists: M3U, M3U8 (including HLS)
 
 Playback is handled by [mpv](https://mpv.io/), so most formats it supports will play.
+
+MIDI is synthesized on demand with NAudio.Midi and NAudio.Sampler, then streamed
+through MPV's normal audio path. In **Preferences > Audio > MIDI**, choose an SF2
+soundfont or leave the path empty to use GeneralUser GS, downloaded automatically
+on first use. No rendered audio cache or temporary WAV is created.
 
 ## Languages
 

@@ -97,15 +97,20 @@ NAudio                                                          (compiled in)
 
 Copyright 2008-2026 Mark Heath
 
-  Version:   3.1.0
+  Version:   3.4.0
   Home page: https://github.com/naudio/NAudio
-  Source:    https://github.com/diamondStar35/NAudio/tree/467e168ef531b7e600fef1d45ba3a3b5a663da21
+  Source:    https://github.com/naudio/NAudio/tree/v3.4.0
   Licence:   MIT License
              third-party/licenses/MIT.txt
 
-Luna Player builds NAudio from the listed source revision, including its
-Native AOT interoperability fixes. The required NAudio assemblies are compiled
-into the LunaPlayer executable.
+Luna Player uses the matching NAudio.Wasapi, NAudio.Extras, NAudio.Midi and
+NAudio.Sampler NuGet packages. Their required assemblies are compiled into the
+LunaPlayer executable, including MIDI sequencing and SoundFont synthesis.
+
+GeneralUser GS 2.0.3 is an optional, separately downloaded MIDI SoundFont by
+S. Christian Collins. It is not bundled with Luna Player. Its licence is
+downloaded beside the instrument bank as GeneralUser-GS-LICENSE.txt.
+Source: https://github.com/mrbumpy409/GeneralUser-GS/tree/684543d5e5efaef08d02be50dcda8d552478fa60
 
 
 -------------------------------------------------------------------------------
