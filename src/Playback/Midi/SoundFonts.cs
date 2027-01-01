@@ -11,7 +11,6 @@ internal static class SoundFonts
     private const string Revision = "?ref=684543d5e5efaef08d02be50dcda8d552478fa60";
     internal const string GeneralUserHash = "9575028C7A1F589F5770FCCC8CFF2734566AF40CD26ED836944E9A5152688CFE";
     private static readonly HttpClient Shared = CreateClient();
-    private static readonly SemaphoreSlim DownloadLock = new(1, 1);
     internal static string DirectoryPath => Path.Combine(Paths.RootDirectory, "soundfonts");
     internal static string DefaultPath => Path.Combine(DirectoryPath, "GeneralUser-GS-2.0.3.sf2");
 
@@ -32,17 +31,15 @@ internal static class SoundFonts
         foreach (var preset in font.Presets) _ = preset.ResolveRegions();
     }
 
-    internal static async Task<string> ResolveAsync(string selected, CancellationToken token)
+    internal sealed class MissingDefaultException() : InvalidOperationException("The default MIDI soundfont is not installed.");
+
+    internal static string Resolve(string selected, string? defaultPath = null)
     {
-        if (!string.IsNullOrWhiteSpace(selected)) return Path.GetFullPath(selected);
-        await DownloadLock.WaitAsync(token).ConfigureAwait(false);
-        try
-        {
-            if (!File.Exists(DefaultPath))
-                await Task.Run(() => Download(DirectoryPath, _ => { }, token), token).ConfigureAwait(false);
-            return DefaultPath;
-        }
-        finally { DownloadLock.Release(); }
+        var path = defaultPath ?? DefaultPath;
+        if (!string.IsNullOrWhiteSpace(selected) && !Paths.AreSame(selected, path))
+            return Path.GetFullPath(selected);
+        if (!File.Exists(path)) throw new MissingDefaultException();
+        return path;
     }
 
     internal static string Download(string directory, Action<Progress> report, CancellationToken token, HttpClient? client = null)

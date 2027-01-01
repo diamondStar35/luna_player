@@ -13,7 +13,7 @@ internal sealed class Resolver(Func<MidiSettings> settings, IMediaResolver fallb
         if (!Renderer.IsMidi(address) || LinkValidator.TryGetHttpUrl(address, out _))
             return await fallback.ResolveAsync(address, position, token).ConfigureAwait(false);
         token.ThrowIfCancellationRequested();
-        var font = await SoundFonts.ResolveAsync(settings().SoundFont, token).ConfigureAwait(false);
+        var font = SoundFonts.Resolve(settings().SoundFont);
         var data = Renderer.Prepare(address, font);
         token.ThrowIfCancellationRequested();
         return new(Renderer.Address(address, font), new MediaTags(Path.GetFileNameWithoutExtension(address), string.Empty, string.Empty),

@@ -35,6 +35,21 @@ internal sealed partial class Player
     }
     internal void SetMediaResolver(IMediaResolver resolver, Action<Action> post) { _mediaResolver = resolver; _postMedia = post; }
 
+    internal Action CaptureMediaRetry()
+    {
+        var revision = PlaybackRevision;
+        var item = CurrentItemId;
+        var position = _requestedSourcePosition;
+        var paused = _pendingMediaPaused;
+        return () =>
+        {
+            // A finished dependency download must not restart a track the user
+            // has since stopped, changed, or sought elsewhere.
+            if (!_disposed && PlaybackRevision == revision && CurrentItemId == item)
+                LoadCurrent(position, paused);
+        };
+    }
+
     internal void RefreshMidiSoundFont()
     {
         _mediaNext?.Cancel();

@@ -53,6 +53,17 @@ internal sealed partial class Features
     }
     private void OnMusicResolutionFailed(Exception error)
     {
+        if (error is LunaPlayer.Playback.Midi.SoundFonts.MissingDefaultException)
+        {
+            var retry = _player.CaptureMediaRetry();
+            // Translators: Offered when opening a MIDI file without an installed default instrument bank.
+            if (!_view.Dialogs.Confirm(Tr("MIDI playback needs an SF2 soundfont. GeneralUser GS is not installed. Do you want to download it now?")))
+                return;
+            LunaPlayer.UI.Audio.SoundFontDownload.Start(
+                prompt => _view.Dialogs.BeginProgress(prompt.Title, prompt.Starting, prompt.Proportional, prompt.Detailed),
+                _dispatcher, _ => retry(), _view.Dialogs.ShowMainError);
+            return;
+        }
         if (LunaPlayer.Playback.Midi.Renderer.IsMidi(_player.CurrentPath ?? string.Empty))
         {
             // Translators: Failure to open MIDI or download its default instrument bank. {details} explains the failure.

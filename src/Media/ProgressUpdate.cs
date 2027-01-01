@@ -10,6 +10,8 @@ namespace LunaPlayer.Media;
 /// not expose individual items.</param>
 /// <param name="ItemValue">How far the current item has got.</param>
 /// <param name="ItemTotal">The current item's full amount, or zero when its progress is unknown.</param>
+/// <param name="BytesPerSecond">Download speed, or zero when unknown.</param>
+/// <param name="SecondsRemaining">Estimated download time remaining, or zero when unknown.</param>
 internal readonly record struct ProgressUpdate(
     int Value,
     int Total,
@@ -17,4 +19,6 @@ internal readonly record struct ProgressUpdate(
     int Found = 0,
     int ItemNumber = 0,
     int ItemValue = 0,
-    int ItemTotal = 0);
+    int ItemTotal = 0,
+    double BytesPerSecond = 0,
+    double SecondsRemaining = 0);

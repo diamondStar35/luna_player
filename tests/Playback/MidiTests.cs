@@ -167,6 +167,46 @@ public sealed class MidiTests
         public Task<MediaInput> ResolveAsync(string address, double? position, CancellationToken token) => throw new NotSupportedException();
     }
 
+    [TestMethod]
+    public void MissingDefaultSoundfontRequiresAnExplicitDownload()
+    {
+        using var work = new Workspace();
+        var missing = Path.Combine(work.Root, "not-installed.sf2");
+        Assert.Throws<SoundFonts.MissingDefaultException>(() => SoundFonts.Resolve(string.Empty, missing));
+        Assert.Throws<SoundFonts.MissingDefaultException>(() => SoundFonts.Resolve(missing, missing));
+        Assert.IsFalse(File.Exists(missing));
+        Assert.AreEqual(MidiFixture.Font(work), SoundFonts.Resolve(string.Empty, Path.Combine(work.Root, "generated.sf2")));
+    }
+
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task CompletingSoundfontSetupResumesTheRequestedPositionUnlessStopped(bool stop)
+    {
+        using var work = new Workspace();
+        var midi = MidiFixture.LongFile(work);
+        var bank = MidiFixture.Font(work);
+        var selected = Path.Combine(work.Root, "not-installed.sf2");
+        var pump = new Subsonic.Pump();
+        using var engine = new FakeEngine();
+        using var player = new Player(engine);
+        player.SetMediaResolver(new Resolver(() => new MidiSettings { SoundFont = selected }, new NoOtherMedia()), pump.Post);
+        Action? retry = null;
+        player.MediaResolutionFailed += _ => retry = player.CaptureMediaRetry();
+        player.OpenFile(midi, 900);
+        await pump.Until(() => retry is not null);
+        if (stop) player.Stop();
+        File.Copy(bank, selected);
+        retry!();
+        if (stop) Assert.IsFalse(player.IsLoaded, "Finishing a download restarted stopped playback.");
+        else
+        {
+            await pump.Until(() => player.IsLoaded);
+            Assert.AreEqual(900d, engine.Position);
+            Assert.IsFalse(player.IsPaused);
+        }
+    }
+
     [TestMethod, TestCategory("Integration")]
     public async Task NativeMidiPlaybackUsesNormalTransportAndSavesTheOriginalFilePosition()
     {
