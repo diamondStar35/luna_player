@@ -1291,14 +1291,13 @@ Press <kbd>F1</kbd> while a setting has focus to hear a detailed explanation of 
 | Show the playing track in the window title | Adds the current track and pause state to the title bar. Off by default to avoid repeated screen-reader announcements. |
 | Show toolbar / Show status bar | Shows or hides each bar independently. Both start enabled. |
 | Video layout | Keeps the current main-window layout or puts video in a dedicated area above the playback buttons. Restart Luna after changing it. |
-| Video scaling | **Fit** preserves the whole picture and its proportions. **Fill** crops edges to fill the area. **Stretch** fills it by changing its proportions. Applied when you press **OK**. |
+| Video scaling | **Fit** preserves the whole picture and its proportions. **Fill** crops edges to fill the area. **Stretch** fills it by changing its proportions. |
 | Interface text size | Uses the system font size or a chosen size in points for Luna's window and dialog controls. |
 | Use custom colors | Enables a shared background, text and accent palette. The accent is used for buttons and the toolbar. |
 | Background color / Text color / Accent color | Opens a color picker or accepts a value such as `#336699`. Leave a field empty to follow the theme. |
 
-Custom colors are optional. Windows high-contrast colors take priority. Text size
-and color changes apply when you press **OK**. Existing theme, window-title and
-startup preferences are preserved when upgrading.
+Custom colors are optional. Windows high-contrast colors take priority.
+Existing theme, window-title and startup preferences are preserved when upgrading.
 Native Windows menus and system dialogs retain Windows' own appearance and text settings.
 
 ### Subtitles
