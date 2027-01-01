@@ -9,8 +9,8 @@ import tempfile
 from urllib.request import urlretrieve
 
 
-RELEASE = "2027-01-01-26d96d4092-2c62e4fb9a"
-PACKAGE = "mpv-dev-gpl-shared-x86_64-v2-20270101-git-7c970cd2fc.7z"
+RELEASE = "2027-01-01-26d96d4092-315e5bbe6a"
+PACKAGE = "mpv-dev-gpl-shared-x86_64-v2-20270101-git-3802f33f61.7z"
 DESTINATION = Path(__file__).resolve().parents[1] / "third-party"
 
 

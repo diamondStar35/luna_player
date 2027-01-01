@@ -23,9 +23,9 @@ crate. Its MIT license is included separately in `licenses/shannon-LICENSE.txt`.
 Media decoding and playback.
 
 - Source: https://github.com/mpv-player/mpv
-- Build revision: https://github.com/diamondStar35/mpv-winbuild/tree/2c62e4fb9a40875b74a03cdc41055ce7a24054e5
-- Binary: https://github.com/diamondStar35/mpv-winbuild/releases/tag/2027-01-01-26d96d4092-2c62e4fb9a
-- Version: v0.42.0-330-g7c970cd2f, shared GPL x86-64-v2 build
+- Build revision: https://github.com/diamondStar35/mpv-winbuild/tree/315e5bbe6a1b6b5911283a29aac98f08c1da080c
+- Binary: https://github.com/diamondStar35/mpv-winbuild/releases/tag/2027-01-01-26d96d4092-315e5bbe6a
+- Version: v0.42.0-331-g3802f33f6, shared GPL x86-64-v2 build
 - Licence: GPL-3.0-or-later for this build; see the root [LICENSE](../LICENSE).
 
 Includes DVD-Audio/DVD-Video readers and Luna's native fade, transport,
@@ -33,6 +33,10 @@ cross-fading and audio-filter preservation patches. Crossfades prepare outgoing
 audio at the transition; compatible live effect changes retain the negotiated
 output without discarding queued samples. Upstream mpv is GPL-2.0-or-later;
 this build links against GPL-3.0-or-later FFmpeg.
+
+Short gapless files remain loaded while paused until playback starts. WASAPI
+draining follows the device clock through startup so queued real samples can
+finish playing before the output resets.
 
 Run `python scripts/download-media-components.py` from the repository root to
 install the pinned release. Runtime DLLs and `ffmpeg.exe` are downloaded into
@@ -45,7 +49,7 @@ Media decoding libraries used by mpv, plus the command-line tool used for conver
 
 - Source: https://github.com/FFmpeg/FFmpeg
 - Build revision: https://github.com/diamondStar35/mpv-winbuild/tree/2c62e4fb9a40875b74a03cdc41055ce7a24054e5
-- Binary: https://github.com/diamondStar35/mpv-winbuild/releases/tag/2027-01-01-26d96d4092-2c62e4fb9a
+- Binary: https://github.com/diamondStar35/mpv-winbuild/releases/tag/2027-01-01-26d96d4092-315e5bbe6a
 - Version: N-131243-gc925cd97a, shared GPL x86-64-v2 build
 - Licence: GPL-3.0-or-later (`--enable-gpl --enable-version3`); see the root [LICENSE](../LICENSE).
 
