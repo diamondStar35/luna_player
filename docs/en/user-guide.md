@@ -1322,9 +1322,12 @@ playback engine. Seeking, saved file positions, pause/resume, repeat, selection
 loops, speed, pitch, normalization, equalizer, gapless playback and cross-fades use
 the normal playback controls. Changing the bank reloads an active MIDI track at
 its current position and preserves its pause state; stopped playback stays
-stopped. Backward seeking reconstructs the synthesizer's state, so a long seek
-can require additional processing. No full-recording audio cache or temporary
-WAV is created. A two-second release tail follows the file's final event.
+stopped. Seeking restores MIDI controllers, instrument selections and held or
+pedalled notes directly, with at most 250 milliseconds of audio pre-roll. Held
+notes restart their envelopes, and old effect tails are cleared when seeking.
+The player reuses decoded soundfont samples when moving between tracks. No
+full-recording audio cache or temporary WAV is created. A two-second release
+tail follows the file's final event.
 
 Local Standard MIDI Files in formats 0 and 1 with PPQN timing are supported.
 Format 2 and SMPTE-timed files currently report an unsupported-format error.
