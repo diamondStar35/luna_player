@@ -30,8 +30,11 @@ internal sealed class SettingsStore
                 return AppTheme.SystemDefault;
             using var stream = File.OpenRead(jsonPath);
             using var document = JsonDocument.Parse(stream);
-            if (document.RootElement.TryGetProperty("general", out var general)
-                && general.TryGetProperty("theme", out var theme)
+            if (document.RootElement.ValueKind == JsonValueKind.Object
+                && (document.RootElement.TryGetProperty("appearance", out var appearance)
+                    || document.RootElement.TryGetProperty("general", out appearance))
+                && appearance.ValueKind == JsonValueKind.Object
+                && appearance.TryGetProperty("theme", out var theme)
                 && theme.ValueKind == JsonValueKind.String
                 && Enum.TryParse<AppTheme>(theme.GetString(), ignoreCase: true, out var parsed)
                 && Enum.IsDefined(parsed))
@@ -70,27 +73,43 @@ internal sealed class SettingsStore
     /// <summary>Reads the initial window state before the background settings load finishes, so the first
     /// visible frame has the requested size. Missing or invalid values keep the normal window size.</summary>
     internal static bool PeekStartMaximized(string jsonPath)
+        => PeekWindowSettings(jsonPath).StartMaximized;
+
+    internal static (bool StartMaximized, VideoLayout VideoLayout) PeekWindowSettings(string jsonPath)
     {
         try
         {
             if (!File.Exists(jsonPath))
-                return false;
+                return (false, VideoLayout.CurrentWindow);
             using var stream = File.OpenRead(jsonPath);
             using var document = JsonDocument.Parse(stream);
-            return document.RootElement.ValueKind == JsonValueKind.Object
-                && document.RootElement.TryGetProperty("general", out var general)
-                && general.ValueKind == JsonValueKind.Object
-                && general.TryGetProperty("startMaximized", out var value)
+            if (document.RootElement.ValueKind != JsonValueKind.Object)
+                return (false, VideoLayout.CurrentWindow);
+            var hasAppearance = document.RootElement.TryGetProperty("appearance", out var appearance);
+            var startMaximized = (hasAppearance
+                    || document.RootElement.TryGetProperty("general", out appearance))
+                && appearance.ValueKind == JsonValueKind.Object
+                && appearance.TryGetProperty("startMaximized", out var value)
                 && value.ValueKind == JsonValueKind.True;
+            var layout = VideoLayout.CurrentWindow;
+            if (hasAppearance && appearance.ValueKind == JsonValueKind.Object
+                && appearance.TryGetProperty("videoLayout", out var videoLayout)
+                && videoLayout.ValueKind == JsonValueKind.String
+                && Enum.TryParse<VideoLayout>(videoLayout.GetString(), true, out var parsed)
+                && Enum.IsDefined(parsed)) layout = parsed;
+            return (startMaximized, layout);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException)
         {
             // The complete settings load reports malformed or unreadable data.
-            return false;
+            return (false, VideoLayout.CurrentWindow);
         }
     }
 
     internal Settings Load() => Load(normalize: true);
+
+    internal static VideoLayout PeekVideoLayout(string jsonPath)
+        => PeekWindowSettings(jsonPath).VideoLayout;
 
     /// <summary>Reads and structurally validates settings on a worker during application startup. Startup
     /// normalizes only shortcuts after it has initialized localization on the UI thread, because shortcut

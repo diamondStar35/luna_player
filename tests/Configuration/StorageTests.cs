@@ -27,7 +27,7 @@ public sealed class StorageTests
     {
         using var workspace = new Workspace();
         Assert.IsFalse(SettingsStore.PeekStartMaximized(Path.Combine(workspace.Root, "missing.json")));
-        Assert.IsFalse(new Settings().General.StartMaximized);
+        Assert.IsFalse(new Settings().Appearance.StartMaximized);
     }
 
     [TestMethod]
@@ -37,16 +37,16 @@ public sealed class StorageTests
     {
         using var workspace = new Workspace();
         var settings = new Settings();
-        settings.General.StartMaximized = maximized;
-        var applied = new GeneralSettings { StartMaximized = !maximized };
-        applied.Apply(settings.Copy().General);
+        settings.Appearance.StartMaximized = maximized;
+        var applied = new AppearanceSettings { StartMaximized = !maximized };
+        applied.Apply(settings.Copy().Appearance);
         Assert.AreEqual(maximized, applied.StartMaximized);
-        settings.General = applied;
+        settings.Appearance = applied;
         var json = System.Text.Json.JsonSerializer.Serialize(settings, SettingsJsonContext.Default.Settings);
         var path = workspace.File("settings.json", json);
         Assert.AreEqual(maximized, SettingsStore.PeekStartMaximized(path));
         var loaded = System.Text.Json.JsonSerializer.Deserialize(json, SettingsJsonContext.Default.Settings)!;
-        Assert.AreEqual(maximized, loaded.General.StartMaximized);
+        Assert.AreEqual(maximized, loaded.Appearance.StartMaximized);
     }
 
     [TestMethod]
@@ -96,7 +96,7 @@ public sealed class StorageTests
     {
         using var workspace = new Workspace();
         var settings = new Settings();
-        settings.General.StartMaximized = true;
+        settings.Appearance.StartMaximized = true;
         settings.Audio.Volume = 45;
         settings.Audio.SofaEnabled = enabled;
         settings.Audio.SofaFile = sofaFile;
@@ -112,7 +112,7 @@ public sealed class StorageTests
         Assert.AreEqual(sofaFile, loaded.Audio.SofaFile);
         Assert.AreEqual(-2.5, loaded.Audio.SofaGain);
         Assert.AreEqual(45d, loaded.Audio.Volume);
-        Assert.IsTrue(loaded.General.StartMaximized);
+        Assert.IsTrue(loaded.Appearance.StartMaximized);
         Assert.AreEqual(json, File.ReadAllText(path));
     }
 

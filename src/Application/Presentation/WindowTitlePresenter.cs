@@ -34,7 +34,7 @@ internal sealed class WindowTitlePresenter
     }
 
     internal void Update()
-        => _view.SetWindowTitle(_settings.General.SpeakWindowTitle ? Compose() : AppInfo.Name);
+        => _view.SetWindowTitle(_settings.Appearance.ShowTrackInTitle ? Compose() : AppInfo.Name);
 
     /// <summary>The window title for the current state: the plain program name when nothing is open, the
     /// track's title otherwise, marked as paused when it is.</summary>

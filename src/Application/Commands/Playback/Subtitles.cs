@@ -236,7 +236,7 @@ internal sealed class Subtitles : IDisposable
     // Each subtitle line arrives on mpv's thread; speak it on the UI thread. interrupt follows the setting:
     // on, a new line cuts off the last so speech keeps pace; off, each line is read in full.
     private void OnSubtitleText(string text)
-        => _dispatcher.Post(() => _speech.SpeakText(text, _settings.General.SubtitleInterrupt));
+        => _dispatcher.Post(() => _speech.SpeakText(text, _settings.Subtitles.Interrupt));
 
     // The label a track shows: its own title, else its language name, and only a numbered stand-in when it
     // has neither - so tracks are not all prefixed with "Subtitle", and an unnamed one still stays distinct.

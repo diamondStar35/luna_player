@@ -15,6 +15,8 @@ internal sealed class GeneralSettings
     public bool RememberLastPosition { get; set; }
     public bool SpeakFileOnNavigation { get; set; }
     public bool CheckUpdatesOnStartup { get; set; } = true;
+    // Legacy fields are read for migration, then cleared and omitted on save.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool StartMaximized { get; set; }
     public bool SaveOnClose { get; set; } = true;
     public bool OpenFilesInExistingWindow { get; set; } = true;
@@ -35,6 +37,7 @@ internal sealed class GeneralSettings
     /// that tracks playback speaks over the player on every track change and pause. Some users want it anyway,
     /// so it is offered as a choice rather than left out.
     /// </remarks>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool SpeakWindowTitle { get; set; }
 
     /// <summary>Whether a subtitle line being read aloud is cut off when the next line appears, so the speech
@@ -42,12 +45,14 @@ internal sealed class GeneralSettings
     /// <remarks>Off by default: a cut-off line is a line the listener never heard in full, and subtitle cues
     /// often sit close enough together to clip one another. Turning it on trades completeness for staying in
     /// step with the picture, which suits dense dialogue.</remarks>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool SubtitleInterrupt { get; set; }
     [JsonConverter(typeof(JsonStringEnumConverter<SpeechVerbosity>))]
     public SpeechVerbosity Verbosity { get; set; } = SpeechVerbosity.Beginner;
     [JsonConverter(typeof(JsonStringEnumConverter<OpenFilesMode>))]
     public OpenFilesMode OpenFilesMode { get; set; } = OpenFilesMode.FileOnly;
     [JsonConverter(typeof(JsonStringEnumConverter<AppTheme>))]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public AppTheme Theme { get; set; } = AppTheme.SystemDefault;
     public string LastDirectory { get; set; } = string.Empty;
     internal GeneralSettings Copy() => (GeneralSettings)MemberwiseClone();

@@ -10,25 +10,22 @@ internal sealed class GeneralPreferences : PreferencesPage
     private readonly GeneralSettings _settings;
     private readonly Choice _language;
     private readonly string[] _languages;
-    private readonly Choice _theme;
     private readonly CheckBox _speakNavigation;
     private readonly CheckBox _checkUpdates;
-    private readonly CheckBox _startMaximized;
     private readonly CheckBox _rememberPosition;
     private readonly CheckBox _saveOnClose;
     private readonly CheckBox _openFilesInExistingWindow;
     private readonly CheckBox _disableMediaControls;
-    private readonly CheckBox _speakWindowTitle;
-    private readonly CheckBox _subtitleInterrupt;
     private readonly Choice _verbosity;
     private readonly Choice _openMode;
 
     internal GeneralPreferences(Window parent, GeneralSettings settings, LunaPlayer.UI.Preferences.PrefsOps operations)
         // Translators: Spoken description of the General settings page, read when the page is opened.
-        : base(new Panel(parent), Tr("Move through this page with Tab or Shift+Tab. Press F1 while a control is focused to hear what it changes."))
+        : base(new ScrolledWindow(parent), Tr("Move through this page with Tab or Shift+Tab. Press F1 while a control is focused to hear what it changes."))
     {
         _settings = settings;
-        var panel = (Panel)Window;
+        var panel = (ScrolledWindow)Window;
+        panel.SetScrollRate(8, 8);
         // Translators: Label of the list for choosing the language the player speaks and shows its windows in.
         var languageLabel = new StaticText(panel, label: Tr("Language"));
         // What the player can be switched to is whatever it ships a catalogue for, so the list is built from
@@ -39,23 +36,12 @@ internal sealed class GeneralPreferences : PreferencesPage
         // Translators: First entry in the language list: use whatever language Windows itself is set to.
         _language = Choice(panel, [Tr("System default"), .. available.Select(language => language.Name)],
             LanguageIndex(settings.Language));
-        // Translators: Label of the list for choosing the player's light or dark appearance.
-        var themeLabel = new StaticText(panel, label: Tr("Theme"));
-        _theme = Choice(panel, [
-            // Translators: Theme choice: follow whatever light or dark appearance Windows itself is set to.
-            Tr("System default"),
-            // Translators: Theme choice: always use a light appearance.
-            Tr("Light"),
-            // Translators: Theme choice: always use a dark appearance.
-            Tr("Dark")], (int)settings.Theme);
         // Translators: Tick box on the General settings page: start again where playing stopped last time.
         _rememberPosition = new CheckBox(panel, label: Tr("Remember last file position")) { Checked = settings.RememberLastPosition };
         // Translators: Tick box on the General settings page: say the name of each file as the user moves through the list.
         _speakNavigation = new CheckBox(panel, label: Tr("Speak file name when navigating (Previous/Next)")) { Checked = settings.SpeakFileOnNavigation };
         // Translators: Tick box on the General settings page: look for a newer version of the player when it starts.
         _checkUpdates = new CheckBox(panel, label: Tr("Check for app updates on startup")) { Checked = settings.CheckUpdatesOnStartup };
-        // Translators: Tick box on the General settings page: open the main window maximized on the next launch.
-        _startMaximized = new CheckBox(panel, label: Tr("Start maximized")) { Checked = settings.StartMaximized };
         // Translators: Tick box on the General settings page: keep changes such as volume and speed when the player closes.
         _saveOnClose = new CheckBox(panel, label: Tr("Save settings on close")) { Checked = settings.SaveOnClose };
         // Translators: Tick box on the General settings page: send a file opened from Windows to the Luna window that is already running.
@@ -65,10 +51,6 @@ internal sealed class GeneralPreferences : PreferencesPage
         };
         // Translators: Tick box on the General settings page: keep the player out of the system's media controls entirely.
         _disableMediaControls = new CheckBox(panel, label: Tr("Disable system media controls")) { Checked = settings.DisableMediaControls };
-        // Translators: Tick box on the General settings page: show the playing track in the window title.
-        _speakWindowTitle = new CheckBox(panel, label: Tr("Show the playing track in the window title")) { Checked = settings.SpeakWindowTitle };
-        // Translators: Tick box on the General settings page: let a new subtitle line cut off the one still being read.
-        _subtitleInterrupt = new CheckBox(panel, label: Tr("Interrupt the current line when a new subtitle appears")) { Checked = settings.SubtitleInterrupt };
         // Translators: Label of the list that chooses how much detail the player speaks.
         var verbosityLabel = new StaticText(panel, label: Tr("Verbosity"));
         _verbosity = Choice(panel, [
@@ -104,18 +86,14 @@ internal sealed class GeneralPreferences : PreferencesPage
 
         var sizer = new BoxSizer(Orientation.Vertical);
         AddChoice(sizer, languageLabel, _language);
-        AddChoice(sizer, themeLabel, _theme);
         sizer.Add(_rememberPosition,
             flags: SizerFlags.BorderLeft | SizerFlags.BorderRight | SizerFlags.BorderBottom, border: 8);
         sizer.Add(_speakNavigation, flags: SizerFlags.BorderLeft | SizerFlags.BorderRight | SizerFlags.BorderBottom, border: 8);
         sizer.Add(_checkUpdates, flags: SizerFlags.BorderLeft | SizerFlags.BorderRight | SizerFlags.BorderBottom, border: 8);
-        sizer.Add(_startMaximized, flags: SizerFlags.BorderLeft | SizerFlags.BorderRight | SizerFlags.BorderBottom, border: 8);
         sizer.Add(_saveOnClose, flags: SizerFlags.BorderLeft | SizerFlags.BorderRight | SizerFlags.BorderBottom, border: 8);
         sizer.Add(_openFilesInExistingWindow,
             flags: SizerFlags.BorderLeft | SizerFlags.BorderRight | SizerFlags.BorderBottom, border: 8);
         sizer.Add(_disableMediaControls, flags: SizerFlags.BorderLeft | SizerFlags.BorderRight | SizerFlags.BorderBottom, border: 8);
-        sizer.Add(_speakWindowTitle, flags: SizerFlags.BorderLeft | SizerFlags.BorderRight | SizerFlags.BorderBottom, border: 8);
-        sizer.Add(_subtitleInterrupt, flags: SizerFlags.BorderLeft | SizerFlags.BorderRight | SizerFlags.BorderBottom, border: 8);
         AddChoice(sizer, verbosityLabel, _verbosity);
         AddChoice(sizer, openModeLabel, _openMode);
         var buttons = new BoxSizer(Orientation.Horizontal);
@@ -123,15 +101,11 @@ internal sealed class GeneralPreferences : PreferencesPage
         buttons.Add(unregister);
         sizer.Add(buttons, flags: SizerFlags.BorderLeft | SizerFlags.BorderRight | SizerFlags.BorderBottom, border: 8);
         panel.SetSizer(sizer);
+        panel.FitInside();
 
         Help(_language,
             // Translators: Help text for the language list, spoken when the user asks for help on it.
             Tr("Choose System default to follow the Windows display language, or select a language included with Luna. " +
-            "A different choice takes effect after Luna restarts."));
-        Help(_theme,
-            // Translators: Help text for the theme list, spoken when the user asks for help on it.
-            Tr("Chooses whether Luna uses a light or dark appearance. System default follows the light or dark setting " +
-            "in Windows. A Windows high-contrast theme is always followed whatever is chosen here. " +
             "A different choice takes effect after Luna restarts."));
         Help(_rememberPosition,
             // Translators: Help text for the tick box that starts again where playing stopped last time.
@@ -143,10 +117,6 @@ internal sealed class GeneralPreferences : PreferencesPage
         Help(_checkUpdates,
             // Translators: Help text for the tick box that looks for a newer version of the player when it starts.
             Tr("Checks for a newer Luna release in the background after startup. A prompt appears only when a newer package is ready to download."));
-        Help(_startMaximized,
-            // Translators: Help text for the tick box that opens the main window maximized.
-            Tr("Opens Luna's main window maximized. Leave this off to use the normal window size. " +
-            "Changes take effect the next time Luna starts."));
         Help(_saveOnClose,
             // Translators: Help text for the tick box that keeps changes such as volume and speed when the player closes.
             Tr("Writes changes made during the session when Luna exits, including volume and speed. " +
@@ -159,13 +129,6 @@ internal sealed class GeneralPreferences : PreferencesPage
             // Translators: Help text for the tick box that keeps the player out of the system's media controls.
             Tr("Keeps Luna out of the system media controls and the play, pause and track keys on a keyboard or headset. " +
             "Enable this if those keys misbehave with your headphones."));
-        Help(_speakWindowTitle,
-            // Translators: Help text for the tick box that shows the playing track in the window title.
-            Tr("Shows the playing track in the window title, marked as paused when it is."));
-        Help(_subtitleInterrupt,
-            // Translators: Help text for the tick box that lets a new subtitle line cut off the one still being read.
-            Tr("When reading subtitles aloud, lets a new line stop the one still being spoken so the speech keeps pace with the picture. " +
-            "Leave it off, the default, to hear each line to the end before the next begins."));
         Help(_verbosity,
             // Translators: Help text for the list that chooses how much detail the player speaks.
             Tr("Beginner uses complete, explanatory announcements. Advanced keeps confirmations brief for experienced users."));
@@ -190,17 +153,11 @@ internal sealed class GeneralPreferences : PreferencesPage
         _settings.RememberLastPosition = _rememberPosition.Checked;
         _settings.SpeakFileOnNavigation = _speakNavigation.Checked;
         _settings.CheckUpdatesOnStartup = _checkUpdates.Checked;
-        _settings.StartMaximized = _startMaximized.Checked;
         _settings.SaveOnClose = _saveOnClose.Checked;
         _settings.OpenFilesInExistingWindow = _openFilesInExistingWindow.Checked;
         _settings.DisableMediaControls = _disableMediaControls.Checked;
-        _settings.SpeakWindowTitle = _speakWindowTitle.Checked;
-        _settings.SubtitleInterrupt = _subtitleInterrupt.Checked;
         _settings.Verbosity = (SpeechVerbosity)Math.Max(0, _verbosity.SelectedIndex);
         _settings.OpenFilesMode = (OpenFilesMode)Math.Max(0, _openMode.SelectedIndex);
-        // Read only at startup, like the language above: the appearance is asked of Windows before any
-        // window is built, so a change here is picked up the next time Luna starts.
-        _settings.Theme = (AppTheme)Math.Max(0, _theme.SelectedIndex);
     }
 
     public override void Refresh()
@@ -209,15 +166,11 @@ internal sealed class GeneralPreferences : PreferencesPage
         _rememberPosition.Checked = _settings.RememberLastPosition;
         _speakNavigation.Checked = _settings.SpeakFileOnNavigation;
         _checkUpdates.Checked = _settings.CheckUpdatesOnStartup;
-        _startMaximized.Checked = _settings.StartMaximized;
         _saveOnClose.Checked = _settings.SaveOnClose;
         _openFilesInExistingWindow.Checked = _settings.OpenFilesInExistingWindow;
         _disableMediaControls.Checked = _settings.DisableMediaControls;
-        _speakWindowTitle.Checked = _settings.SpeakWindowTitle;
-        _subtitleInterrupt.Checked = _settings.SubtitleInterrupt;
         _verbosity.SelectedIndex = (int)_settings.Verbosity;
         _openMode.SelectedIndex = (int)_settings.OpenFilesMode;
-        _theme.SelectedIndex = (int)_settings.Theme;
     }
 
     private int LanguageIndex(string? code)

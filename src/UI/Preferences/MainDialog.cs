@@ -77,6 +77,12 @@ internal sealed class MainDialog : IDisposable
         // page-switching code.
         var generalItem = AddPage(root, generalLabel,
             () => new GeneralPreferences(_book, settings.General, operations));
+        // Translators: Preferences categories for the application appearance and subtitles.
+        var appearanceLabel = Tr("Appearance");
+        // Translators: Preferences category for subtitle appearance and spoken interruptions.
+        var subtitlesLabel = Tr("Subtitles");
+        AddPage(root, appearanceLabel, () => new AppearancePreferences(_book, settings.Appearance));
+        AddPage(root, subtitlesLabel, () => new SubtitlePreferences(_book, settings.Subtitles));
         AddPage(root, backupLabel, () => new BackupPreferences(_book, operations, ReplaceSettings));
         var audioItem = _tree.Add(root, audioLabel);
         AddPage(audioItem, audioGeneralLabel, () => new Audio.GeneralPreferences(_book, settings.Audio));
@@ -115,7 +121,7 @@ internal sealed class MainDialog : IDisposable
         _tree.Expand(youTubeItem, expand: false);
         _tree.Expand(shortcutsItem, expand: false);
         SizeTreeToLabels([
-            generalLabel, backupLabel, audioLabel, audioGeneralLabel, audioPlaybackLabel, sofaLabel, midiLabel, silenceLabel, youTubeLabel,
+            generalLabel, appearanceLabel, subtitlesLabel, backupLabel, audioLabel, audioGeneralLabel, audioPlaybackLabel, sofaLabel, midiLabel, silenceLabel, youTubeLabel,
             youTubeGeneralLabel, youTubeDownloadLabel, spotifyLabel, discordLabel, recordingLabel, shortcutsLabel, globalsLabel,
             .. shortcutLabels]);
 

@@ -9,10 +9,23 @@ using LunaPlayer.Recording;
 
 namespace LunaPlayer.Configuration.Models;
 
-internal sealed class Settings
+internal sealed class Settings : IJsonOnDeserialized
 {
-    public int Version { get; set; } = 4;
+    public int Version { get; set; } = 5;
     public GeneralSettings General { get; set; } = new();
+    private AppearanceSettings _appearance = new();
+    private SubtitleSettings _subtitles = new();
+    private bool _appearanceProvided, _subtitlesProvided;
+    public AppearanceSettings Appearance
+    {
+        get => _appearance;
+        set { _appearance = value; _appearanceProvided = true; }
+    }
+    public SubtitleSettings Subtitles
+    {
+        get => _subtitles;
+        set { _subtitles = value; _subtitlesProvided = true; }
+    }
     public AudioSettings Audio { get; set; } = new();
     public PlaybackSettings Playback { get; set; } = new();
     public SilenceSettings Silence { get; set; } = new();
@@ -28,6 +41,8 @@ internal sealed class Settings
     {
         Version = Version,
         General = General.Copy(),
+        Appearance = Appearance.Copy(),
+        Subtitles = Subtitles.Copy(),
         Audio = Audio.Copy(),
         Playback = Playback.Copy(),
         Silence = Silence.Copy(),
@@ -49,8 +64,10 @@ internal sealed class Settings
     // Preferences already validates its pages; shortcut normalization belongs to the UI/save boundary.
     internal void ApplyValues(Settings source)
     {
-        Version = Math.Max(4, source.Version);
+        Version = Math.Max(5, source.Version);
         General.Apply(source.General);
+        Appearance.Apply(source.Appearance);
+        Subtitles.Apply(source.Subtitles);
         Audio.Apply(source.Audio);
         Playback.Apply(source.Playback);
         Silence.Apply(source.Silence);
@@ -66,7 +83,7 @@ internal sealed class Settings
     /// <summary>Rejects malformed persisted settings before normalization can hide the problem.</summary>
     internal void ValidateStored()
     {
-        if (General is null || Audio is null || Playback is null || Silence is null
+        if (General is null || Appearance is null || Subtitles is null || Audio is null || Playback is null || Silence is null
             || Shortcuts is null || YouTube is null || Spotify is null || Recording is null || Equalizer is null
             || SleepTimer is null || Discord is null)
             throw new JsonException("The settings file is missing a required section.");
@@ -76,7 +93,21 @@ internal sealed class Settings
         Require(General.LastDirectory is not null, "general.lastDirectory");
         Require(Enum.IsDefined(General.Verbosity), "general.verbosity");
         Require(Enum.IsDefined(General.OpenFilesMode), "general.openFilesMode");
-        Require(Enum.IsDefined(General.Theme), "general.theme");
+        Require(Enum.IsDefined(Appearance.Theme), "appearance.theme");
+        Require(Enum.IsDefined(Appearance.VideoLayout), "appearance.videoLayout");
+        Require(Enum.IsDefined(Appearance.VideoScaling), "appearance.videoScaling");
+        Require(Appearance.TextSize == 0 || Appearance.TextSize is >= 8 and <= 48, "appearance.textSize");
+        Require(Color(Appearance.BackgroundColor, allowEmpty: true), "appearance.backgroundColor");
+        Require(Color(Appearance.TextColor, allowEmpty: true), "appearance.textColor");
+        Require(Color(Appearance.AccentColor, allowEmpty: true), "appearance.accentColor");
+        Require(!string.IsNullOrWhiteSpace(Subtitles.Font), "subtitles.font");
+        Require(FiniteBetween(Subtitles.FontSize, 8, 160), "subtitles.fontSize");
+        Require(Color(Subtitles.TextColor), "subtitles.textColor");
+        Require(Color(Subtitles.BackgroundColor), "subtitles.backgroundColor");
+        Require(Color(Subtitles.OutlineColor), "subtitles.outlineColor");
+        Require(FiniteBetween(Subtitles.OutlineSize, 0, 10), "subtitles.outlineSize");
+        Require(FiniteBetween(Subtitles.ShadowOffset, 0, 10), "subtitles.shadowOffset");
+        Require(Subtitles.Position is >= 0 and <= 100, "subtitles.position");
 
         Require(FiniteBetween(Audio.Volume, 0, AudioSettings.MaximumVolume), "audio.volume");
         Require(FiniteBetween(Audio.Speed, AudioSettings.MinimumSpeed, AudioSettings.MaximumSpeed), "audio.speed");
@@ -283,6 +314,31 @@ internal sealed class Settings
 
     private static bool FiniteBetween(double value, double minimum, double maximum)
         => double.IsFinite(value) && value >= minimum && value <= maximum;
+
+    internal static bool Color(string? value, bool allowEmpty = false)
+        => value is not null && (allowEmpty && value.Length == 0
+            || value.Length == 7 && value[0] == '#' && value.AsSpan(1).IndexOfAnyExcept("0123456789abcdefABCDEF") < 0);
+
+    void IJsonOnDeserialized.OnDeserialized()
+    {
+        if (Version >= 1 && General is not null)
+        {
+            if (!_appearanceProvided && Appearance is not null)
+            {
+                Appearance.Theme = General.Theme;
+                Appearance.StartMaximized = General.StartMaximized;
+                Appearance.ShowTrackInTitle = General.SpeakWindowTitle;
+            }
+            if (!_subtitlesProvided && Subtitles is not null)
+                Subtitles.Interrupt = General.SubtitleInterrupt;
+            Version = Math.Max(5, Version);
+        }
+        if (General is not null)
+        {
+            General.Theme = AppTheme.SystemDefault;
+            General.StartMaximized = General.SpeakWindowTitle = General.SubtitleInterrupt = false;
+        }
+    }
 
     private static void ValidateShortcuts(IReadOnlyDictionary<ActionId, Shortcut> shortcuts, string section)
     {
