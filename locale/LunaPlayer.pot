@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Luna Player\n"
 "Report-Msgid-Bugs-To: https://github.com/diamondStar35/luna_player/issues\n"
-"POT-Creation-Date: 2027-01-01 19:29+0200\n"
+"POT-Creation-Date: 2027-01-01 19:35+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3197,8 +3197,8 @@ msgstr ""
 #. Translators: Offered when opening a MIDI file without an installed default instrument bank.
 #: Application/MusicServers.cs:60
 msgid ""
-"MIDI playback needs an SF2 soundfont. GeneralUser GS is not installed. Do "
-"you want to download it now?"
+"MIDI playback needs an SF2 soundfont. Do you want to download a default "
+"soundfont now?"
 msgstr ""
 
 #. Translators: Failure to open MIDI or download its default instrument bank. {details} explains the failure.
@@ -4144,13 +4144,13 @@ msgstr ""
 msgid "Pitch step must be a number from 0.001 to 12."
 msgstr ""
 
-#. Translators: F1 help for the MIDI page under Audio. Keep MIDI, SF2 and GeneralUser GS unchanged.
+#. Translators: F1 help for the MIDI page under Audio. Keep MIDI and SF2 unchanged.
 #: UI/Audio/MidiPreferences.cs:19
 msgid ""
-"Choose an SF2 soundfont for MIDI playback. Leave the path empty to use "
-"GeneralUser GS. If it is not installed, Luna offers to download it when you "
-"open a MIDI file. You can also download it here. Changes are saved when you "
-"press OK."
+"Choose an SF2 soundfont for MIDI playback. Leave the path empty to use the "
+"default soundfont. If it is not installed, Luna offers to download it when "
+"you open a MIDI file. You can also download it here. Changes are saved when "
+"you press OK."
 msgstr ""
 
 #. Translators: Label for the instrument-bank path on the MIDI preferences page.
@@ -4177,9 +4177,9 @@ msgstr ""
 msgid "Browse..."
 msgstr ""
 
-#. Translators: Downloads the GeneralUser GS instrument bank. Keep GeneralUser GS unchanged.
+#. Translators: Downloads the default instrument bank for MIDI playback.
 #: UI/Audio/MidiPreferences.cs:35
-msgid "Download GeneralUser GS soundfont"
+msgid "Download default soundfont"
 msgstr ""
 
 #. Translators: Title of the SF2 instrument-bank file picker.
@@ -4493,7 +4493,7 @@ msgstr ""
 
 #. Translators: Title of the MIDI instrument-bank download progress dialog.
 #: UI/Audio/SoundFontDownload.cs:16
-msgid "Downloading GeneralUser GS soundfont"
+msgid "Downloading default soundfont"
 msgstr ""
 
 #. Translators: Initial status while connecting to the soundfont download site.
