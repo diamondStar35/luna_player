@@ -1308,14 +1308,16 @@ Import replaces the corresponding collection; it does not merge entries. Keep ex
 Open `.mid` and `.midi` files through the normal Open dialog, Explorer association,
 or a playlist. MIDI contains musical events and needs an SF2 instrument bank to
 produce audio. Under **Preferences > Audio > MIDI**, browse for an SF2 file or
-leave the path empty to use GeneralUser GS. **Use default soundfont** clears a
-custom selection.
+leave the path empty to use GeneralUser GS. Clear the path to remove a custom
+selection.
 
-The first MIDI playback with the default bank downloads GeneralUser GS 2.0.3 and
-its licence to the `soundfonts` folder in Luna's settings directory. The bank is
-verified before installation. **Download GeneralUser GS soundfont** performs the
-same download from preferences, with progress and cancellation. Choosing a custom
-bank avoids the automatic download. Press **OK** to save the preference.
+If the default bank is missing when you open a MIDI file, Luna asks whether to
+download GeneralUser GS 2.0.3 and its licence to the `soundfonts` folder in Luna's
+settings directory. Nothing is downloaded without your approval.
+**Download GeneralUser GS soundfont** starts the same download from preferences.
+Both paths show total size, downloaded and remaining bytes, percentage, speed,
+estimated time remaining, and a Cancel button. The bank is verified before
+installation. Press **OK** to save the preference.
 
 MIDI audio is generated in memory in small blocks and passed through the normal
 playback engine. Seeking, saved file positions, pause/resume, repeat, selection
