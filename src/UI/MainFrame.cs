@@ -1,18 +1,23 @@
 using LunaPlayer.Actions;
 using LunaPlayer.Application;
 using LunaPlayer.Configuration;
+using LunaPlayer.Configuration.Models;
 using LunaPlayer.Equalizer;
 using LunaPlayer.Recording;
+using System.Runtime.InteropServices;
 using WxSharp;
 
 namespace LunaPlayer.UI;
 
 /// <summary>The main window: frame, transport buttons, and lifetime. Menu state lives in MenuController and
 /// keyboard input in WindowInput; this forwards IMenuState calls and input events to them.</summary>
-internal sealed class MainFrame : IMainView
+internal sealed partial class MainFrame : IMainView
 {
     private readonly Frame _frame;
+    private BoxSizer? _body;
     private readonly List<Bitmap> _transportBitmaps = [];
+    private readonly Controls.VideoSurface? _videoSurface;
+    private readonly List<Controls.CustomBitmapButton> _transportButtons = [];
     private LunaPlayer.UI.Controls.CustomBitmapButton? _playButton;
     private Bitmap? _playBitmap;
     private Bitmap? _pauseBitmap;
@@ -25,15 +30,30 @@ internal sealed class MainFrame : IMainView
     private bool _closing;
     private bool _closeFinished;
     private Task? _shutdownTask;
+    private ToolBar? _toolbar;
+    private Controls.ToolBarVisual? _toolbarVisual;
+    private StatusBar? _statusBar;
+    private Controls.StatusBarVisual? _statusVisual;
+    private readonly string[] _statusText = new string[8];
+    private Services.AppearanceService? _appearance;
+    private PlaybackStatus? _lastStatus;
+    private AppearanceSettings _appearanceSettings = new();
     // The title last handed to the frame, so an unchanged one is not set again: every set is a name-change
     // event a screen reader reads out, and repeating the same text would announce it for nothing.
     private string _windowTitle = AppInfo.Name;
 
     /// <summary>Creates only the top-level window. Its menus and controls are added after the window has
     /// been shown, so native and configuration startup work cannot delay the first visible frame.</summary>
-    internal MainFrame(bool startMaximized)
+    internal MainFrame(bool startMaximized, VideoLayout videoLayout = VideoLayout.CurrentWindow)
     {
-        _frame = new Frame(title: AppInfo.Name, size: new Size(420, 160));
+        _frame = new Frame(title: AppInfo.Name, size: new Size(1000, 240));
+        if (videoLayout == VideoLayout.SeparateArea)
+        {
+            _body = new BoxSizer(Orientation.Vertical);
+            _videoSurface = new Controls.VideoSurface(_frame);
+            _body.Add(_videoSurface, proportion: 1, flags: SizerFlags.Expand);
+            _frame.SetSizer(_body);
+        }
         // The themed window background rather than the grey a frame paints by default, so the main window
         // follows the chosen light/dark/high-contrast appearance. Asked of the system (not hard-coded), so
         // it is already the dark colour when dark mode is on.
@@ -52,12 +72,15 @@ internal sealed class MainFrame : IMainView
         IApplicationDispatcher dispatcher,
         LunaPlayer.Recording.AudioCatalog catalog,
         IReadOnlyList<PresetEntry> presets,
-        LunaPlayer.UI.Playlists.RecentMenuState recents)
+        LunaPlayer.UI.Playlists.RecentMenuState recents,
+        AppearanceSettings? appearance = null)
     {
         if (_input is not null)
             return;
         _dispatcher = dispatcher;
         _catalog = catalog;
+        var visual = appearance ?? new AppearanceSettings();
+        _appearance = new Services.AppearanceService(App.Current!, dispatcher, visual);
         // The window and taskbar icon, the same V2 moon-and-play mark embedded in the executable. Guarded so
         // a missing or unreadable asset file can never stop the window from opening.
         try
@@ -72,6 +95,31 @@ internal sealed class MainFrame : IMainView
         _menus = menus;
         var input = new WindowInput(_frame, menus, shortcuts);
         _input = input;
+        _toolbar = _frame.CreateToolBar(ToolBarStyle.Horizontal | ToolBarStyle.Text | ToolBarStyle.NoIcons);
+        _toolbar.AddTool(menus.CommandIds[ActionId.OpenFile],
+            // Translators: Main-window toolbar command for opening a file.
+            Tr("Open file"),
+            // Translators: Tooltip for the Open file toolbar command.
+            Tr("Open a media file"));
+        _toolbar.AddTool(menus.CommandIds[ActionId.OpenFolder],
+            // Translators: Main-window toolbar command for opening a folder.
+            Tr("Open folder"),
+            // Translators: Tooltip for the Open folder toolbar command.
+            Tr("Open a folder of media files"));
+        _toolbar.AddSeparator();
+        _toolbar.AddTool(menus.CommandIds[ActionId.OpenPreferences],
+            // Translators: Main-window toolbar command for Preferences.
+            Tr("Preferences"),
+            // Translators: Tooltip for the Preferences toolbar command.
+            Tr("Change player settings"));
+        _statusBar = _frame.CreateStatusBar(8);
+        _statusVisual = new Controls.StatusBarVisual(_statusBar);
+        _statusBar.Bind(WxEvents.SizeChanged, (_, args) =>
+        {
+            if (_lastStatus is not null) SetPlaybackStatus(_lastStatus);
+            args.Skip();
+        });
+        _frame.StatusBarPane = -1;
         // The transport buttons show the control icons rather than text. They sit directly on the frame, not
         // on a wxPanel: a panel with no keyboard-focusable children becomes the focus target when the window
         // opens, and a screen reader announces "panel" on every launch. Each is a LunaPlayer.UI.Controls.CustomBitmapButton, which
@@ -104,6 +152,7 @@ internal sealed class MainFrame : IMainView
         var forwardButton = new LunaPlayer.UI.Controls.CustomBitmapButton(_frame, forwardBitmap, Tr("Forward"));
         // Translators: Spoken name of the main-window button that plays the next track. The button shows an icon, not this text.
         var nextButton = new LunaPlayer.UI.Controls.CustomBitmapButton(_frame, nextBitmap, Tr("Next"));
+        _transportButtons.AddRange([previousButton, rewindButton, playButton, forwardButton, nextButton]);
 
         var buttonSizer = new BoxSizer(Orientation.Horizontal);
         buttonSizer.Insert(0, previousButton, flags: SizerFlags.All, border: 5);
@@ -112,13 +161,13 @@ internal sealed class MainFrame : IMainView
         buttonSizer.Add(forwardButton, flags: SizerFlags.All, border: 5);
         buttonSizer.Add(nextButton, flags: SizerFlags.All, border: 5);
 
-        var sizer = new BoxSizer(Orientation.Vertical);
-        sizer.Add(buttonSizer, flags: SizerFlags.AlignCenterHorizontal | SizerFlags.All, border: 15);
-        _frame.SetSizer(sizer);
-        if (_frame.IsMaximized)
-            _frame.Layout();
-        else
-            _frame.Fit();
+        if (_body is null)
+        {
+            _body = new BoxSizer(Orientation.Vertical);
+            _frame.SetSizer(_body);
+        }
+        _body.Add(buttonSizer, flags: SizerFlags.AlignCenterHorizontal | SizerFlags.All, border: 15);
+        ApplyAppearance(visual);
 
         previousButton.Click += (_, _) => input.Request(ActionId.PreviousTrack);
         rewindButton.Click += (_, _) => input.Request(ActionId.SeekBackward);
@@ -165,6 +214,7 @@ internal sealed class MainFrame : IMainView
     public event Func<Task>? CloseRequested;
 
     public nint NativeHandle => _frame.NativeHandle;
+    internal nint VideoHandle => _videoSurface?.NativeHandle ?? _frame.NativeHandle;
 
     public void Show()
     {
@@ -200,11 +250,106 @@ internal sealed class MainFrame : IMainView
         _frame.Title = title;
     }
 
+    public void ApplyAppearance(AppearanceSettings settings)
+    {
+        _appearanceSettings = settings.Copy();
+        _appearance?.Update(settings);
+        ShowChrome();
+        if (settings.UseCustomColors && _toolbar is not null)
+            _toolbarVisual ??= new Controls.ToolBarVisual(_frame, _toolbar);
+        _toolbarVisual?.Enable(settings.UseCustomColors);
+        _toolbar?.Realize();
+        _statusVisual?.Show(settings.UseCustomColors);
+        _frame.Layout();
+        if (_lastStatus is not null) SetPlaybackStatus(_lastStatus);
+    }
+
+    public void SetPlaybackStatus(PlaybackStatus status)
+    {
+        _lastStatus = status;
+        if (_statusBar is null) return;
+        string[] fields =
+        [
+            // Translators: Status-bar title when no media has been opened.
+            status.Title.Length > 0 ? status.Title : Tr("No file open"),
+            status.State,
+            // Translators: Playback times in the status bar, formatted as minutes:seconds or hours:minutes:seconds.
+            TrFormat("Elapsed: {time}", StatusTime(status.Elapsed)),
+            // Translators: Time remaining in the current track.
+            TrFormat("Remaining: {time}", StatusTime(status.Remaining)),
+            // Translators: Total duration of the current track.
+            TrFormat("Duration: {time}", StatusTime(status.Duration)),
+            // Translators: Current file number and the number of entries in the playlist.
+            TrFormat("Files: {current}/{total}", status.FileIndex, status.FileCount),
+            // Translators: Current playback volume as a percentage.
+            TrFormat("Volume: {value}%", status.Volume.ToString("0.#", System.Globalization.CultureInfo.CurrentCulture)),
+            // Translators: Current playback speed as a multiplier.
+            TrFormat("Speed: {value}×", status.Speed.ToString("0.##", System.Globalization.CultureInfo.CurrentCulture)),
+        ];
+        for (var index = 0; index < fields.Length; index++)
+            if (_statusText[index] != fields[index])
+            {
+                _statusText[index] = fields[index];
+                _statusBar.SetText(fields[index], index);
+            }
+        var widths = new int[fields.Length];
+        for (var index = 1; index < widths.Length; index++)
+            widths[index] = -(_statusBar.GetTextExtent(fields[index]).Size.Width + 20);
+        var compact = -widths.Skip(1).Sum() + 180 > _frame.ClientSize.Width;
+        string[] display = compact
+            ? [fields[0], fields[1], StatusTime(status.Elapsed),
+                status.Remaining is { } remaining && double.IsFinite(remaining) ? "−" + StatusTime(remaining) : "--:--",
+                StatusTime(status.Duration), $"{status.FileIndex}/{status.FileCount}",
+                status.Volume.ToString("0.#", System.Globalization.CultureInfo.CurrentCulture) + "%",
+                status.Speed.ToString("0.##", System.Globalization.CultureInfo.CurrentCulture) + "×"]
+            : fields;
+        if (compact)
+            for (var index = 1; index < widths.Length; index++)
+                widths[index] = -(_statusBar.GetTextExtent(display[index]).Size.Width + 20);
+        // Proportional fields always fit, including large fonts and narrow windows.
+        widths[0] = -Math.Max(180, _frame.ClientSize.Width + widths.Skip(1).Sum());
+        _frame.SetStatusWidths(widths);
+        _statusVisual?.Show(_appearanceSettings.UseCustomColors || compact);
+        _statusVisual?.SetFields(fields, display);
+    }
+
+    private static string StatusTime(double? seconds)
+    {
+        if (seconds is not { } value || !double.IsFinite(value)) return "--:--";
+        var time = TimeSpan.FromSeconds(Math.Max(0, value));
+        return time.TotalHours >= 1 ? $"{(long)time.TotalHours}:{time.Minutes:00}:{time.Seconds:00}" : $"{time.Minutes:00}:{time.Seconds:00}";
+    }
+
     public void SetFullScreen(bool fullScreen)
     {
         _frame.ShowFullScreen(fullScreen, FullScreenStyle.All);
+        ShowChrome();
+        if (_videoSurface is not null)
+            foreach (var button in _transportButtons) button.Show(!fullScreen);
+        _frame.Layout();
         Menus.SetFullScreenChecked(fullScreen);
     }
+
+    private void ShowChrome()
+    {
+        _toolbar?.Show(!_frame.IsFullScreen && _appearanceSettings.ShowToolbar);
+        _statusBar?.Show(!_frame.IsFullScreen && _appearanceSettings.ShowStatusBar);
+        RaiseChrome();
+    }
+
+    private void RaiseChrome()
+    {
+        if (_frame.IsFullScreen) return;
+        // Keep windowed video behind the bars without activating the player or moving keyboard focus.
+        if (_appearanceSettings.ShowToolbar && _toolbar is not null)
+            _ = SetWindowPos(_toolbar.NativeHandle, 0, 0, 0, 0, 0, 0x0013);
+        if (_appearanceSettings.ShowStatusBar && _statusBar is not null)
+            _ = SetWindowPos(_statusBar.NativeHandle, 0, 0, 0, 0, 0, 0x0013);
+    }
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool SetWindowPos(nint window, nint after, int x, int y, int width, int height, uint flags);
 
     public bool IsFullScreen => _frame.IsFullScreen;
 
@@ -252,7 +397,11 @@ internal sealed class MainFrame : IMainView
 
     public void SetSubtitleControlsEnabled(bool enabled) => Menus.SetSubtitleControlsEnabled(enabled);
 
-    public void SetMediaLoaded(bool loaded) => Menus.SetMediaLoaded(loaded);
+    public void SetMediaLoaded(bool loaded)
+    {
+        Menus.SetMediaLoaded(loaded);
+        RaiseChrome();
+    }
     public void SetDiscState(bool active, bool canPrevious, bool canNext) => Menus.SetDiscState(active, canPrevious, canNext);
 
     public void SetEditState(bool hasLocalFile, bool hasMedia) => Menus.SetEditState(hasLocalFile, hasMedia);
@@ -279,6 +428,8 @@ internal sealed class MainFrame : IMainView
         // Before the frame goes: a keyboard hook left installed keeps being called into a process that is
         // shutting down.
         _input?.Dispose();
+        _toolbarVisual?.Dispose();
+        _appearance?.Dispose();
         // Before the frame: the reused results window is a child of it, so it must be torn down before the
         // frame destroys the native window out from under it.
         _dialogs?.Dispose();

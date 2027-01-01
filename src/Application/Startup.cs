@@ -46,7 +46,7 @@ internal sealed class Startup : IDisposable
 
     internal void Start(Task<StartupSettings> settingsTask)
     {
-        var nativeHandle = _view.NativeHandle;
+        var nativeHandle = _view.VideoHandle;
         // Always queue this entry point. If settings finished early, an inline async call would run service
         // setup synchronously on the UI thread before Show.
         _ = Task.Run(() => BeginAsync(nativeHandle, settingsTask));
@@ -211,7 +211,7 @@ internal sealed class Startup : IDisposable
             _globalShortcuts = new ShortcutManager(GlobalActions.All);
             _window = window;
             _view.Initialize(_shortcuts, ActionRegistry.All, _dispatcher, window.Catalog,
-                window.Equalizer.All, Files.BuildRecentMenu(window.Recents));
+                window.Equalizer.All, Files.BuildRecentMenu(window.Recents), settings.Appearance);
             _windowInitialized = true;
             TryComplete();
         }

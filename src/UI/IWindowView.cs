@@ -21,6 +21,8 @@ internal interface IWindowView
     void Close();
     void RestoreAndRaise();
     void SetPlaying(bool isPlaying);
+    void SetPlaybackStatus(PlaybackStatus status) { }
+    void ApplyAppearance(LunaPlayer.Configuration.Models.AppearanceSettings settings) { }
 
     /// <summary>Sets the window title. A screen reader announces the foreground window when its title changes,
     /// so the caller sets it only when the title feature is on and the text has actually changed.</summary>

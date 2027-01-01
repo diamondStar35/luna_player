@@ -28,6 +28,7 @@ internal sealed partial class Sessions
     internal IReadOnlyList<Track> CurrentQueue => _session?.Tracks.ToArray() ?? Array.Empty<Track>();
     internal IReadOnlyList<Track> SourceQueue => _session?.Source.ToArray() ?? Array.Empty<Track>();
     internal int CurrentIndex => _session?.Index ?? -1;
+    internal int QueueCount => _session?.Tracks.Count ?? 0;
     internal bool CanMoveNext => _active && _session is { } session
         && (session.Index + 1 < session.Tracks.Count || session.NextPage is not null
             || _audioSettings?.WrapPlaylist == true && session.Tracks.Count > 1);

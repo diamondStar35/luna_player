@@ -31,6 +31,7 @@ internal sealed partial class ApplicationController : IDisposable
     private readonly MediaTagsCache _tags = new();
     private readonly ViewStatePresenter _viewState;
     private readonly WindowTitlePresenter _title;
+    private readonly StatusBarPresenter _status;
     private readonly MediaOverlayPresenter _overlay;
     private readonly DiscordPresencePresenter _discord;
     private readonly Clock _presentationClock;
@@ -76,6 +77,7 @@ internal sealed partial class ApplicationController : IDisposable
         _selectionPlaylistIndex = player.CurrentIndex;
         _viewState = new ViewStatePresenter(view, player, speech, sessions, spotify, serverMetadata);
         _title = new WindowTitlePresenter(view, player, settings, _tags, spotify);
+        _status = new StatusBarPresenter(view, player, settings, _tags, spotify);
         _overlay = new MediaOverlayPresenter(
             player,
             settings,
@@ -105,8 +107,9 @@ internal sealed partial class ApplicationController : IDisposable
         _overlay.ApplySetting();
         _overlay.Sync();
         _title.Update();
+        _status.Update();
         _discord.Sync();
-        _presentationClock.Update(_overlay.RequiresTick || _settings.Discord.Enabled || _player.RequiresMediaTick);
+        _presentationClock.Update(_overlay.RequiresTick || _status.RequiresTick || _settings.Discord.Enabled || _player.RequiresMediaTick);
     }
 
     internal void OpenPaths(IEnumerable<string> paths)
@@ -207,8 +210,9 @@ internal sealed partial class ApplicationController : IDisposable
         _overlay.ApplySetting();
         _overlay.Sync();
         _title.Update();
+        _status.Update();
         _discord.Sync();
-        _presentationClock.Update(_overlay.RequiresTick || _settings.Discord.Enabled || _player.RequiresMediaTick);
+        _presentationClock.Update(_overlay.RequiresTick || _status.RequiresTick || _settings.Discord.Enabled || _player.RequiresMediaTick);
     }
 
     private void OnPresentationTick()
@@ -216,8 +220,9 @@ internal sealed partial class ApplicationController : IDisposable
         if (_shutDown) return;
         _player.SampleMedia();
         if (_overlay.RequiresTick) _overlay.Sync();
+        if (_status.RequiresTick) _status.Update();
         _discord.Sync();
-        _presentationClock.Update(_overlay.RequiresTick || _settings.Discord.Enabled || _player.RequiresMediaTick);
+        _presentationClock.Update(_overlay.RequiresTick || _status.RequiresTick || _settings.Discord.Enabled || _player.RequiresMediaTick);
     }
 
     /// <summary>Refreshes the window when Spotify navigation selects a track before mpv loads its audio.</summary>

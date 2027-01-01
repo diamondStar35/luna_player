@@ -51,6 +51,7 @@ internal sealed class Preferences
         bool ApplyRuntime(Changes changes)
         {
             if (!PlaybackPreferences.Apply(settings, changes, player, ShowAudioFailure)) return false;
+            if (changes.Contains("appearance")) view.ApplyAppearance(settings.Appearance);
             // Reconcile the Windows media controls with the newly saved preference.
             player.RefreshState();
             if (changes.Contains("shortcuts.primary", "shortcuts.secondary", "shortcuts.disableSecondary"))
