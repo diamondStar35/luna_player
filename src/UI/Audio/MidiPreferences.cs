@@ -15,8 +15,8 @@ internal sealed class MidiPreferences : LunaPlayer.UI.Preferences.PreferencesPag
 
     internal MidiPreferences(Window parent, MidiSettings settings, IApplicationDispatcher dispatcher)
         : base(new ScrolledWindow(parent),
-            // Translators: F1 help for the MIDI page under Audio. Keep MIDI, SF2 and GeneralUser GS unchanged.
-            Tr("Choose an SF2 soundfont for MIDI playback. Leave the path empty to use GeneralUser GS. If it is not installed, Luna offers to download it when you open a MIDI file. You can also download it here. Changes are saved when you press OK."))
+            // Translators: F1 help for the MIDI page under Audio. Keep MIDI and SF2 unchanged.
+            Tr("Choose an SF2 soundfont for MIDI playback. Leave the path empty to use the default soundfont. If it is not installed, Luna offers to download it when you open a MIDI file. You can also download it here. Changes are saved when you press OK."))
     {
         _settings = settings;
         _dispatcher = dispatcher;
@@ -31,8 +31,8 @@ internal sealed class MidiPreferences : LunaPlayer.UI.Preferences.PreferencesPag
         var browse = new Button(panel, label: Tr("Browse..."));
         browse.Click += (_, _) => Browse();
         sizer.Add(browse, flags: SizerFlags.All, border: 8);
-        // Translators: Downloads the GeneralUser GS instrument bank. Keep GeneralUser GS unchanged.
-        var download = new Button(panel, label: Tr("Download GeneralUser GS soundfont"));
+        // Translators: Downloads the default instrument bank for MIDI playback.
+        var download = new Button(panel, label: Tr("Download default soundfont"));
         download.Click += (_, _) => Download();
         sizer.Add(download, flags: SizerFlags.All, border: 8);
         panel.SetSizer(sizer);

@@ -13,7 +13,7 @@ internal static class SoundFontDownload
     {
         var prompt = new ProgressPrompt(
             // Translators: Title of the MIDI instrument-bank download progress dialog.
-            Tr("Downloading GeneralUser GS soundfont"),
+            Tr("Downloading default soundfont"),
             // Translators: Initial status while connecting to the soundfont download site.
             Tr("Contacting the download site..."), Describe) { Detailed = true };
         BackgroundProgress.Start(show(prompt), dispatcher, prompt,

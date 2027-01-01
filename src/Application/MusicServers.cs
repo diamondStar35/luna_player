@@ -57,7 +57,7 @@ internal sealed partial class Features
         {
             var retry = _player.CaptureMediaRetry();
             // Translators: Offered when opening a MIDI file without an installed default instrument bank.
-            if (!_view.Dialogs.Confirm(Tr("MIDI playback needs an SF2 soundfont. GeneralUser GS is not installed. Do you want to download it now?")))
+            if (!_view.Dialogs.Confirm(Tr("MIDI playback needs an SF2 soundfont. Do you want to download a default soundfont now?")))
                 return;
             LunaPlayer.UI.Audio.SoundFontDownload.Start(
                 prompt => _view.Dialogs.BeginProgress(prompt.Title, prompt.Starting, prompt.Proportional, prompt.Detailed),
