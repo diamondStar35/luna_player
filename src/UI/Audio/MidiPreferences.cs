@@ -24,7 +24,7 @@ internal sealed class MidiPreferences : LunaPlayer.UI.Preferences.PreferencesPag
         panel.SetScrollRate(8, 8);
         var sizer = new BoxSizer(Orientation.Vertical);
         // Translators: Label for the instrument-bank path on the MIDI preferences page.
-        sizer.Add(new StaticText(panel, label: Tr("SF2 soundfont file (empty uses GeneralUser GS)")), flags: SizerFlags.All, border: 8);
+        sizer.Add(new StaticText(panel, label: Tr("SF2 soundfont file")), flags: SizerFlags.All, border: 8);
         _file = new TextCtrl(panel, value: settings.SoundFont);
         sizer.Add(_file, flags: SizerFlags.All | SizerFlags.Expand, border: 8);
         // Translators: Opens a file picker for a MIDI soundfont.

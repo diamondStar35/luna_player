@@ -59,7 +59,7 @@ public sealed class MidiTests
     [TestMethod]
     [DataRow(true)]
     [DataRow(false)]
-    public void BlocksAndSeeksPreserveNotesControllersTempoAndSynthHistory(bool initialTempo)
+    public void BlocksAndSeeksPreserveNotesControllersAndTempo(bool initialTempo)
     {
         using var work = new Workspace();
         var midi = MidiFixture.File(work, initialTempo);
@@ -74,7 +74,7 @@ public sealed class MidiTests
             Assert.AreEqual(count, source.Read(reference.AsSpan(frame * 2, count * 2)));
         }
         Assert.IsTrue(reference.Any(sample => Math.Abs(sample) > 0.001));
-        foreach (var target in new[] { 12000, 36000, 6000, 24000 })
+        foreach (var target in new[] { 12000, 6000 })
         {
             Assert.AreEqual(target, source.Seek(target));
             var actual = new float[2048];
@@ -82,10 +82,83 @@ public sealed class MidiTests
             for (var sample = 0; sample < actual.Length; sample++)
                 Assert.AreEqual(reference[target * 2 + sample], actual[sample], 0.0001f, $"Seek to frame {target}, sample {sample}");
         }
+        // Beyond the bounded pre-roll, held/sustained notes restart their
+        // envelopes. Their audio is deliberately not a full-history render.
+        source.Seek(36000);
+        var sustained = new float[2048];
+        source.Read(sustained);
+        Assert.IsTrue(sustained.Any(sample => Math.Abs(sample) > 0.001), "A pedalled note disappeared after seeking.");
         source.Seek(source.FrameCount);
         Assert.AreEqual(0, source.Read(new float[64]));
         source.Cancel();
         Assert.Throws<ObjectDisposedException>(() => source.Seek(0));
+    }
+
+    [TestMethod]
+    public void LongSeeksRestoreSustainAndVolumeWithoutRenderingElapsedAudio()
+    {
+        using var work = new Workspace();
+        var midi = MidiFixture.LongFile(work);
+        using var source = Renderer.Create(midi, MidiFixture.Font(work));
+        var samples = new float[2048];
+        source.Read(samples); // Warm the sampler before measuring seek work.
+        foreach (var seconds in new[] { 1400, 20, 1200 })
+        {
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            source.Seek(seconds * 48000L);
+            source.Read(samples);
+            Assert.IsTrue(samples.Any(sample => Math.Abs(sample) > 0.001));
+            Console.WriteLine($"MIDI seek {seconds}s: {watch.Elapsed.TotalMilliseconds:F1} ms");
+            Assert.IsLessThan(TimeSpan.FromSeconds(2), watch.Elapsed, "Seek synthesized elapsed audio.");
+        }
+        source.Seek(1600 * 48000L);
+        source.Read(samples);
+        Assert.IsTrue(samples.All(sample => Math.Abs(sample) < 0.0001), "The chased volume controller was lost.");
+    }
+
+    [TestMethod]
+    public void DenseMidiLoadsWithoutCopyingTheEventArrayForEveryNote()
+    {
+        using var work = new Workspace();
+        var midi = MidiFixture.DenseFile(work);
+        var bank = MidiFixture.Font(work);
+        var allocated = GC.GetAllocatedBytesForCurrentThread();
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        var data = Renderer.Prepare(midi, bank);
+        allocated = GC.GetAllocatedBytesForCurrentThread() - allocated;
+        Console.WriteLine($"40,000 MIDI events: {watch.Elapsed.TotalMilliseconds:F1} ms, {allocated / 1048576d:F1} MiB allocated");
+        Assert.AreEqual(40000, data.Recording.Events.Length);
+        Assert.AreEqual(127 * 48000L, data.Frames);
+        Assert.IsLessThan(128 * 1024 * 1024L, allocated, "Loading copied the timeline quadratically.");
+    }
+
+    [TestMethod, TestCategory("Integration")]
+    public async Task SavedMidiStartsPlayingWithoutAnExtraPlayCommand()
+    {
+        using var work = new Workspace();
+        var first = MidiFixture.LongFile(work);
+        var second = MidiFixture.LongFile(work, "second.mid");
+        var bank = MidiFixture.Font(work);
+        var positions = new PositionStore(Path.Combine(work.Root, "positions.json"));
+        positions.Set(first, 900);
+        positions.Set(second, 1200);
+        var pump = new Subsonic.Pump();
+        using var engine = NativeHost.Create();
+        using var player = new Player(engine, positions);
+        player.SetMediaResolver(new Resolver(() => new MidiSettings { SoundFont = bank }, new NoOtherMedia()), pump.Post);
+        player.TrackPositions(true);
+        // Startup supplies LastFile/LastPosition to OpenFile through the same
+        // configured-mode opening path. Do not issue Play or Pause afterwards.
+        Assert.IsTrue(player.OpenFile(first, 900));
+        await pump.Until(() => player.IsLoaded && !engine.IsLoading && engine.Elapsed > 900.05);
+        Assert.IsFalse(player.IsPaused);
+        Assert.IsTrue(player.OpenFiles([first, second], first, 900));
+        await pump.Until(() => player.IsLoaded && !engine.IsLoading && engine.Elapsed > 900);
+        Assert.IsTrue(player.Next(false));
+        await pump.Until(() => player.CurrentPath == second && player.IsLoaded && !engine.IsLoading && engine.Elapsed > 1200);
+        Assert.IsTrue(player.Previous(false));
+        await pump.Until(() => player.CurrentPath == first && player.IsLoaded && !engine.IsLoading && engine.Elapsed > 900);
+        Assert.IsFalse(player.IsPaused);
     }
 
     private sealed class NoOtherMedia : IMediaResolver

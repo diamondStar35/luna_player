@@ -68,4 +68,38 @@ internal static class MidiFixture
         output.Write(length); output.Write(track.ToArray());
         return path;
     }
+
+    internal static string LongFile(Workspace work, string name = "long.mid")
+    {
+        var events = new NAudio.Midi.MidiEventCollection(0, 480);
+        events.AddTrack();
+        // A long held, pedalled tone, followed by a muted section. Seeking
+        // into it must chase state rather than render thirty minutes of PCM.
+        events.AddEvent(new NAudio.Midi.ControlChangeEvent(0, 1, NAudio.Midi.MidiController.Sustain, 127), 0);
+        events.AddEvent(new NAudio.Midi.NoteOnEvent(0, 1, 69, 100, 0), 0);
+        events.AddEvent(new NAudio.Midi.NoteEvent(480, 1, NAudio.Midi.MidiCommandCode.NoteOff, 69, 0), 0);
+        events.AddEvent(new NAudio.Midi.ControlChangeEvent(1500 * 960, 1, NAudio.Midi.MidiController.MainVolume, 0), 0);
+        events.AddEvent(new NAudio.Midi.MetaEvent(NAudio.Midi.MetaEventType.EndTrack, 0, 1800 * 960), 0);
+        var path = Path.Combine(work.Root, name);
+        NAudio.Midi.MidiFile.Export(path, events);
+        return path;
+    }
+
+    internal static string DenseFile(Workspace work)
+    {
+        var events = new NAudio.Midi.MidiEventCollection(1, 480);
+        events.AddTrack();
+        events.AddEvent(new NAudio.Midi.TempoEvent(500000, 0), 0);
+        events.AddEvent(new NAudio.Midi.MetaEvent(NAudio.Midi.MetaEventType.EndTrack, 0, 120000), 0);
+        events.AddTrack();
+        for (var index = 0; index < 20000; index++)
+        {
+            events.AddEvent(new NAudio.Midi.NoteOnEvent(index * 6, 1, 69, 80, 0), 1);
+            events.AddEvent(new NAudio.Midi.NoteEvent(index * 6 + 3, 1, NAudio.Midi.MidiCommandCode.NoteOff, 69, 0), 1);
+        }
+        events.AddEvent(new NAudio.Midi.MetaEvent(NAudio.Midi.MetaEventType.EndTrack, 0, 120000), 1);
+        var path = Path.Combine(work.Root, "dense.mid");
+        NAudio.Midi.MidiFile.Export(path, events);
+        return path;
+    }
 }
