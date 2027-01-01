@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Luna Player\n"
 "Report-Msgid-Bugs-To: https://github.com/diamondStar35/luna_player/issues\n"
-"POT-Creation-Date: 2027-01-01 18:36+0200\n"
+"POT-Creation-Date: 2027-01-01 19:29+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1106,8 +1106,10 @@ msgid ""
 msgstr ""
 
 #. Translators: Stands in for a file size the download server did not state.
+#. Translators: A download size or remaining time that the server has not provided yet.
 #. Translators: Stands in for a file size the download did not state.
-#: Application/Commands/App/Updates.cs:263 YouTube/Components/Service.cs:307
+#: Application/Commands/App/Updates.cs:263 UI/Audio/SoundFontDownload.cs:46
+#: YouTube/Components/Service.cs:307
 msgid "Unknown"
 msgstr ""
 
@@ -1517,7 +1519,8 @@ msgid "Elapsed: {value}"
 msgstr ""
 
 #. Translators: The playlist summary: how much of the whole playlist is left to play.
-#: Application/Commands/Files/Info.cs:149
+#. Translators: Amount still to download, expressed as a file size.
+#: Application/Commands/Files/Info.cs:149 UI/Audio/SoundFontDownload.cs:54
 msgid "Remaining: {value}"
 msgstr ""
 
@@ -3191,8 +3194,15 @@ msgstr ""
 msgid "No sleep timer"
 msgstr ""
 
+#. Translators: Offered when opening a MIDI file without an installed default instrument bank.
+#: Application/MusicServers.cs:60
+msgid ""
+"MIDI playback needs an SF2 soundfont. GeneralUser GS is not installed. Do "
+"you want to download it now?"
+msgstr ""
+
 #. Translators: Failure to open MIDI or download its default instrument bank. {details} explains the failure.
-#: Application/MusicServers.cs:59
+#: Application/MusicServers.cs:70
 msgid ""
 "The MIDI file could not be opened. Check the soundfont in Preferences > "
 "Audio > MIDI.\n"
@@ -3201,7 +3211,7 @@ msgid ""
 msgstr ""
 
 #. Translators: Error opening music from a saved server. {details} is the server or connection failure.
-#: Application/MusicServers.cs:63
+#: Application/MusicServers.cs:74
 msgid ""
 "The music-server item could not be opened.\n"
 "\n"
@@ -4138,8 +4148,9 @@ msgstr ""
 #: UI/Audio/MidiPreferences.cs:19
 msgid ""
 "Choose an SF2 soundfont for MIDI playback. Leave the path empty to use "
-"GeneralUser GS, which Luna downloads automatically when first needed. You "
-"can also download it here. Changes are saved when you press OK."
+"GeneralUser GS. If it is not installed, Luna offers to download it when you "
+"open a MIDI file. You can also download it here. Changes are saved when you "
+"press OK."
 msgstr ""
 
 #. Translators: Label for the instrument-bank path on the MIDI preferences page.
@@ -4166,47 +4177,23 @@ msgstr ""
 msgid "Browse..."
 msgstr ""
 
-#. Translators: Clears the custom MIDI instrument-bank path and selects the default bank.
-#: UI/Audio/MidiPreferences.cs:35
-msgid "Use default soundfont"
-msgstr ""
-
 #. Translators: Downloads the GeneralUser GS instrument bank. Keep GeneralUser GS unchanged.
-#: UI/Audio/MidiPreferences.cs:39
+#: UI/Audio/MidiPreferences.cs:35
 msgid "Download GeneralUser GS soundfont"
 msgstr ""
 
 #. Translators: Title of the SF2 instrument-bank file picker.
-#: UI/Audio/MidiPreferences.cs:50
+#: UI/Audio/MidiPreferences.cs:46
 msgid "Choose a soundfont file"
 msgstr ""
 
 #. Translators: Soundfont file filter. Keep *.sf2 and the separators unchanged.
-#: UI/Audio/MidiPreferences.cs:52
+#: UI/Audio/MidiPreferences.cs:48
 msgid "Soundfont files (*.sf2)|*.sf2"
 msgstr ""
 
-#. Translators: Title of the MIDI instrument-bank download progress dialog.
-#: UI/Audio/MidiPreferences.cs:61
-msgid "Downloading GeneralUser GS soundfont"
-msgstr ""
-
-#. Translators: Initial status while connecting to the soundfont download site.
-#. Translators: First message shown while the extra programs for yt-dlp are being fetched.
-#: UI/Audio/MidiPreferences.cs:63 YouTube/Components/Service.cs:100
-msgid "Contacting the download site..."
-msgstr ""
-
-#. Translators: MIDI instrument-bank download failure. {details} explains what failed.
-#: UI/Audio/MidiPreferences.cs:82
-msgid ""
-"Could not download the soundfont.\n"
-"\n"
-"{details}"
-msgstr ""
-
 #. Translators: Invalid MIDI instrument bank. {details} explains the error.
-#: UI/Audio/MidiPreferences.cs:100
+#: UI/Audio/MidiPreferences.cs:74
 msgid ""
 "Choose a valid SF2 soundfont file.\n"
 "\n"
@@ -4502,6 +4489,61 @@ msgstr ""
 #. Translators: File picker filter. Translate only "SOFA files"; keep the extension and separators unchanged.
 #: UI/Audio/SofaPreferences.cs:129
 msgid "SOFA files (*.sofa)|*.sofa"
+msgstr ""
+
+#. Translators: Title of the MIDI instrument-bank download progress dialog.
+#: UI/Audio/SoundFontDownload.cs:16
+msgid "Downloading GeneralUser GS soundfont"
+msgstr ""
+
+#. Translators: Initial status while connecting to the soundfont download site.
+#. Translators: First message shown while the extra programs for yt-dlp are being fetched.
+#: UI/Audio/SoundFontDownload.cs:18 YouTube/Components/Service.cs:100
+msgid "Contacting the download site..."
+msgstr ""
+
+#. Translators: MIDI instrument-bank download failure. {details} explains what failed.
+#: UI/Audio/SoundFontDownload.cs:37
+msgid ""
+"Could not download the soundfont.\n"
+"\n"
+"{details}"
+msgstr ""
+
+#. Translators: Download size details. {total} and {got} are sizes; {percent} is a percentage.
+#: UI/Audio/SoundFontDownload.cs:50 YouTube/Components/Service.cs:296
+msgid ""
+"Total size: {total}\n"
+"Downloaded: {got}\n"
+"Percentage: {percent}%"
+msgstr ""
+
+#. Translators: Current download speed, for example 1.3 MB/s.
+#. Translators: The current download speed. {speed} is a size per second such as "1.3 MB/s".
+#. Translators: Combined download speed of all active queue items.
+#: UI/Audio/SoundFontDownload.cs:56 UI/Downloads/DownloadProgressDialog.cs:164
+#: UI/Downloads/DownloadQueueDialog.cs:297
+msgid "Speed: {speed}"
+msgstr ""
+
+#. Translators: Download speed in file size per second.
+#. Translators: Download speed. {size} is a file size and "/s" means per second.
+#. Translators: Combined queue speed. {size} is a file size and "/s" means per second.
+#: UI/Audio/SoundFontDownload.cs:58 UI/Downloads/DownloadProgressDialog.cs:149
+#: UI/Downloads/DownloadQueueDialog.cs:281
+msgid "{size}/s"
+msgstr ""
+
+#. Translators: Estimated time remaining for a download.
+#. Translators: A guess at the time left. {time} is a clock such as 3:20 or 1:05:00, or the word
+#. for a guess not yet worth making.
+#. Translators: A guess at the time left. {time} is a clock such as 3:20, or the word for a guess
+#. not yet worth making.
+#. Translators: Estimated time left for all unfinished queue items.
+#: UI/Audio/SoundFontDownload.cs:60 UI/Conversion/ProgressDialog.cs:161
+#: UI/Downloads/DownloadProgressDialog.cs:167
+#: UI/Downloads/DownloadQueueDialog.cs:299
+msgid "Estimated time left: {time}"
 msgstr ""
 
 #. Translators: Title of the window listing the audio tracks in the file to switch between.
@@ -4807,17 +4849,6 @@ msgstr ""
 msgid "Remaining files: {count}"
 msgstr ""
 
-#. Translators: A guess at the time left. {time} is a clock such as 3:20 or 1:05:00, or the word
-#. for a guess not yet worth making.
-#. Translators: A guess at the time left. {time} is a clock such as 3:20, or the word for a guess
-#. not yet worth making.
-#. Translators: Estimated time left for all unfinished queue items.
-#: UI/Conversion/ProgressDialog.cs:161
-#: UI/Downloads/DownloadProgressDialog.cs:167
-#: UI/Downloads/DownloadQueueDialog.cs:299
-msgid "Estimated time left: {time}"
-msgstr ""
-
 #. Translators: Shown for the estimated time left before enough is done to guess it.
 #. Translators: Shown for download speed before enough data exists to measure it.
 #. Translators: Shown for estimated time left before enough data exists to calculate it.
@@ -5051,23 +5082,9 @@ msgstr ""
 msgid "unknown"
 msgstr ""
 
-#. Translators: Download speed. {size} is a file size and "/s" means per second.
-#. Translators: Combined queue speed. {size} is a file size and "/s" means per second.
-#: UI/Downloads/DownloadProgressDialog.cs:149
-#: UI/Downloads/DownloadQueueDialog.cs:281
-msgid "{size}/s"
-msgstr ""
-
 #. Translators: How much of the file has downloaded. {done} and {total} are sizes such as "4.2 MB".
 #: UI/Downloads/DownloadProgressDialog.cs:158
 msgid "Downloaded: {done} of {total}"
-msgstr ""
-
-#. Translators: The current download speed. {speed} is a size per second such as "1.3 MB/s".
-#. Translators: Combined download speed of all active queue items.
-#: UI/Downloads/DownloadProgressDialog.cs:164
-#: UI/Downloads/DownloadQueueDialog.cs:297
-msgid "Speed: {speed}"
 msgstr ""
 
 #. Translators: A download has finished conversion and is being finalized.
@@ -10721,13 +10738,6 @@ msgstr ""
 #. and {channel} is the release line being followed.
 #: YouTube/Components/Service.cs:279
 msgid "yt-dlp is already up to date ({version}) on the '{channel}' channel."
-msgstr ""
-
-#: YouTube/Components/Service.cs:296
-msgid ""
-"Total size: {total}\n"
-"Downloaded: {got}\n"
-"Percentage: {percent}%"
 msgstr ""
 
 #. Translators: Message shown while the first video of a search is being made ready to play.
